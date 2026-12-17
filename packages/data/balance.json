@@ -1,0 +1,53 @@
+{
+  "$comment": "Valores de balanceamento do GAME_DESIGN.md. Tudo aqui é ajustável (🎚️).",
+  "$tiersComment": "ovrMin: OVR onde começa cada nível (a cor da carta), em faixas de 10. classCount: quantas espécies cada classe (grupo dos pacotes) recebe, pela ordem de força da carta comum.",
+  "tiers": [
+    { "id": 1, "key": "bronze",   "name": "Bronze",    "color": "#B87333", "ovrMin": 10, "classCount": 20 },
+    { "id": 2, "key": "silver",   "name": "Prata",     "color": "#C0C0C0", "ovrMin": 30, "classCount": 26 },
+    { "id": 3, "key": "gold",     "name": "Ouro",      "color": "#FFD700", "ovrMin": 40, "classCount": 26 },
+    { "id": 4, "key": "emerald",  "name": "Esmeralda", "color": "#2ECC71", "ovrMin": 50, "classCount": 25 },
+    { "id": 5, "key": "sapphire", "name": "Safira",    "color": "#2E86DE", "ovrMin": 60, "classCount": 22 },
+    { "id": 6, "key": "ruby",     "name": "Rubi",      "color": "#E0115F", "ovrMin": 70, "classCount": 18 },
+    { "id": 7, "key": "amethyst", "name": "Ametista",  "color": "#9B59B6", "ovrMin": 80, "classCount": 9 },
+    { "id": 8, "key": "diamond",  "name": "Diamante",  "color": "#B9F2FF", "ovrMin": 90, "classCount": 5 }
+  ],
+  "$classOverridesComment": "Força a classe (grupo nos pacotes) de uma espécie: { \"63\": 3 }.",
+  "classOverrides": {},
+  "$statOverridesComment": "Ajuste manual dos stats da carta COMUM de uma espécie, por cima do ranking: { \"6\": { \"atk\": 60 } }. A raridade soma em cima.",
+  "statOverrides": {},
+  "$raritiesComment": "bonus: pontos somados a cada um dos 4 stats (até ratings.statMax). Com faixas de nível de 10, cada degrau de raridade sobe 1 nível.",
+  "rarities": [
+    { "key": "common",    "name": "Comum",    "bonus": 0 },
+    { "key": "rare",      "name": "Rara",     "bonus": 10 },
+    { "key": "legendary", "name": "Lendária", "bonus": 20 }
+  ],
+  "rarityUpgrade": {
+    "$comment": "Custo de cada passo de raridade. Cópias: da mesma linha evolutiva, qualquer raridade. Essência: essencePerClass × classe da espécie. Gold: preço do pacote da classe × goldPackMultiplier. Pedras: do tipo do Pokémon (qualquer um dos dois).",
+    "steps": [
+      { "from": "common", "to": "rare",      "copies": 3, "essencePerClass": 150, "typeStones": 2, "goldPackMultiplier": 5 },
+      { "from": "rare",   "to": "legendary", "copies": 7, "essencePerClass": 450, "typeStones": 5, "goldPackMultiplier": 20 }
+    ]
+  },
+  "dismantle": {
+    "$comment": "Essência = essenceBase da raridade × nº do nível atual da carta (do OVR). Pedras do tipo do Pokémon.",
+    "common":    { "essenceBase": 5,   "typeStones": 0 },
+    "rare":      { "essenceBase": 25,  "typeStones": 1 },
+    "legendary": { "essenceBase": 120, "typeStones": 3 }
+  },
+  "ratings": {
+    "$comment": "statScale: o stat da carta comum vai de min (último do ranking daquele stat) a max (1º). statMax: teto de qualquer stat, já com a raridade. OVR = média ponderada (weights) dos 4 stats.",
+    "statScale": { "min": 10, "max": 85 },
+    "statMax": 99,
+    "weights": { "hp": 0.20, "atk": 0.30, "def": 0.25, "spe": 0.25 }
+  },
+  "damage": {
+    "defenseConstant": 25,
+    "critMultiplier": 1.5,
+    "critSpeedDivisor": 240,
+    "randomMin": 0.85,
+    "randomMax": 1.0,
+    "missChance": 0.05,
+    "immunityMultiplier": 0.25,
+    "turnLimit": 300
+  }
+}

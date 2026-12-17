@@ -1,0 +1,9 @@
+{
+  "name": "@put/data",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:species": "node scripts/build-species.mjs",
+    "build:species:refresh": "node scripts/build-species.mjs --refresh"
+  }
+}

@@ -1,0 +1,6775 @@
+{
+  "$meta": {
+    "generatedAt": "2026-12-16T19:39:32.099Z",
+    "count": 151,
+    "sources": {
+      "stats": "PokéAPI (https://pokeapi.co) — stats e tipos da Gen 1 via past_stats/past_types",
+      "art": "PMDCollab SpriteCollab (https://sprites.pmdcollab.org) — CC BY-NC 4.0, arte provisória; créditos em CREDITS.md"
+    },
+    "notes": "cardBase = valores base da Gen 1 usados no ranking; stats = stats da carta comum (GAME_DESIGN.md 4.4), já com statOverrides; a raridade soma pontos em cima. classTier = classe (grupo nos pacotes, pelo ranking das comuns); o nível da carta sai do OVR."
+  },
+  "species": [
+    {
+      "id": 1,
+      "key": "bulbasaur",
+      "name": "Bulbasaur",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 45,
+        "attack": 49,
+        "defense": 49,
+        "special": 65,
+        "speed": 45
+      },
+      "gen1Total": 253,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 45,
+        "atk": 65,
+        "def": 57,
+        "spe": 45
+      },
+      "stats": {
+        "hp": 28,
+        "atk": 26,
+        "def": 31,
+        "spe": 25
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0001/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0001/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0001/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "key": "ivysaur",
+      "name": "Ivysaur",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "evolvesFrom": 1,
+      "gen1": {
+        "hp": 60,
+        "attack": 62,
+        "defense": 63,
+        "special": 80,
+        "speed": 60
+      },
+      "gen1Total": 325,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 60,
+        "atk": 80,
+        "def": 71.5,
+        "spe": 60
+      },
+      "stats": {
+        "hp": 42,
+        "atk": 37,
+        "def": 52,
+        "spe": 39
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0002/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0002/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0002/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Emmuffin"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "key": "venusaur",
+      "name": "Venusaur",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "evolvesFrom": 2,
+      "gen1": {
+        "hp": 80,
+        "attack": 82,
+        "defense": 83,
+        "special": 100,
+        "speed": 80
+      },
+      "gen1Total": 425,
+      "classTier": 6,
+      "cardBase": {
+        "hp": 80,
+        "atk": 100,
+        "def": 91.5,
+        "spe": 80
+      },
+      "stats": {
+        "hp": 66,
+        "atk": 61,
+        "def": 74,
+        "spe": 57
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0003/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0003/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0003/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "<@!276175146304405514>",
+          "G〜"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "key": "charmander",
+      "name": "Charmander",
+      "types": [
+        "fire"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 39,
+        "attack": 52,
+        "defense": 43,
+        "special": 50,
+        "speed": 65
+      },
+      "gen1Total": 249,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 39,
+        "atk": 52,
+        "def": 46.5,
+        "spe": 65
+      },
+      "stats": {
+        "hp": 20,
+        "atk": 18,
+        "def": 22,
+        "spe": 44
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0004/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0004/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0004/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "key": "charmeleon",
+      "name": "Charmeleon",
+      "types": [
+        "fire"
+      ],
+      "evolvesFrom": 4,
+      "gen1": {
+        "hp": 58,
+        "attack": 64,
+        "defense": 58,
+        "special": 65,
+        "speed": 80
+      },
+      "gen1Total": 325,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 58,
+        "atk": 65,
+        "def": 61.5,
+        "spe": 80
+      },
+      "stats": {
+        "hp": 41,
+        "atk": 26,
+        "def": 38,
+        "spe": 57
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0005/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0005/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0005/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "0palite"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "bwappi",
+          "Grimlin"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "key": "charizard",
+      "name": "Charizard",
+      "types": [
+        "fire",
+        "flying"
+      ],
+      "evolvesFrom": 5,
+      "gen1": {
+        "hp": 78,
+        "attack": 84,
+        "defense": 78,
+        "special": 85,
+        "speed": 100
+      },
+      "gen1Total": 425,
+      "classTier": 6,
+      "cardBase": {
+        "hp": 78,
+        "atk": 85,
+        "def": 81.5,
+        "spe": 100
+      },
+      "stats": {
+        "hp": 65,
+        "atk": 46,
+        "def": 65,
+        "spe": 74
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0006/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0006/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0006/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "0palite"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "Emboarger"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "key": "squirtle",
+      "name": "Squirtle",
+      "types": [
+        "water"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 44,
+        "attack": 48,
+        "defense": 65,
+        "special": 50,
+        "speed": 43
+      },
+      "gen1Total": 250,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 44,
+        "atk": 50,
+        "def": 57.5,
+        "spe": 43
+      },
+      "stats": {
+        "hp": 27,
+        "atk": 16,
+        "def": 32,
+        "spe": 24
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0007/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0007/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0007/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "key": "wartortle",
+      "name": "Wartortle",
+      "types": [
+        "water"
+      ],
+      "evolvesFrom": 7,
+      "gen1": {
+        "hp": 59,
+        "attack": 63,
+        "defense": 80,
+        "special": 65,
+        "speed": 58
+      },
+      "gen1Total": 325,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 59,
+        "atk": 65,
+        "def": 72.5,
+        "spe": 58
+      },
+      "stats": {
+        "hp": 42,
+        "atk": 26,
+        "def": 53,
+        "spe": 39
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0008/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0008/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0008/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Emmuffin"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "key": "blastoise",
+      "name": "Blastoise",
+      "types": [
+        "water"
+      ],
+      "evolvesFrom": 8,
+      "gen1": {
+        "hp": 79,
+        "attack": 83,
+        "defense": 100,
+        "special": 85,
+        "speed": 78
+      },
+      "gen1Total": 425,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 79,
+        "atk": 85,
+        "def": 92.5,
+        "spe": 78
+      },
+      "stats": {
+        "hp": 66,
+        "atk": 46,
+        "def": 74,
+        "spe": 57
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0009/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0009/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0009/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Emmuffin",
+          "Top_Kec"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "key": "caterpie",
+      "name": "Caterpie",
+      "types": [
+        "bug"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 45,
+        "attack": 30,
+        "defense": 35,
+        "special": 20,
+        "speed": 45
+      },
+      "gen1Total": 175,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 45,
+        "atk": 30,
+        "def": 27.5,
+        "spe": 45
+      },
+      "stats": {
+        "hp": 28,
+        "atk": 12,
+        "def": 11,
+        "spe": 25
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0010/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0010/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0010/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Frostdrop1",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "key": "metapod",
+      "name": "Metapod",
+      "types": [
+        "bug"
+      ],
+      "evolvesFrom": 10,
+      "gen1": {
+        "hp": 50,
+        "attack": 20,
+        "defense": 55,
+        "special": 25,
+        "speed": 30
+      },
+      "gen1Total": 180,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 50,
+        "atk": 25,
+        "def": 40,
+        "spe": 30
+      },
+      "stats": {
+        "hp": 32,
+        "atk": 11,
+        "def": 16,
+        "spe": 13
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0011/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0011/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0011/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "baronessfaron",
+          "Blanky"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "key": "butterfree",
+      "name": "Butterfree",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "evolvesFrom": 11,
+      "gen1": {
+        "hp": 60,
+        "attack": 45,
+        "defense": 50,
+        "special": 80,
+        "speed": 70
+      },
+      "gen1Total": 305,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 60,
+        "atk": 80,
+        "def": 65,
+        "spe": 70
+      },
+      "stats": {
+        "hp": 42,
+        "atk": 37,
+        "def": 42,
+        "spe": 48
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0012/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0012/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0012/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Emmuffin"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "key": "weedle",
+      "name": "Weedle",
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 40,
+        "attack": 35,
+        "defense": 30,
+        "special": 20,
+        "speed": 50
+      },
+      "gen1Total": 175,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 40,
+        "atk": 35,
+        "def": 25,
+        "spe": 50
+      },
+      "stats": {
+        "hp": 20,
+        "atk": 12,
+        "def": 11,
+        "spe": 30
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0013/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0013/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0013/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Novie"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "key": "kakuna",
+      "name": "Kakuna",
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "evolvesFrom": 13,
+      "gen1": {
+        "hp": 45,
+        "attack": 25,
+        "defense": 50,
+        "special": 25,
+        "speed": 35
+      },
+      "gen1Total": 180,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 45,
+        "atk": 25,
+        "def": 37.5,
+        "spe": 35
+      },
+      "stats": {
+        "hp": 28,
+        "atk": 11,
+        "def": 14,
+        "spe": 16
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0014/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0014/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0014/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Caitemis"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "key": "beedrill",
+      "name": "Beedrill",
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "evolvesFrom": 14,
+      "gen1": {
+        "hp": 65,
+        "attack": 80,
+        "defense": 40,
+        "special": 45,
+        "speed": 75
+      },
+      "gen1Total": 305,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 65,
+        "atk": 80,
+        "def": 42.5,
+        "spe": 75
+      },
+      "stats": {
+        "hp": 51,
+        "atk": 37,
+        "def": 19,
+        "spe": 54
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0015/Normal.png",
+        "idleSheet": null,
+        "animData": null,
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Fable"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "key": "pidgey",
+      "name": "Pidgey",
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 40,
+        "attack": 45,
+        "defense": 40,
+        "special": 35,
+        "speed": 56
+      },
+      "gen1Total": 216,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 40,
+        "atk": 45,
+        "def": 37.5,
+        "spe": 56
+      },
+      "stats": {
+        "hp": 20,
+        "atk": 13,
+        "def": 14,
+        "spe": 38
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0016/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0016/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0016/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "JFain"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "JFain"
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "key": "pidgeotto",
+      "name": "Pidgeotto",
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "evolvesFrom": 16,
+      "gen1": {
+        "hp": 63,
+        "attack": 60,
+        "defense": 55,
+        "special": 50,
+        "speed": 71
+      },
+      "gen1Total": 299,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 63,
+        "atk": 60,
+        "def": 52.5,
+        "spe": 71
+      },
+      "stats": {
+        "hp": 51,
+        "atk": 22,
+        "def": 25,
+        "spe": 53
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0017/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0017/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0017/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Tainted#3886"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "key": "pidgeot",
+      "name": "Pidgeot",
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "evolvesFrom": 17,
+      "gen1": {
+        "hp": 83,
+        "attack": 80,
+        "defense": 75,
+        "special": 70,
+        "speed": 91
+      },
+      "gen1Total": 399,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 83,
+        "atk": 80,
+        "def": 72.5,
+        "spe": 91
+      },
+      "stats": {
+        "hp": 72,
+        "atk": 37,
+        "def": 53,
+        "spe": 70
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0018/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0018/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0018/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "FalafelPorpoise"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "key": "rattata",
+      "name": "Rattata",
+      "types": [
+        "normal"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 30,
+        "attack": 56,
+        "defense": 35,
+        "special": 25,
+        "speed": 72
+      },
+      "gen1Total": 218,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 30,
+        "atk": 56,
+        "def": 30,
+        "spe": 72
+      },
+      "stats": {
+        "hp": 12,
+        "atk": 21,
+        "def": 12,
+        "spe": 54
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0019/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0019/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0019/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Frostdrop1"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "key": "raticate",
+      "name": "Raticate",
+      "types": [
+        "normal"
+      ],
+      "evolvesFrom": 19,
+      "gen1": {
+        "hp": 55,
+        "attack": 81,
+        "defense": 60,
+        "special": 50,
+        "speed": 97
+      },
+      "gen1Total": 343,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 55,
+        "atk": 81,
+        "def": 55,
+        "spe": 97
+      },
+      "stats": {
+        "hp": 37,
+        "atk": 44,
+        "def": 28,
+        "spe": 74
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0020/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0020/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0020/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "G〜",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "key": "spearow",
+      "name": "Spearow",
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 40,
+        "attack": 60,
+        "defense": 30,
+        "special": 31,
+        "speed": 70
+      },
+      "gen1Total": 231,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 40,
+        "atk": 60,
+        "def": 30.5,
+        "spe": 70
+      },
+      "stats": {
+        "hp": 20,
+        "atk": 22,
+        "def": 12,
+        "spe": 48
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0021/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0021/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0021/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Blanky",
+          "Cloudy"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "key": "fearow",
+      "name": "Fearow",
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "evolvesFrom": 21,
+      "gen1": {
+        "hp": 65,
+        "attack": 90,
+        "defense": 65,
+        "special": 61,
+        "speed": 100
+      },
+      "gen1Total": 381,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 65,
+        "atk": 90,
+        "def": 63,
+        "spe": 100
+      },
+      "stats": {
+        "hp": 51,
+        "atk": 51,
+        "def": 41,
+        "spe": 74
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0022/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0022/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0022/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Caitemis"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "key": "ekans",
+      "name": "Ekans",
+      "types": [
+        "poison"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 35,
+        "attack": 60,
+        "defense": 44,
+        "special": 40,
+        "speed": 55
+      },
+      "gen1Total": 234,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 35,
+        "atk": 60,
+        "def": 42,
+        "spe": 55
+      },
+      "stats": {
+        "hp": 16,
+        "atk": 22,
+        "def": 19,
+        "spe": 33
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0023/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0023/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0023/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Fearless-Quit",
+          "TawnySoup"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "Emmuffin"
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "key": "arbok",
+      "name": "Arbok",
+      "types": [
+        "poison"
+      ],
+      "evolvesFrom": 23,
+      "gen1": {
+        "hp": 60,
+        "attack": 85,
+        "defense": 69,
+        "special": 65,
+        "speed": 80
+      },
+      "gen1Total": 359,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 60,
+        "atk": 85,
+        "def": 67,
+        "spe": 80
+      },
+      "stats": {
+        "hp": 42,
+        "atk": 46,
+        "def": 45,
+        "spe": 57
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0024/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0024/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0024/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Emmuffin"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "key": "pikachu",
+      "name": "Pikachu",
+      "types": [
+        "electric"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 35,
+        "attack": 55,
+        "defense": 30,
+        "special": 50,
+        "speed": 90
+      },
+      "gen1Total": 260,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 35,
+        "atk": 55,
+        "def": 40,
+        "spe": 90
+      },
+      "stats": {
+        "hp": 16,
+        "atk": 19,
+        "def": 16,
+        "spe": 65
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0025/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0025/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0025/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "key": "raichu",
+      "name": "Raichu",
+      "types": [
+        "electric"
+      ],
+      "evolvesFrom": 25,
+      "gen1": {
+        "hp": 60,
+        "attack": 90,
+        "defense": 55,
+        "special": 90,
+        "speed": 100
+      },
+      "gen1Total": 395,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 60,
+        "atk": 90,
+        "def": 72.5,
+        "spe": 100
+      },
+      "stats": {
+        "hp": 42,
+        "atk": 51,
+        "def": 53,
+        "spe": 74
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0026/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0026/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0026/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "G〜"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "Grimlin",
+          "Top_Kec"
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "key": "sandshrew",
+      "name": "Sandshrew",
+      "types": [
+        "ground"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 50,
+        "attack": 75,
+        "defense": 85,
+        "special": 30,
+        "speed": 40
+      },
+      "gen1Total": 280,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 50,
+        "atk": 75,
+        "def": 57.5,
+        "spe": 40
+      },
+      "stats": {
+        "hp": 32,
+        "atk": 35,
+        "def": 32,
+        "spe": 20
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0027/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0027/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0027/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Vex",
+          "ShyStarryRain"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "Emboarger",
+          "3P1C"
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "key": "sandslash",
+      "name": "Sandslash",
+      "types": [
+        "ground"
+      ],
+      "evolvesFrom": 27,
+      "gen1": {
+        "hp": 75,
+        "attack": 100,
+        "defense": 110,
+        "special": 55,
+        "speed": 65
+      },
+      "gen1Total": 405,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 75,
+        "atk": 100,
+        "def": 82.5,
+        "spe": 65
+      },
+      "stats": {
+        "hp": 63,
+        "atk": 61,
+        "def": 65,
+        "spe": 44
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0028/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0028/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0028/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "XModxGodX",
+          "Okami"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "Emmuffin"
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "key": "nidoran-f",
+      "name": "Nidoran♀",
+      "types": [
+        "poison"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 55,
+        "attack": 47,
+        "defense": 52,
+        "special": 40,
+        "speed": 41
+      },
+      "gen1Total": 235,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 55,
+        "atk": 47,
+        "def": 46,
+        "spe": 41
+      },
+      "stats": {
+        "hp": 37,
+        "atk": 15,
+        "def": 22,
+        "spe": 23
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0029/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0029/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0029/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "JFain",
+          "Fearless-Quit"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "key": "nidorina",
+      "name": "Nidorina",
+      "types": [
+        "poison"
+      ],
+      "evolvesFrom": 29,
+      "gen1": {
+        "hp": 70,
+        "attack": 62,
+        "defense": 67,
+        "special": 55,
+        "speed": 56
+      },
+      "gen1Total": 310,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 70,
+        "atk": 62,
+        "def": 61,
+        "spe": 56
+      },
+      "stats": {
+        "hp": 60,
+        "atk": 25,
+        "def": 38,
+        "spe": 38
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0030/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0030/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0030/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "TawnySoup"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "key": "nidoqueen",
+      "name": "Nidoqueen",
+      "types": [
+        "poison",
+        "ground"
+      ],
+      "evolvesFrom": 30,
+      "gen1": {
+        "hp": 90,
+        "attack": 82,
+        "defense": 87,
+        "special": 75,
+        "speed": 76
+      },
+      "gen1Total": 410,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 90,
+        "atk": 82,
+        "def": 81,
+        "spe": 76
+      },
+      "stats": {
+        "hp": 73,
+        "atk": 45,
+        "def": 64,
+        "spe": 56
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0031/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0031/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0031/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Emboarger",
+          "TawnySoup"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "key": "nidoran-m",
+      "name": "Nidoran♂",
+      "types": [
+        "poison"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 46,
+        "attack": 57,
+        "defense": 40,
+        "special": 40,
+        "speed": 50
+      },
+      "gen1Total": 233,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 46,
+        "atk": 57,
+        "def": 40,
+        "spe": 50
+      },
+      "stats": {
+        "hp": 31,
+        "atk": 21,
+        "def": 16,
+        "spe": 30
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0032/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0032/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0032/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "JFain"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "key": "nidorino",
+      "name": "Nidorino",
+      "types": [
+        "poison"
+      ],
+      "evolvesFrom": 32,
+      "gen1": {
+        "hp": 61,
+        "attack": 72,
+        "defense": 57,
+        "special": 55,
+        "speed": 65
+      },
+      "gen1Total": 310,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 61,
+        "atk": 72,
+        "def": 56,
+        "spe": 65
+      },
+      "stats": {
+        "hp": 50,
+        "atk": 35,
+        "def": 30,
+        "spe": 44
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0033/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0033/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0033/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "JustAGunk"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "key": "nidoking",
+      "name": "Nidoking",
+      "types": [
+        "poison",
+        "ground"
+      ],
+      "evolvesFrom": 33,
+      "gen1": {
+        "hp": 81,
+        "attack": 92,
+        "defense": 77,
+        "special": 75,
+        "speed": 85
+      },
+      "gen1Total": 410,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 81,
+        "atk": 92,
+        "def": 76,
+        "spe": 85
+      },
+      "stats": {
+        "hp": 71,
+        "atk": 55,
+        "def": 59,
+        "spe": 61
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0034/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0034/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0034/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "JFain",
+          "Emboarger"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "key": "clefairy",
+      "name": "Clefairy",
+      "types": [
+        "normal"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 70,
+        "attack": 45,
+        "defense": 48,
+        "special": 60,
+        "speed": 35
+      },
+      "gen1Total": 258,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 70,
+        "atk": 60,
+        "def": 54,
+        "spe": 35
+      },
+      "stats": {
+        "hp": 60,
+        "atk": 22,
+        "def": 28,
+        "spe": 16
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0035/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0035/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0035/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "estelstarlight"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "key": "clefable",
+      "name": "Clefable",
+      "types": [
+        "normal"
+      ],
+      "evolvesFrom": 35,
+      "gen1": {
+        "hp": 95,
+        "attack": 70,
+        "defense": 73,
+        "special": 85,
+        "speed": 60
+      },
+      "gen1Total": 383,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 95,
+        "atk": 85,
+        "def": 79,
+        "spe": 60
+      },
+      "stats": {
+        "hp": 78,
+        "atk": 46,
+        "def": 61,
+        "spe": 39
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0036/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0036/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0036/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "jackolanternjackalope",
+          "Estelarists"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "key": "vulpix",
+      "name": "Vulpix",
+      "types": [
+        "fire"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 38,
+        "attack": 41,
+        "defense": 40,
+        "special": 65,
+        "speed": 65
+      },
+      "gen1Total": 249,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 38,
+        "atk": 65,
+        "def": 52.5,
+        "spe": 65
+      },
+      "stats": {
+        "hp": 19,
+        "atk": 26,
+        "def": 25,
+        "spe": 44
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0037/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0037/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0037/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "key": "ninetales",
+      "name": "Ninetales",
+      "types": [
+        "fire"
+      ],
+      "evolvesFrom": 37,
+      "gen1": {
+        "hp": 73,
+        "attack": 76,
+        "defense": 75,
+        "special": 100,
+        "speed": 100
+      },
+      "gen1Total": 424,
+      "classTier": 6,
+      "cardBase": {
+        "hp": 73,
+        "atk": 100,
+        "def": 87.5,
+        "spe": 100
+      },
+      "stats": {
+        "hp": 63,
+        "atk": 61,
+        "def": 71,
+        "spe": 74
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0038/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0038/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0038/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "baronessfaron"
+        ]
+      }
+    },
+    {
+      "id": 39,
+      "key": "jigglypuff",
+      "name": "Jigglypuff",
+      "types": [
+        "normal"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 115,
+        "attack": 45,
+        "defense": 20,
+        "special": 25,
+        "speed": 20
+      },
+      "gen1Total": 225,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 115,
+        "atk": 45,
+        "def": 22.5,
+        "spe": 20
+      },
+      "stats": {
+        "hp": 83,
+        "atk": 13,
+        "def": 10,
+        "spe": 11
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0039/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0039/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0039/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Mojo",
+          "Emboarger"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "JFain"
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "key": "wigglytuff",
+      "name": "Wigglytuff",
+      "types": [
+        "normal"
+      ],
+      "evolvesFrom": 39,
+      "gen1": {
+        "hp": 140,
+        "attack": 70,
+        "defense": 45,
+        "special": 50,
+        "speed": 45
+      },
+      "gen1Total": 350,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 140,
+        "atk": 70,
+        "def": 47.5,
+        "spe": 45
+      },
+      "stats": {
+        "hp": 84,
+        "atk": 31,
+        "def": 23,
+        "spe": 25
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0040/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0040/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0040/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Estelarists",
+          "Gayschlatt"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "key": "zubat",
+      "name": "Zubat",
+      "types": [
+        "poison",
+        "flying"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 40,
+        "attack": 45,
+        "defense": 35,
+        "special": 40,
+        "speed": 55
+      },
+      "gen1Total": 215,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 40,
+        "atk": 45,
+        "def": 37.5,
+        "spe": 55
+      },
+      "stats": {
+        "hp": 20,
+        "atk": 13,
+        "def": 14,
+        "spe": 33
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0041/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0041/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0041/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "fledermaus"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "key": "golbat",
+      "name": "Golbat",
+      "types": [
+        "poison",
+        "flying"
+      ],
+      "evolvesFrom": 41,
+      "gen1": {
+        "hp": 75,
+        "attack": 80,
+        "defense": 70,
+        "special": 75,
+        "speed": 90
+      },
+      "gen1Total": 390,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 75,
+        "atk": 80,
+        "def": 72.5,
+        "spe": 90
+      },
+      "stats": {
+        "hp": 63,
+        "atk": 37,
+        "def": 53,
+        "spe": 65
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0042/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0042/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0042/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "JFain"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 43,
+      "key": "oddish",
+      "name": "Oddish",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 45,
+        "attack": 50,
+        "defense": 55,
+        "special": 75,
+        "speed": 30
+      },
+      "gen1Total": 255,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 45,
+        "atk": 75,
+        "def": 65,
+        "spe": 30
+      },
+      "stats": {
+        "hp": 28,
+        "atk": 35,
+        "def": 42,
+        "spe": 13
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0043/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0043/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0043/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Felis-Licht",
+          "ShyStarryRain"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 44,
+      "key": "gloom",
+      "name": "Gloom",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "evolvesFrom": 43,
+      "gen1": {
+        "hp": 60,
+        "attack": 65,
+        "defense": 70,
+        "special": 85,
+        "speed": 40
+      },
+      "gen1Total": 320,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 60,
+        "atk": 85,
+        "def": 77.5,
+        "spe": 40
+      },
+      "stats": {
+        "hp": 42,
+        "atk": 46,
+        "def": 59,
+        "spe": 20
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0044/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0044/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0044/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "chikorene"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 45,
+      "key": "vileplume",
+      "name": "Vileplume",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "evolvesFrom": 44,
+      "gen1": {
+        "hp": 75,
+        "attack": 80,
+        "defense": 85,
+        "special": 100,
+        "speed": 50
+      },
+      "gen1Total": 390,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 75,
+        "atk": 100,
+        "def": 92.5,
+        "spe": 50
+      },
+      "stats": {
+        "hp": 63,
+        "atk": 61,
+        "def": 74,
+        "spe": 30
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0045/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0045/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0045/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 46,
+      "key": "paras",
+      "name": "Paras",
+      "types": [
+        "bug",
+        "grass"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 35,
+        "attack": 70,
+        "defense": 55,
+        "special": 55,
+        "speed": 25
+      },
+      "gen1Total": 240,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 35,
+        "atk": 70,
+        "def": 55,
+        "spe": 25
+      },
+      "stats": {
+        "hp": 16,
+        "atk": 31,
+        "def": 28,
+        "spe": 12
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0046/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0046/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0046/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "G〜",
+          "bwappi"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 47,
+      "key": "parasect",
+      "name": "Parasect",
+      "types": [
+        "bug",
+        "grass"
+      ],
+      "evolvesFrom": 46,
+      "gen1": {
+        "hp": 60,
+        "attack": 95,
+        "defense": 80,
+        "special": 80,
+        "speed": 30
+      },
+      "gen1Total": 345,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 60,
+        "atk": 95,
+        "def": 80,
+        "spe": 30
+      },
+      "stats": {
+        "hp": 42,
+        "atk": 56,
+        "def": 62,
+        "spe": 13
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0047/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0047/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0047/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 48,
+      "key": "venonat",
+      "name": "Venonat",
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 60,
+        "attack": 55,
+        "defense": 50,
+        "special": 40,
+        "speed": 45
+      },
+      "gen1Total": 250,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 60,
+        "atk": 55,
+        "def": 45,
+        "spe": 45
+      },
+      "stats": {
+        "hp": 42,
+        "atk": 19,
+        "def": 21,
+        "spe": 25
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0048/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0048/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0048/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Blanky"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "anomalocaris"
+        ]
+      }
+    },
+    {
+      "id": 49,
+      "key": "venomoth",
+      "name": "Venomoth",
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "evolvesFrom": 48,
+      "gen1": {
+        "hp": 70,
+        "attack": 65,
+        "defense": 60,
+        "special": 90,
+        "speed": 90
+      },
+      "gen1Total": 375,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 70,
+        "atk": 90,
+        "def": 75,
+        "spe": 90
+      },
+      "stats": {
+        "hp": 60,
+        "atk": 51,
+        "def": 57,
+        "spe": 65
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0049/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0049/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0049/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "skygummi",
+          "Mooncaller"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 50,
+      "key": "diglett",
+      "name": "Diglett",
+      "types": [
+        "ground"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 10,
+        "attack": 55,
+        "defense": 25,
+        "special": 45,
+        "speed": 95
+      },
+      "gen1Total": 230,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 10,
+        "atk": 55,
+        "def": 35,
+        "spe": 95
+      },
+      "stats": {
+        "hp": 10,
+        "atk": 19,
+        "def": 13,
+        "spe": 71
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0050/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0050/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0050/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Estelarists",
+          "FlowerSnek"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 51,
+      "key": "dugtrio",
+      "name": "Dugtrio",
+      "types": [
+        "ground"
+      ],
+      "evolvesFrom": 50,
+      "gen1": {
+        "hp": 35,
+        "attack": 80,
+        "defense": 50,
+        "special": 70,
+        "speed": 120
+      },
+      "gen1Total": 355,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 35,
+        "atk": 80,
+        "def": 60,
+        "spe": 120
+      },
+      "stats": {
+        "hp": 16,
+        "atk": 37,
+        "def": 35,
+        "spe": 83
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0051/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0051/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0051/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Estelarists"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 52,
+      "key": "meowth",
+      "name": "Meowth",
+      "types": [
+        "normal"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 40,
+        "attack": 45,
+        "defense": 35,
+        "special": 40,
+        "speed": 90
+      },
+      "gen1Total": 250,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 40,
+        "atk": 45,
+        "def": 37.5,
+        "spe": 90
+      },
+      "stats": {
+        "hp": 20,
+        "atk": 13,
+        "def": 14,
+        "spe": 65
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0052/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0052/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0052/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "PhillipsYoung"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 53,
+      "key": "persian",
+      "name": "Persian",
+      "types": [
+        "normal"
+      ],
+      "evolvesFrom": 52,
+      "gen1": {
+        "hp": 65,
+        "attack": 70,
+        "defense": 60,
+        "special": 65,
+        "speed": 115
+      },
+      "gen1Total": 375,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 65,
+        "atk": 70,
+        "def": 62.5,
+        "spe": 115
+      },
+      "stats": {
+        "hp": 51,
+        "atk": 31,
+        "def": 39,
+        "spe": 82
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0053/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0053/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0053/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "baronessfaron",
+          "Emmuffin"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 54,
+      "key": "psyduck",
+      "name": "Psyduck",
+      "types": [
+        "water"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 50,
+        "attack": 52,
+        "defense": 48,
+        "special": 50,
+        "speed": 55
+      },
+      "gen1Total": 255,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 50,
+        "atk": 52,
+        "def": 49,
+        "spe": 55
+      },
+      "stats": {
+        "hp": 32,
+        "atk": 18,
+        "def": 25,
+        "spe": 33
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0054/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0054/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0054/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Felis-Licht",
+          "Morei"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 55,
+      "key": "golduck",
+      "name": "Golduck",
+      "types": [
+        "water"
+      ],
+      "evolvesFrom": 54,
+      "gen1": {
+        "hp": 80,
+        "attack": 82,
+        "defense": 78,
+        "special": 80,
+        "speed": 85
+      },
+      "gen1Total": 405,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 80,
+        "atk": 82,
+        "def": 79,
+        "spe": 85
+      },
+      "stats": {
+        "hp": 66,
+        "atk": 45,
+        "def": 61,
+        "spe": 61
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0055/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0055/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0055/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "JFain",
+          "Caitemis"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 56,
+      "key": "mankey",
+      "name": "Mankey",
+      "types": [
+        "fighting"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 40,
+        "attack": 80,
+        "defense": 35,
+        "special": 35,
+        "speed": 70
+      },
+      "gen1Total": 260,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 40,
+        "atk": 80,
+        "def": 35,
+        "spe": 70
+      },
+      "stats": {
+        "hp": 20,
+        "atk": 37,
+        "def": 13,
+        "spe": 48
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0056/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0056/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0056/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 57,
+      "key": "primeape",
+      "name": "Primeape",
+      "types": [
+        "fighting"
+      ],
+      "evolvesFrom": 56,
+      "gen1": {
+        "hp": 65,
+        "attack": 105,
+        "defense": 60,
+        "special": 60,
+        "speed": 95
+      },
+      "gen1Total": 385,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 65,
+        "atk": 105,
+        "def": 60,
+        "spe": 95
+      },
+      "stats": {
+        "hp": 51,
+        "atk": 67,
+        "def": 35,
+        "spe": 71
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0057/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0057/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0057/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 58,
+      "key": "growlithe",
+      "name": "Growlithe",
+      "types": [
+        "fire"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 55,
+        "attack": 70,
+        "defense": 45,
+        "special": 50,
+        "speed": 60
+      },
+      "gen1Total": 280,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 55,
+        "atk": 70,
+        "def": 47.5,
+        "spe": 60
+      },
+      "stats": {
+        "hp": 37,
+        "atk": 31,
+        "def": 23,
+        "spe": 39
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0058/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0058/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0058/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Deltex12",
+          "LT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "Emmuffin",
+          "JustAGunk"
+        ]
+      }
+    },
+    {
+      "id": 59,
+      "key": "arcanine",
+      "name": "Arcanine",
+      "types": [
+        "fire"
+      ],
+      "evolvesFrom": 58,
+      "gen1": {
+        "hp": 90,
+        "attack": 110,
+        "defense": 80,
+        "special": 80,
+        "speed": 95
+      },
+      "gen1Total": 455,
+      "classTier": 7,
+      "cardBase": {
+        "hp": 90,
+        "atk": 110,
+        "def": 80,
+        "spe": 95
+      },
+      "stats": {
+        "hp": 73,
+        "atk": 71,
+        "def": 62,
+        "spe": 71
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0059/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0059/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0059/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 60,
+      "key": "poliwag",
+      "name": "Poliwag",
+      "types": [
+        "water"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 40,
+        "attack": 50,
+        "defense": 40,
+        "special": 40,
+        "speed": 90
+      },
+      "gen1Total": 260,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 40,
+        "atk": 50,
+        "def": 40,
+        "spe": 90
+      },
+      "stats": {
+        "hp": 20,
+        "atk": 16,
+        "def": 16,
+        "spe": 65
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0060/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0060/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0060/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Axcel"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 61,
+      "key": "poliwhirl",
+      "name": "Poliwhirl",
+      "types": [
+        "water"
+      ],
+      "evolvesFrom": 60,
+      "gen1": {
+        "hp": 65,
+        "attack": 65,
+        "defense": 65,
+        "special": 50,
+        "speed": 90
+      },
+      "gen1Total": 335,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 65,
+        "atk": 65,
+        "def": 57.5,
+        "spe": 90
+      },
+      "stats": {
+        "hp": 51,
+        "atk": 26,
+        "def": 32,
+        "spe": 65
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0061/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0061/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0061/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "JFain"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 62,
+      "key": "poliwrath",
+      "name": "Poliwrath",
+      "types": [
+        "water",
+        "fighting"
+      ],
+      "evolvesFrom": 61,
+      "gen1": {
+        "hp": 90,
+        "attack": 85,
+        "defense": 95,
+        "special": 70,
+        "speed": 70
+      },
+      "gen1Total": 410,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 90,
+        "atk": 85,
+        "def": 82.5,
+        "spe": 70
+      },
+      "stats": {
+        "hp": 73,
+        "atk": 46,
+        "def": 65,
+        "spe": 48
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0062/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0062/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0062/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Magu",
+          "JustAGunk"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 63,
+      "key": "abra",
+      "name": "Abra",
+      "types": [
+        "psychic"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 25,
+        "attack": 20,
+        "defense": 15,
+        "special": 105,
+        "speed": 90
+      },
+      "gen1Total": 255,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 25,
+        "atk": 105,
+        "def": 60,
+        "spe": 90
+      },
+      "stats": {
+        "hp": 11,
+        "atk": 67,
+        "def": 35,
+        "spe": 65
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0063/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0063/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0063/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "JFain",
+          "cosmosully"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "Emmuffin"
+        ]
+      }
+    },
+    {
+      "id": 64,
+      "key": "kadabra",
+      "name": "Kadabra",
+      "types": [
+        "psychic"
+      ],
+      "evolvesFrom": 63,
+      "gen1": {
+        "hp": 40,
+        "attack": 35,
+        "defense": 30,
+        "special": 120,
+        "speed": 105
+      },
+      "gen1Total": 330,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 40,
+        "atk": 120,
+        "def": 75,
+        "spe": 105
+      },
+      "stats": {
+        "hp": 20,
+        "atk": 77,
+        "def": 57,
+        "spe": 79
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0064/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0064/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0064/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "0palite",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 65,
+      "key": "alakazam",
+      "name": "Alakazam",
+      "types": [
+        "psychic"
+      ],
+      "evolvesFrom": 64,
+      "gen1": {
+        "hp": 55,
+        "attack": 50,
+        "defense": 45,
+        "special": 135,
+        "speed": 120
+      },
+      "gen1Total": 405,
+      "classTier": 7,
+      "cardBase": {
+        "hp": 55,
+        "atk": 135,
+        "def": 90,
+        "spe": 120
+      },
+      "stats": {
+        "hp": 37,
+        "atk": 85,
+        "def": 73,
+        "spe": 83
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0065/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0065/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0065/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Estelarists"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 66,
+      "key": "machop",
+      "name": "Machop",
+      "types": [
+        "fighting"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 70,
+        "attack": 80,
+        "defense": 50,
+        "special": 35,
+        "speed": 35
+      },
+      "gen1Total": 270,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 70,
+        "atk": 80,
+        "def": 42.5,
+        "spe": 35
+      },
+      "stats": {
+        "hp": 60,
+        "atk": 37,
+        "def": 19,
+        "spe": 16
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0066/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0066/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0066/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Felis-Licht",
+          "Morei"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "Emboarger"
+        ]
+      }
+    },
+    {
+      "id": 67,
+      "key": "machoke",
+      "name": "Machoke",
+      "types": [
+        "fighting"
+      ],
+      "evolvesFrom": 66,
+      "gen1": {
+        "hp": 80,
+        "attack": 100,
+        "defense": 70,
+        "special": 50,
+        "speed": 45
+      },
+      "gen1Total": 345,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 80,
+        "atk": 100,
+        "def": 60,
+        "spe": 45
+      },
+      "stats": {
+        "hp": 66,
+        "atk": 61,
+        "def": 35,
+        "spe": 25
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0067/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0067/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0067/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "JFain"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 68,
+      "key": "machamp",
+      "name": "Machamp",
+      "types": [
+        "fighting"
+      ],
+      "evolvesFrom": 67,
+      "gen1": {
+        "hp": 90,
+        "attack": 130,
+        "defense": 80,
+        "special": 65,
+        "speed": 55
+      },
+      "gen1Total": 420,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 90,
+        "atk": 130,
+        "def": 72.5,
+        "spe": 55
+      },
+      "stats": {
+        "hp": 73,
+        "atk": 82,
+        "def": 53,
+        "spe": 33
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0068/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0068/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0068/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 69,
+      "key": "bellsprout",
+      "name": "Bellsprout",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 50,
+        "attack": 75,
+        "defense": 35,
+        "special": 70,
+        "speed": 40
+      },
+      "gen1Total": 270,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 50,
+        "atk": 75,
+        "def": 52.5,
+        "spe": 40
+      },
+      "stats": {
+        "hp": 32,
+        "atk": 35,
+        "def": 25,
+        "spe": 20
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0069/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0069/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0069/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "<@!436940337865293834>",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 70,
+      "key": "weepinbell",
+      "name": "Weepinbell",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "evolvesFrom": 69,
+      "gen1": {
+        "hp": 65,
+        "attack": 90,
+        "defense": 50,
+        "special": 85,
+        "speed": 55
+      },
+      "gen1Total": 345,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 65,
+        "atk": 90,
+        "def": 67.5,
+        "spe": 55
+      },
+      "stats": {
+        "hp": 51,
+        "atk": 51,
+        "def": 46,
+        "spe": 33
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0070/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0070/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0070/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "G〜"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 71,
+      "key": "victreebel",
+      "name": "Victreebel",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "evolvesFrom": 70,
+      "gen1": {
+        "hp": 80,
+        "attack": 105,
+        "defense": 65,
+        "special": 100,
+        "speed": 70
+      },
+      "gen1Total": 420,
+      "classTier": 6,
+      "cardBase": {
+        "hp": 80,
+        "atk": 105,
+        "def": 82.5,
+        "spe": 70
+      },
+      "stats": {
+        "hp": 66,
+        "atk": 67,
+        "def": 65,
+        "spe": 48
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0071/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0071/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0071/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 72,
+      "key": "tentacool",
+      "name": "Tentacool",
+      "types": [
+        "water",
+        "poison"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 40,
+        "attack": 40,
+        "defense": 35,
+        "special": 100,
+        "speed": 70
+      },
+      "gen1Total": 285,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 40,
+        "atk": 100,
+        "def": 67.5,
+        "spe": 70
+      },
+      "stats": {
+        "hp": 20,
+        "atk": 61,
+        "def": 46,
+        "spe": 48
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0072/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0072/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0072/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Caitemis",
+          "brookriver"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 73,
+      "key": "tentacruel",
+      "name": "Tentacruel",
+      "types": [
+        "water",
+        "poison"
+      ],
+      "evolvesFrom": 72,
+      "gen1": {
+        "hp": 80,
+        "attack": 70,
+        "defense": 65,
+        "special": 120,
+        "speed": 100
+      },
+      "gen1Total": 435,
+      "classTier": 7,
+      "cardBase": {
+        "hp": 80,
+        "atk": 120,
+        "def": 92.5,
+        "spe": 100
+      },
+      "stats": {
+        "hp": 66,
+        "atk": 77,
+        "def": 74,
+        "spe": 74
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0073/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0073/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0073/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 74,
+      "key": "geodude",
+      "name": "Geodude",
+      "types": [
+        "rock",
+        "ground"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 40,
+        "attack": 80,
+        "defense": 100,
+        "special": 30,
+        "speed": 20
+      },
+      "gen1Total": 270,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 40,
+        "atk": 80,
+        "def": 65,
+        "spe": 20
+      },
+      "stats": {
+        "hp": 20,
+        "atk": 37,
+        "def": 42,
+        "spe": 11
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0074/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0074/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0074/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "JustAGunk"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 75,
+      "key": "graveler",
+      "name": "Graveler",
+      "types": [
+        "rock",
+        "ground"
+      ],
+      "evolvesFrom": 74,
+      "gen1": {
+        "hp": 55,
+        "attack": 95,
+        "defense": 115,
+        "special": 45,
+        "speed": 35
+      },
+      "gen1Total": 345,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 55,
+        "atk": 95,
+        "def": 80,
+        "spe": 35
+      },
+      "stats": {
+        "hp": 37,
+        "atk": 56,
+        "def": 62,
+        "spe": 16
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0075/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0075/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0075/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Tainted#3886"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "Emmuffin"
+        ]
+      }
+    },
+    {
+      "id": 76,
+      "key": "golem",
+      "name": "Golem",
+      "types": [
+        "rock",
+        "ground"
+      ],
+      "evolvesFrom": 75,
+      "gen1": {
+        "hp": 80,
+        "attack": 110,
+        "defense": 130,
+        "special": 55,
+        "speed": 45
+      },
+      "gen1Total": 420,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 80,
+        "atk": 110,
+        "def": 92.5,
+        "spe": 45
+      },
+      "stats": {
+        "hp": 66,
+        "atk": 71,
+        "def": 74,
+        "spe": 25
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0076/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0076/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0076/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "Emmuffin"
+        ]
+      }
+    },
+    {
+      "id": 77,
+      "key": "ponyta",
+      "name": "Ponyta",
+      "types": [
+        "fire"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 50,
+        "attack": 85,
+        "defense": 55,
+        "special": 65,
+        "speed": 90
+      },
+      "gen1Total": 345,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 50,
+        "atk": 85,
+        "def": 60,
+        "spe": 90
+      },
+      "stats": {
+        "hp": 32,
+        "atk": 46,
+        "def": 35,
+        "spe": 65
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0077/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0077/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0077/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "JFain"
+        ]
+      }
+    },
+    {
+      "id": 78,
+      "key": "rapidash",
+      "name": "Rapidash",
+      "types": [
+        "fire"
+      ],
+      "evolvesFrom": 77,
+      "gen1": {
+        "hp": 65,
+        "attack": 100,
+        "defense": 70,
+        "special": 80,
+        "speed": 105
+      },
+      "gen1Total": 420,
+      "classTier": 6,
+      "cardBase": {
+        "hp": 65,
+        "atk": 100,
+        "def": 75,
+        "spe": 105
+      },
+      "stats": {
+        "hp": 51,
+        "atk": 61,
+        "def": 57,
+        "spe": 79
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0078/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0078/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0078/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "deltaflare",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 79,
+      "key": "slowpoke",
+      "name": "Slowpoke",
+      "types": [
+        "water",
+        "psychic"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 90,
+        "attack": 65,
+        "defense": 65,
+        "special": 40,
+        "speed": 15
+      },
+      "gen1Total": 275,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 90,
+        "atk": 65,
+        "def": 52.5,
+        "spe": 15
+      },
+      "stats": {
+        "hp": 73,
+        "atk": 26,
+        "def": 25,
+        "spe": 10
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0079/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0079/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0079/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "<@!136619914512433152>",
+          "Morei"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 80,
+      "key": "slowbro",
+      "name": "Slowbro",
+      "types": [
+        "water",
+        "psychic"
+      ],
+      "evolvesFrom": 79,
+      "gen1": {
+        "hp": 95,
+        "attack": 75,
+        "defense": 110,
+        "special": 80,
+        "speed": 30
+      },
+      "gen1Total": 390,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 95,
+        "atk": 80,
+        "def": 95,
+        "spe": 30
+      },
+      "stats": {
+        "hp": 78,
+        "atk": 37,
+        "def": 77,
+        "spe": 13
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0080/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0080/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0080/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Caitemis"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 81,
+      "key": "magnemite",
+      "name": "Magnemite",
+      "types": [
+        "electric"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 25,
+        "attack": 35,
+        "defense": 70,
+        "special": 95,
+        "speed": 45
+      },
+      "gen1Total": 270,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 25,
+        "atk": 95,
+        "def": 82.5,
+        "spe": 45
+      },
+      "stats": {
+        "hp": 11,
+        "atk": 56,
+        "def": 65,
+        "spe": 25
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0081/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0081/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0081/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Fearless-Quit",
+          "Emboarger"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 82,
+      "key": "magneton",
+      "name": "Magneton",
+      "types": [
+        "electric"
+      ],
+      "evolvesFrom": 81,
+      "gen1": {
+        "hp": 50,
+        "attack": 60,
+        "defense": 95,
+        "special": 120,
+        "speed": 70
+      },
+      "gen1Total": 395,
+      "classTier": 6,
+      "cardBase": {
+        "hp": 50,
+        "atk": 120,
+        "def": 107.5,
+        "spe": 70
+      },
+      "stats": {
+        "hp": 32,
+        "atk": 77,
+        "def": 82,
+        "spe": 48
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0082/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0082/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0082/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "SirViolet"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 83,
+      "key": "farfetchd",
+      "name": "Farfetch’d",
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 52,
+        "attack": 65,
+        "defense": 55,
+        "special": 58,
+        "speed": 60
+      },
+      "gen1Total": 290,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 52,
+        "atk": 65,
+        "def": 56.5,
+        "spe": 60
+      },
+      "stats": {
+        "hp": 37,
+        "atk": 26,
+        "def": 31,
+        "spe": 39
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0083/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0083/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0083/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Noo"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 84,
+      "key": "doduo",
+      "name": "Doduo",
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 35,
+        "attack": 85,
+        "defense": 45,
+        "special": 35,
+        "speed": 75
+      },
+      "gen1Total": 275,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 35,
+        "atk": 85,
+        "def": 40,
+        "spe": 75
+      },
+      "stats": {
+        "hp": 16,
+        "atk": 46,
+        "def": 16,
+        "spe": 54
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0084/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0084/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0084/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Ray2064"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 85,
+      "key": "dodrio",
+      "name": "Dodrio",
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "evolvesFrom": 84,
+      "gen1": {
+        "hp": 60,
+        "attack": 110,
+        "defense": 70,
+        "special": 60,
+        "speed": 100
+      },
+      "gen1Total": 400,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 60,
+        "atk": 110,
+        "def": 65,
+        "spe": 100
+      },
+      "stats": {
+        "hp": 42,
+        "atk": 71,
+        "def": 42,
+        "spe": 74
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0085/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0085/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0085/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Top_Kec"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 86,
+      "key": "seel",
+      "name": "Seel",
+      "types": [
+        "water"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 65,
+        "attack": 45,
+        "defense": 55,
+        "special": 70,
+        "speed": 45
+      },
+      "gen1Total": 280,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 65,
+        "atk": 70,
+        "def": 62.5,
+        "spe": 45
+      },
+      "stats": {
+        "hp": 51,
+        "atk": 31,
+        "def": 39,
+        "spe": 25
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0086/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0086/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0086/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 87,
+      "key": "dewgong",
+      "name": "Dewgong",
+      "types": [
+        "water",
+        "ice"
+      ],
+      "evolvesFrom": 86,
+      "gen1": {
+        "hp": 90,
+        "attack": 70,
+        "defense": 80,
+        "special": 95,
+        "speed": 70
+      },
+      "gen1Total": 405,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 90,
+        "atk": 95,
+        "def": 87.5,
+        "spe": 70
+      },
+      "stats": {
+        "hp": 73,
+        "atk": 56,
+        "def": 71,
+        "spe": 48
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0087/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0087/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0087/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Blanca"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 88,
+      "key": "grimer",
+      "name": "Grimer",
+      "types": [
+        "poison"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 80,
+        "attack": 80,
+        "defense": 50,
+        "special": 40,
+        "speed": 25
+      },
+      "gen1Total": 275,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 80,
+        "atk": 80,
+        "def": 45,
+        "spe": 25
+      },
+      "stats": {
+        "hp": 66,
+        "atk": 37,
+        "def": 21,
+        "spe": 12
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0088/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0088/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0088/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 89,
+      "key": "muk",
+      "name": "Muk",
+      "types": [
+        "poison"
+      ],
+      "evolvesFrom": 88,
+      "gen1": {
+        "hp": 105,
+        "attack": 105,
+        "defense": 75,
+        "special": 65,
+        "speed": 50
+      },
+      "gen1Total": 400,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 105,
+        "atk": 105,
+        "def": 70,
+        "spe": 50
+      },
+      "stats": {
+        "hp": 81,
+        "atk": 67,
+        "def": 50,
+        "spe": 30
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0089/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0089/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0089/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 90,
+      "key": "shellder",
+      "name": "Shellder",
+      "types": [
+        "water"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 30,
+        "attack": 65,
+        "defense": 100,
+        "special": 45,
+        "speed": 40
+      },
+      "gen1Total": 280,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 30,
+        "atk": 65,
+        "def": 72.5,
+        "spe": 40
+      },
+      "stats": {
+        "hp": 12,
+        "atk": 26,
+        "def": 53,
+        "spe": 20
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0090/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0090/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0090/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Emmuffin"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 91,
+      "key": "cloyster",
+      "name": "Cloyster",
+      "types": [
+        "water",
+        "ice"
+      ],
+      "evolvesFrom": 90,
+      "gen1": {
+        "hp": 50,
+        "attack": 95,
+        "defense": 180,
+        "special": 85,
+        "speed": 70
+      },
+      "gen1Total": 480,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 50,
+        "atk": 95,
+        "def": 132.5,
+        "spe": 70
+      },
+      "stats": {
+        "hp": 32,
+        "atk": 56,
+        "def": 85,
+        "spe": 48
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0091/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0091/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0091/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 92,
+      "key": "gastly",
+      "name": "Gastly",
+      "types": [
+        "ghost",
+        "poison"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 30,
+        "attack": 35,
+        "defense": 30,
+        "special": 100,
+        "speed": 80
+      },
+      "gen1Total": 275,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 30,
+        "atk": 100,
+        "def": 65,
+        "spe": 80
+      },
+      "stats": {
+        "hp": 12,
+        "atk": 61,
+        "def": 42,
+        "spe": 57
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0092/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0092/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0092/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "JFain"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 93,
+      "key": "haunter",
+      "name": "Haunter",
+      "types": [
+        "ghost",
+        "poison"
+      ],
+      "evolvesFrom": 92,
+      "gen1": {
+        "hp": 45,
+        "attack": 50,
+        "defense": 45,
+        "special": 115,
+        "speed": 95
+      },
+      "gen1Total": 350,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 45,
+        "atk": 115,
+        "def": 80,
+        "spe": 95
+      },
+      "stats": {
+        "hp": 28,
+        "atk": 75,
+        "def": 62,
+        "spe": 71
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0093/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0093/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0093/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "PhillipsYoung"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 94,
+      "key": "gengar",
+      "name": "Gengar",
+      "types": [
+        "ghost",
+        "poison"
+      ],
+      "evolvesFrom": 93,
+      "gen1": {
+        "hp": 60,
+        "attack": 65,
+        "defense": 60,
+        "special": 130,
+        "speed": 110
+      },
+      "gen1Total": 425,
+      "classTier": 7,
+      "cardBase": {
+        "hp": 60,
+        "atk": 130,
+        "def": 95,
+        "spe": 110
+      },
+      "stats": {
+        "hp": 42,
+        "atk": 82,
+        "def": 77,
+        "spe": 81
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0094/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0094/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0094/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "PhillipsYoung",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "Emboarger"
+        ]
+      }
+    },
+    {
+      "id": 95,
+      "key": "onix",
+      "name": "Onix",
+      "types": [
+        "rock",
+        "ground"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 35,
+        "attack": 45,
+        "defense": 160,
+        "special": 30,
+        "speed": 70
+      },
+      "gen1Total": 340,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 35,
+        "atk": 45,
+        "def": 95,
+        "spe": 70
+      },
+      "stats": {
+        "hp": 16,
+        "atk": 13,
+        "def": 77,
+        "spe": 48
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0095/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0095/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0095/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "baronessfaron",
+          "radpeepo"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 96,
+      "key": "drowzee",
+      "name": "Drowzee",
+      "types": [
+        "psychic"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 60,
+        "attack": 48,
+        "defense": 45,
+        "special": 90,
+        "speed": 42
+      },
+      "gen1Total": 285,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 60,
+        "atk": 90,
+        "def": 67.5,
+        "spe": 42
+      },
+      "stats": {
+        "hp": 42,
+        "atk": 51,
+        "def": 46,
+        "spe": 24
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0096/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0096/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0096/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "drawsstuff",
+          "G〜"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 97,
+      "key": "hypno",
+      "name": "Hypno",
+      "types": [
+        "psychic"
+      ],
+      "evolvesFrom": 96,
+      "gen1": {
+        "hp": 85,
+        "attack": 73,
+        "defense": 70,
+        "special": 115,
+        "speed": 67
+      },
+      "gen1Total": 410,
+      "classTier": 6,
+      "cardBase": {
+        "hp": 85,
+        "atk": 115,
+        "def": 92.5,
+        "spe": 67
+      },
+      "stats": {
+        "hp": 72,
+        "atk": 75,
+        "def": 74,
+        "spe": 47
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0097/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0097/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0097/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Caitemis"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 98,
+      "key": "krabby",
+      "name": "Krabby",
+      "types": [
+        "water"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 30,
+        "attack": 105,
+        "defense": 90,
+        "special": 25,
+        "speed": 50
+      },
+      "gen1Total": 300,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 30,
+        "atk": 105,
+        "def": 57.5,
+        "spe": 50
+      },
+      "stats": {
+        "hp": 12,
+        "atk": 67,
+        "def": 32,
+        "spe": 30
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0098/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0098/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0098/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "<@!967585139485999154>"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 99,
+      "key": "kingler",
+      "name": "Kingler",
+      "types": [
+        "water"
+      ],
+      "evolvesFrom": 98,
+      "gen1": {
+        "hp": 55,
+        "attack": 130,
+        "defense": 115,
+        "special": 50,
+        "speed": 75
+      },
+      "gen1Total": 425,
+      "classTier": 6,
+      "cardBase": {
+        "hp": 55,
+        "atk": 130,
+        "def": 82.5,
+        "spe": 75
+      },
+      "stats": {
+        "hp": 37,
+        "atk": 82,
+        "def": 65,
+        "spe": 54
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0099/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0099/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0099/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 100,
+      "key": "voltorb",
+      "name": "Voltorb",
+      "types": [
+        "electric"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 40,
+        "attack": 30,
+        "defense": 50,
+        "special": 55,
+        "speed": 100
+      },
+      "gen1Total": 275,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 40,
+        "atk": 55,
+        "def": 52.5,
+        "spe": 100
+      },
+      "stats": {
+        "hp": 20,
+        "atk": 19,
+        "def": 25,
+        "spe": 74
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0100/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0100/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0100/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "JFain"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "Emboarger"
+        ]
+      }
+    },
+    {
+      "id": 101,
+      "key": "electrode",
+      "name": "Electrode",
+      "types": [
+        "electric"
+      ],
+      "evolvesFrom": 100,
+      "gen1": {
+        "hp": 60,
+        "attack": 50,
+        "defense": 70,
+        "special": 80,
+        "speed": 140
+      },
+      "gen1Total": 400,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 60,
+        "atk": 80,
+        "def": 75,
+        "spe": 140
+      },
+      "stats": {
+        "hp": 42,
+        "atk": 37,
+        "def": 57,
+        "spe": 85
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0101/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0101/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0101/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "PhillipsYoung",
+          "G〜"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 102,
+      "key": "exeggcute",
+      "name": "Exeggcute",
+      "types": [
+        "grass",
+        "psychic"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 60,
+        "attack": 40,
+        "defense": 80,
+        "special": 60,
+        "speed": 40
+      },
+      "gen1Total": 280,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 60,
+        "atk": 60,
+        "def": 70,
+        "spe": 40
+      },
+      "stats": {
+        "hp": 42,
+        "atk": 22,
+        "def": 50,
+        "spe": 20
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0102/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0102/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0102/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 103,
+      "key": "exeggutor",
+      "name": "Exeggutor",
+      "types": [
+        "grass",
+        "psychic"
+      ],
+      "evolvesFrom": 102,
+      "gen1": {
+        "hp": 95,
+        "attack": 95,
+        "defense": 85,
+        "special": 125,
+        "speed": 55
+      },
+      "gen1Total": 455,
+      "classTier": 7,
+      "cardBase": {
+        "hp": 95,
+        "atk": 125,
+        "def": 105,
+        "spe": 55
+      },
+      "stats": {
+        "hp": 78,
+        "atk": 79,
+        "def": 81,
+        "spe": 33
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0103/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0103/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0103/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "bwappi"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 104,
+      "key": "cubone",
+      "name": "Cubone",
+      "types": [
+        "ground"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 50,
+        "attack": 50,
+        "defense": 95,
+        "special": 40,
+        "speed": 35
+      },
+      "gen1Total": 270,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 50,
+        "atk": 50,
+        "def": 67.5,
+        "spe": 35
+      },
+      "stats": {
+        "hp": 32,
+        "atk": 16,
+        "def": 46,
+        "spe": 16
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0104/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0104/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0104/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Felis-Licht",
+          "Emmuffin"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "Sceptile",
+          "Some_Shinx"
+        ]
+      }
+    },
+    {
+      "id": 105,
+      "key": "marowak",
+      "name": "Marowak",
+      "types": [
+        "ground"
+      ],
+      "evolvesFrom": 104,
+      "gen1": {
+        "hp": 60,
+        "attack": 80,
+        "defense": 110,
+        "special": 50,
+        "speed": 45
+      },
+      "gen1Total": 345,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 60,
+        "atk": 80,
+        "def": 80,
+        "spe": 45
+      },
+      "stats": {
+        "hp": 42,
+        "atk": 37,
+        "def": 62,
+        "spe": 25
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0105/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0105/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0105/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Emmuffin"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 106,
+      "key": "hitmonlee",
+      "name": "Hitmonlee",
+      "types": [
+        "fighting"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 50,
+        "attack": 120,
+        "defense": 53,
+        "special": 35,
+        "speed": 87
+      },
+      "gen1Total": 345,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 50,
+        "atk": 120,
+        "def": 44,
+        "spe": 87
+      },
+      "stats": {
+        "hp": 32,
+        "atk": 77,
+        "def": 20,
+        "spe": 64
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0106/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0106/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0106/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Tainted#3886",
+          "G〜"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 107,
+      "key": "hitmonchan",
+      "name": "Hitmonchan",
+      "types": [
+        "fighting"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 50,
+        "attack": 105,
+        "defense": 79,
+        "special": 35,
+        "speed": 76
+      },
+      "gen1Total": 345,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 50,
+        "atk": 105,
+        "def": 57,
+        "spe": 76
+      },
+      "stats": {
+        "hp": 32,
+        "atk": 67,
+        "def": 31,
+        "spe": 56
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0107/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0107/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0107/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 108,
+      "key": "lickitung",
+      "name": "Lickitung",
+      "types": [
+        "normal"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 90,
+        "attack": 55,
+        "defense": 75,
+        "special": 60,
+        "speed": 30
+      },
+      "gen1Total": 310,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 90,
+        "atk": 60,
+        "def": 67.5,
+        "spe": 30
+      },
+      "stats": {
+        "hp": 73,
+        "atk": 22,
+        "def": 46,
+        "spe": 13
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0108/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0108/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0108/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Shitpost_Sunkern"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 109,
+      "key": "koffing",
+      "name": "Koffing",
+      "types": [
+        "poison"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 40,
+        "attack": 65,
+        "defense": 95,
+        "special": 60,
+        "speed": 35
+      },
+      "gen1Total": 295,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 40,
+        "atk": 65,
+        "def": 77.5,
+        "spe": 35
+      },
+      "stats": {
+        "hp": 20,
+        "atk": 26,
+        "def": 59,
+        "spe": 16
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0109/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0109/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0109/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Caitemis"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 110,
+      "key": "weezing",
+      "name": "Weezing",
+      "types": [
+        "poison"
+      ],
+      "evolvesFrom": 109,
+      "gen1": {
+        "hp": 65,
+        "attack": 90,
+        "defense": 120,
+        "special": 85,
+        "speed": 60
+      },
+      "gen1Total": 420,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 65,
+        "atk": 90,
+        "def": 102.5,
+        "spe": 60
+      },
+      "stats": {
+        "hp": 51,
+        "atk": 51,
+        "def": 81,
+        "spe": 39
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0110/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0110/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0110/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 111,
+      "key": "rhyhorn",
+      "name": "Rhyhorn",
+      "types": [
+        "ground",
+        "rock"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 80,
+        "attack": 85,
+        "defense": 95,
+        "special": 30,
+        "speed": 25
+      },
+      "gen1Total": 315,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 80,
+        "atk": 85,
+        "def": 62.5,
+        "spe": 25
+      },
+      "stats": {
+        "hp": 66,
+        "atk": 46,
+        "def": 39,
+        "spe": 12
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0111/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0111/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0111/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "chikorene"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 112,
+      "key": "rhydon",
+      "name": "Rhydon",
+      "types": [
+        "ground",
+        "rock"
+      ],
+      "evolvesFrom": 111,
+      "gen1": {
+        "hp": 105,
+        "attack": 130,
+        "defense": 120,
+        "special": 45,
+        "speed": 40
+      },
+      "gen1Total": 440,
+      "classTier": 6,
+      "cardBase": {
+        "hp": 105,
+        "atk": 130,
+        "def": 82.5,
+        "spe": 40
+      },
+      "stats": {
+        "hp": 81,
+        "atk": 82,
+        "def": 65,
+        "spe": 20
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0112/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0112/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0112/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "PhillipsYoung"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 113,
+      "key": "chansey",
+      "name": "Chansey",
+      "types": [
+        "normal"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 250,
+        "attack": 5,
+        "defense": 5,
+        "special": 105,
+        "speed": 50
+      },
+      "gen1Total": 415,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 250,
+        "atk": 105,
+        "def": 55,
+        "spe": 50
+      },
+      "stats": {
+        "hp": 85,
+        "atk": 67,
+        "def": 28,
+        "spe": 30
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0113/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0113/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0113/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Mojo"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 114,
+      "key": "tangela",
+      "name": "Tangela",
+      "types": [
+        "grass"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 65,
+        "attack": 55,
+        "defense": 115,
+        "special": 100,
+        "speed": 60
+      },
+      "gen1Total": 395,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 65,
+        "atk": 100,
+        "def": 107.5,
+        "spe": 60
+      },
+      "stats": {
+        "hp": 51,
+        "atk": 61,
+        "def": 82,
+        "spe": 39
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0114/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0114/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0114/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "JFain",
+          "Morei"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 115,
+      "key": "kangaskhan",
+      "name": "Kangaskhan",
+      "types": [
+        "normal"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 105,
+        "attack": 95,
+        "defense": 80,
+        "special": 40,
+        "speed": 90
+      },
+      "gen1Total": 410,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 105,
+        "atk": 95,
+        "def": 60,
+        "spe": 90
+      },
+      "stats": {
+        "hp": 81,
+        "atk": 56,
+        "def": 35,
+        "spe": 65
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0115/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0115/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0115/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Top_Kec"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 116,
+      "key": "horsea",
+      "name": "Horsea",
+      "types": [
+        "water"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 30,
+        "attack": 40,
+        "defense": 70,
+        "special": 70,
+        "speed": 60
+      },
+      "gen1Total": 270,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 30,
+        "atk": 70,
+        "def": 70,
+        "spe": 60
+      },
+      "stats": {
+        "hp": 12,
+        "atk": 31,
+        "def": 50,
+        "spe": 39
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0116/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0116/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0116/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "frostibirb",
+          "Blanky"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 117,
+      "key": "seadra",
+      "name": "Seadra",
+      "types": [
+        "water"
+      ],
+      "evolvesFrom": 116,
+      "gen1": {
+        "hp": 55,
+        "attack": 65,
+        "defense": 95,
+        "special": 95,
+        "speed": 85
+      },
+      "gen1Total": 395,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 55,
+        "atk": 95,
+        "def": 95,
+        "spe": 85
+      },
+      "stats": {
+        "hp": 37,
+        "atk": 56,
+        "def": 77,
+        "spe": 61
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0117/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0117/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0117/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 118,
+      "key": "goldeen",
+      "name": "Goldeen",
+      "types": [
+        "water"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 45,
+        "attack": 67,
+        "defense": 60,
+        "special": 50,
+        "speed": 63
+      },
+      "gen1Total": 285,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 45,
+        "atk": 67,
+        "def": 55,
+        "spe": 63
+      },
+      "stats": {
+        "hp": 28,
+        "atk": 31,
+        "def": 28,
+        "spe": 43
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0118/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0118/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0118/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 119,
+      "key": "seaking",
+      "name": "Seaking",
+      "types": [
+        "water"
+      ],
+      "evolvesFrom": 118,
+      "gen1": {
+        "hp": 80,
+        "attack": 92,
+        "defense": 65,
+        "special": 80,
+        "speed": 68
+      },
+      "gen1Total": 385,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 80,
+        "atk": 92,
+        "def": 72.5,
+        "spe": 68
+      },
+      "stats": {
+        "hp": 66,
+        "atk": 55,
+        "def": 53,
+        "spe": 47
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0119/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0119/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0119/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 120,
+      "key": "staryu",
+      "name": "Staryu",
+      "types": [
+        "water"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 30,
+        "attack": 45,
+        "defense": 55,
+        "special": 70,
+        "speed": 85
+      },
+      "gen1Total": 285,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 30,
+        "atk": 70,
+        "def": 62.5,
+        "spe": 85
+      },
+      "stats": {
+        "hp": 12,
+        "atk": 31,
+        "def": 39,
+        "spe": 61
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0120/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0120/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0120/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "JustAGunk"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 121,
+      "key": "starmie",
+      "name": "Starmie",
+      "types": [
+        "water",
+        "psychic"
+      ],
+      "evolvesFrom": 120,
+      "gen1": {
+        "hp": 60,
+        "attack": 75,
+        "defense": 85,
+        "special": 100,
+        "speed": 115
+      },
+      "gen1Total": 435,
+      "classTier": 6,
+      "cardBase": {
+        "hp": 60,
+        "atk": 100,
+        "def": 92.5,
+        "spe": 115
+      },
+      "stats": {
+        "hp": 42,
+        "atk": 61,
+        "def": 74,
+        "spe": 82
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0121/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0121/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0121/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 122,
+      "key": "mr-mime",
+      "name": "Mr. Mime",
+      "types": [
+        "psychic"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 40,
+        "attack": 45,
+        "defense": 65,
+        "special": 100,
+        "speed": 90
+      },
+      "gen1Total": 340,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 40,
+        "atk": 100,
+        "def": 82.5,
+        "spe": 90
+      },
+      "stats": {
+        "hp": 20,
+        "atk": 61,
+        "def": 65,
+        "spe": 65
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0122/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0122/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0122/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 123,
+      "key": "scyther",
+      "name": "Scyther",
+      "types": [
+        "bug",
+        "flying"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 70,
+        "attack": 110,
+        "defense": 80,
+        "special": 55,
+        "speed": 105
+      },
+      "gen1Total": 420,
+      "classTier": 6,
+      "cardBase": {
+        "hp": 70,
+        "atk": 110,
+        "def": 67.5,
+        "spe": 105
+      },
+      "stats": {
+        "hp": 60,
+        "atk": 71,
+        "def": 46,
+        "spe": 79
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0123/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0123/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0123/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Noo",
+          "G〜"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 124,
+      "key": "jynx",
+      "name": "Jynx",
+      "types": [
+        "ice",
+        "psychic"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 65,
+        "attack": 50,
+        "defense": 35,
+        "special": 95,
+        "speed": 95
+      },
+      "gen1Total": 340,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 65,
+        "atk": 95,
+        "def": 65,
+        "spe": 95
+      },
+      "stats": {
+        "hp": 51,
+        "atk": 56,
+        "def": 42,
+        "spe": 71
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0124/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0124/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0124/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 125,
+      "key": "electabuzz",
+      "name": "Electabuzz",
+      "types": [
+        "electric"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 65,
+        "attack": 83,
+        "defense": 57,
+        "special": 85,
+        "speed": 105
+      },
+      "gen1Total": 395,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 65,
+        "atk": 85,
+        "def": 71,
+        "spe": 105
+      },
+      "stats": {
+        "hp": 51,
+        "atk": 46,
+        "def": 51,
+        "spe": 79
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0125/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0125/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0125/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Coksi"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 126,
+      "key": "magmar",
+      "name": "Magmar",
+      "types": [
+        "fire"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 65,
+        "attack": 95,
+        "defense": 57,
+        "special": 85,
+        "speed": 93
+      },
+      "gen1Total": 395,
+      "classTier": 5,
+      "cardBase": {
+        "hp": 65,
+        "atk": 95,
+        "def": 71,
+        "spe": 93
+      },
+      "stats": {
+        "hp": 51,
+        "atk": 56,
+        "def": 51,
+        "spe": 71
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0126/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0126/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0126/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Caitemis"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 127,
+      "key": "pinsir",
+      "name": "Pinsir",
+      "types": [
+        "bug"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 65,
+        "attack": 125,
+        "defense": 100,
+        "special": 55,
+        "speed": 85
+      },
+      "gen1Total": 430,
+      "classTier": 6,
+      "cardBase": {
+        "hp": 65,
+        "atk": 125,
+        "def": 77.5,
+        "spe": 85
+      },
+      "stats": {
+        "hp": 51,
+        "atk": 79,
+        "def": 59,
+        "spe": 61
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0127/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0127/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0127/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 128,
+      "key": "tauros",
+      "name": "Tauros",
+      "types": [
+        "normal"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 75,
+        "attack": 100,
+        "defense": 95,
+        "special": 70,
+        "speed": 110
+      },
+      "gen1Total": 450,
+      "classTier": 7,
+      "cardBase": {
+        "hp": 75,
+        "atk": 100,
+        "def": 82.5,
+        "spe": 110
+      },
+      "stats": {
+        "hp": 63,
+        "atk": 61,
+        "def": 65,
+        "spe": 81
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0128/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0128/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0128/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Emmuffin"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 129,
+      "key": "magikarp",
+      "name": "Magikarp",
+      "types": [
+        "water"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 20,
+        "attack": 10,
+        "defense": 55,
+        "special": 20,
+        "speed": 80
+      },
+      "gen1Total": 185,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 20,
+        "atk": 20,
+        "def": 37.5,
+        "spe": 80
+      },
+      "stats": {
+        "hp": 11,
+        "atk": 10,
+        "def": 14,
+        "spe": 57
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0129/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0129/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0129/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "JemDragons"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 130,
+      "key": "gyarados",
+      "name": "Gyarados",
+      "types": [
+        "water",
+        "flying"
+      ],
+      "evolvesFrom": 129,
+      "gen1": {
+        "hp": 95,
+        "attack": 125,
+        "defense": 79,
+        "special": 100,
+        "speed": 81
+      },
+      "gen1Total": 480,
+      "classTier": 7,
+      "cardBase": {
+        "hp": 95,
+        "atk": 125,
+        "def": 89.5,
+        "spe": 81
+      },
+      "stats": {
+        "hp": 78,
+        "atk": 79,
+        "def": 73,
+        "spe": 61
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0130/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0130/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0130/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 131,
+      "key": "lapras",
+      "name": "Lapras",
+      "types": [
+        "water",
+        "ice"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 130,
+        "attack": 85,
+        "defense": 80,
+        "special": 95,
+        "speed": 60
+      },
+      "gen1Total": 450,
+      "classTier": 6,
+      "cardBase": {
+        "hp": 130,
+        "atk": 95,
+        "def": 87.5,
+        "spe": 60
+      },
+      "stats": {
+        "hp": 83,
+        "atk": 56,
+        "def": 71,
+        "spe": 39
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0131/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0131/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0131/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "C_Pariah",
+          "silverfox88"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 132,
+      "key": "ditto",
+      "name": "Ditto",
+      "types": [
+        "normal"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 48,
+        "attack": 48,
+        "defense": 48,
+        "special": 48,
+        "speed": 48
+      },
+      "gen1Total": 240,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 48,
+        "atk": 48,
+        "def": 48,
+        "spe": 48
+      },
+      "stats": {
+        "hp": 31,
+        "atk": 16,
+        "def": 24,
+        "spe": 29
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0132/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0132/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0132/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "<@!787048769883602956>"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "Caitemis"
+        ]
+      }
+    },
+    {
+      "id": 133,
+      "key": "eevee",
+      "name": "Eevee",
+      "types": [
+        "normal"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 55,
+        "attack": 55,
+        "defense": 50,
+        "special": 65,
+        "speed": 55
+      },
+      "gen1Total": 280,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 55,
+        "atk": 65,
+        "def": 57.5,
+        "spe": 55
+      },
+      "stats": {
+        "hp": 37,
+        "atk": 26,
+        "def": 32,
+        "spe": 33
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0133/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0133/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0133/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 134,
+      "key": "vaporeon",
+      "name": "Vaporeon",
+      "types": [
+        "water"
+      ],
+      "evolvesFrom": 133,
+      "gen1": {
+        "hp": 130,
+        "attack": 65,
+        "defense": 60,
+        "special": 110,
+        "speed": 65
+      },
+      "gen1Total": 430,
+      "classTier": 6,
+      "cardBase": {
+        "hp": 130,
+        "atk": 110,
+        "def": 85,
+        "spe": 65
+      },
+      "stats": {
+        "hp": 83,
+        "atk": 71,
+        "def": 69,
+        "spe": 44
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0134/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0134/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0134/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 135,
+      "key": "jolteon",
+      "name": "Jolteon",
+      "types": [
+        "electric"
+      ],
+      "evolvesFrom": 133,
+      "gen1": {
+        "hp": 65,
+        "attack": 65,
+        "defense": 60,
+        "special": 110,
+        "speed": 130
+      },
+      "gen1Total": 430,
+      "classTier": 7,
+      "cardBase": {
+        "hp": 65,
+        "atk": 110,
+        "def": 85,
+        "spe": 130
+      },
+      "stats": {
+        "hp": 51,
+        "atk": 71,
+        "def": 69,
+        "spe": 84
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0135/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0135/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0135/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "baronessfaron",
+          "ShyStarryRain"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "dmDash"
+        ]
+      }
+    },
+    {
+      "id": 136,
+      "key": "flareon",
+      "name": "Flareon",
+      "types": [
+        "fire"
+      ],
+      "evolvesFrom": 133,
+      "gen1": {
+        "hp": 65,
+        "attack": 130,
+        "defense": 60,
+        "special": 110,
+        "speed": 65
+      },
+      "gen1Total": 430,
+      "classTier": 6,
+      "cardBase": {
+        "hp": 65,
+        "atk": 130,
+        "def": 85,
+        "spe": 65
+      },
+      "stats": {
+        "hp": 51,
+        "atk": 82,
+        "def": 69,
+        "spe": 44
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0136/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0136/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0136/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Vynnyal",
+          "ShyStarryRain"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "Ginnie",
+          "JFain"
+        ]
+      }
+    },
+    {
+      "id": 137,
+      "key": "porygon",
+      "name": "Porygon",
+      "types": [
+        "normal"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 65,
+        "attack": 60,
+        "defense": 70,
+        "special": 75,
+        "speed": 40
+      },
+      "gen1Total": 310,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 65,
+        "atk": 75,
+        "def": 72.5,
+        "spe": 40
+      },
+      "stats": {
+        "hp": 51,
+        "atk": 35,
+        "def": 53,
+        "spe": 20
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0137/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0137/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0137/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Mojo",
+          "Emmuffin"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 138,
+      "key": "omanyte",
+      "name": "Omanyte",
+      "types": [
+        "rock",
+        "water"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 35,
+        "attack": 40,
+        "defense": 100,
+        "special": 90,
+        "speed": 35
+      },
+      "gen1Total": 300,
+      "classTier": 3,
+      "cardBase": {
+        "hp": 35,
+        "atk": 90,
+        "def": 95,
+        "spe": 35
+      },
+      "stats": {
+        "hp": 16,
+        "atk": 51,
+        "def": 77,
+        "spe": 16
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0138/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0138/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0138/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Frostdrop1"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 139,
+      "key": "omastar",
+      "name": "Omastar",
+      "types": [
+        "rock",
+        "water"
+      ],
+      "evolvesFrom": 138,
+      "gen1": {
+        "hp": 70,
+        "attack": 60,
+        "defense": 125,
+        "special": 115,
+        "speed": 55
+      },
+      "gen1Total": 425,
+      "classTier": 6,
+      "cardBase": {
+        "hp": 70,
+        "atk": 115,
+        "def": 120,
+        "spe": 55
+      },
+      "stats": {
+        "hp": 60,
+        "atk": 75,
+        "def": 84,
+        "spe": 33
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0139/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0139/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0139/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 140,
+      "key": "kabuto",
+      "name": "Kabuto",
+      "types": [
+        "rock",
+        "water"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 30,
+        "attack": 80,
+        "defense": 90,
+        "special": 45,
+        "speed": 55
+      },
+      "gen1Total": 300,
+      "classTier": 2,
+      "cardBase": {
+        "hp": 30,
+        "atk": 80,
+        "def": 67.5,
+        "spe": 55
+      },
+      "stats": {
+        "hp": 12,
+        "atk": 37,
+        "def": 46,
+        "spe": 33
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0140/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0140/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0140/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Frostdrop1",
+          "G〜"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "anomalocaris"
+        ]
+      }
+    },
+    {
+      "id": 141,
+      "key": "kabutops",
+      "name": "Kabutops",
+      "types": [
+        "rock",
+        "water"
+      ],
+      "evolvesFrom": 140,
+      "gen1": {
+        "hp": 60,
+        "attack": 115,
+        "defense": 105,
+        "special": 70,
+        "speed": 80
+      },
+      "gen1Total": 430,
+      "classTier": 6,
+      "cardBase": {
+        "hp": 60,
+        "atk": 115,
+        "def": 87.5,
+        "spe": 80
+      },
+      "stats": {
+        "hp": 42,
+        "atk": 75,
+        "def": 71,
+        "spe": 57
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0141/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0141/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0141/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "G〜"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 142,
+      "key": "aerodactyl",
+      "name": "Aerodactyl",
+      "types": [
+        "rock",
+        "flying"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 80,
+        "attack": 105,
+        "defense": 65,
+        "special": 60,
+        "speed": 130
+      },
+      "gen1Total": 440,
+      "classTier": 6,
+      "cardBase": {
+        "hp": 80,
+        "atk": 105,
+        "def": 62.5,
+        "spe": 130
+      },
+      "stats": {
+        "hp": 66,
+        "atk": 67,
+        "def": 39,
+        "spe": 84
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0142/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0142/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0142/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Caitemis"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 143,
+      "key": "snorlax",
+      "name": "Snorlax",
+      "types": [
+        "normal"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 160,
+        "attack": 110,
+        "defense": 65,
+        "special": 65,
+        "speed": 30
+      },
+      "gen1Total": 430,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 160,
+        "atk": 110,
+        "def": 65,
+        "spe": 30
+      },
+      "stats": {
+        "hp": 85,
+        "atk": 71,
+        "def": 42,
+        "spe": 13
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0143/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0143/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0143/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "NOLASMOR",
+          "Emboarger"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 144,
+      "key": "articuno",
+      "name": "Articuno",
+      "types": [
+        "ice",
+        "flying"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 90,
+        "attack": 85,
+        "defense": 100,
+        "special": 125,
+        "speed": 85
+      },
+      "gen1Total": 485,
+      "classTier": 8,
+      "cardBase": {
+        "hp": 90,
+        "atk": 125,
+        "def": 112.5,
+        "spe": 85
+      },
+      "stats": {
+        "hp": 73,
+        "atk": 79,
+        "def": 84,
+        "spe": 61
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0144/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0144/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0144/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 145,
+      "key": "zapdos",
+      "name": "Zapdos",
+      "types": [
+        "electric",
+        "flying"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 90,
+        "attack": 90,
+        "defense": 85,
+        "special": 125,
+        "speed": 100
+      },
+      "gen1Total": 490,
+      "classTier": 8,
+      "cardBase": {
+        "hp": 90,
+        "atk": 125,
+        "def": 105,
+        "spe": 100
+      },
+      "stats": {
+        "hp": 73,
+        "atk": 79,
+        "def": 81,
+        "spe": 74
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0145/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0145/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0145/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 146,
+      "key": "moltres",
+      "name": "Moltres",
+      "types": [
+        "fire",
+        "flying"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 90,
+        "attack": 100,
+        "defense": 90,
+        "special": 125,
+        "speed": 90
+      },
+      "gen1Total": 495,
+      "classTier": 8,
+      "cardBase": {
+        "hp": 90,
+        "atk": 125,
+        "def": 107.5,
+        "spe": 90
+      },
+      "stats": {
+        "hp": 73,
+        "atk": 79,
+        "def": 82,
+        "spe": 65
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0146/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0146/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0146/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 147,
+      "key": "dratini",
+      "name": "Dratini",
+      "types": [
+        "dragon"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 41,
+        "attack": 64,
+        "defense": 45,
+        "special": 50,
+        "speed": 50
+      },
+      "gen1Total": 250,
+      "classTier": 1,
+      "cardBase": {
+        "hp": 41,
+        "atk": 64,
+        "def": 47.5,
+        "spe": 50
+      },
+      "stats": {
+        "hp": 27,
+        "atk": 25,
+        "def": 23,
+        "spe": 30
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0147/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0147/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0147/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Estelarists"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "JFain"
+        ]
+      }
+    },
+    {
+      "id": 148,
+      "key": "dragonair",
+      "name": "Dragonair",
+      "types": [
+        "dragon"
+      ],
+      "evolvesFrom": 147,
+      "gen1": {
+        "hp": 61,
+        "attack": 84,
+        "defense": 65,
+        "special": 70,
+        "speed": 70
+      },
+      "gen1Total": 350,
+      "classTier": 4,
+      "cardBase": {
+        "hp": 61,
+        "atk": 84,
+        "def": 67.5,
+        "spe": 70
+      },
+      "stats": {
+        "hp": 50,
+        "atk": 46,
+        "def": 46,
+        "spe": 48
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0148/Normal.png",
+        "idleSheet": null,
+        "animData": null,
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Emmuffin"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT"
+        ]
+      }
+    },
+    {
+      "id": 149,
+      "key": "dragonite",
+      "name": "Dragonite",
+      "types": [
+        "dragon",
+        "flying"
+      ],
+      "evolvesFrom": 148,
+      "gen1": {
+        "hp": 91,
+        "attack": 134,
+        "defense": 95,
+        "special": 100,
+        "speed": 80
+      },
+      "gen1Total": 500,
+      "classTier": 8,
+      "cardBase": {
+        "hp": 91,
+        "atk": 134,
+        "def": 97.5,
+        "spe": 80
+      },
+      "stats": {
+        "hp": 78,
+        "atk": 84,
+        "def": 80,
+        "spe": 57
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0149/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0149/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0149/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "Emboarger",
+          "AlexGroeger"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "SethY",
+          "Deeshura"
+        ]
+      }
+    },
+    {
+      "id": 150,
+      "key": "mewtwo",
+      "name": "Mewtwo",
+      "types": [
+        "psychic"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 106,
+        "attack": 110,
+        "defense": 90,
+        "special": 154,
+        "speed": 130
+      },
+      "gen1Total": 590,
+      "classTier": 8,
+      "cardBase": {
+        "hp": 106,
+        "atk": 154,
+        "def": 122,
+        "spe": 130
+      },
+      "stats": {
+        "hp": 82,
+        "atk": 85,
+        "def": 85,
+        "spe": 84
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0150/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0150/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0150/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "JFain"
+        ]
+      }
+    },
+    {
+      "id": 151,
+      "key": "mew",
+      "name": "Mew",
+      "types": [
+        "psychic"
+      ],
+      "evolvesFrom": null,
+      "gen1": {
+        "hp": 100,
+        "attack": 100,
+        "defense": 100,
+        "special": 100,
+        "speed": 100
+      },
+      "gen1Total": 500,
+      "classTier": 7,
+      "cardBase": {
+        "hp": 100,
+        "atk": 100,
+        "def": 100,
+        "spe": 100
+      },
+      "stats": {
+        "hp": 80,
+        "atk": 61,
+        "def": 80,
+        "spe": 74
+      },
+      "art": {
+        "source": "pmd-collab",
+        "placeholder": true,
+        "portrait": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0151/Normal.png",
+        "idleSheet": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0151/Idle-Anim.png",
+        "animData": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/0151/AnimData.xml",
+        "portraitCredits": [
+          "CHUNSOFT",
+          "G〜",
+          "baronessfaron"
+        ],
+        "spriteCredits": [
+          "CHUNSOFT",
+          "JFain"
+        ]
+      }
+    }
+  ]
+}
