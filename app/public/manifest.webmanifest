@@ -1,0 +1,17 @@
+{
+  "name": "Pokémon Ultimate Team",
+  "short_name": "Ultimate Team",
+  "description": "Abra pacotes, monte seu time de seis cartas e dispute copas contra treinadores.",
+  "lang": "pt-BR",
+  "start_url": "./#time",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#12141A",
+  "theme_color": "#12141A",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

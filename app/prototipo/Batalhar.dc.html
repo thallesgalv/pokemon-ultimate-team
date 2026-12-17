@@ -156,10 +156,7 @@ button{font-family:inherit}
       </sc-for>
     </section>
 
-    <div style="align-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
-      <button type="button" onClick="{{addEnergyDebug}}" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #2E3340; background: transparent; color: #A4A9B6; font-size: 12px; cursor: pointer">Debug: +120 de energia</button>
-      <button type="button" onClick="{{resetAll}}" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #2E3340; background: transparent; color: #A4A9B6; font-size: 12px; cursor: pointer">Zerar progresso do protótipo</button>
-    </div>
+    
   </main>
 
   <nav aria-label="Navegação principal" style="height: 72px; flex-shrink: 0; border-top: 1px solid #262A35; background: #15171E; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
@@ -1635,15 +1632,7 @@ class Component extends DCLogic {
       closeSheet: () => this.setState({ sheet: null }),
       resultOpen: !!result, result: resultVals,
       closeResult: () => this.setState({ result: null }),
-      battleOpen: !!this.state.battle, battle: this.battleVals(), toggleFast: () => this.toggleFast(), toggleFast4: () => this.setMult(4),
-      addEnergyDebug: () => { addEnergy(120); this.setState({ tick: Date.now() }); },
-      resetAll: () => {
-        clearSave();
-        applySavedCards();
-        COLLECTION = buildCollection();
-        const cups = savedCups();
-        this.setState({ gold: savedGold(), won: cups.won, active: cups.active, next: cups.next, team: playerTeam(), sheet: null, result: null });
-      }
+      battleOpen: !!this.state.battle, battle: this.battleVals(), toggleFast: () => this.toggleFast(), toggleFast4: () => this.setMult(4)
     };
   }
 }
