@@ -8,6 +8,15 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v0.2.0 — 2026-12-17
+
+- Loja: a tela ganhou mais espaço, sem o título no topo.
+- Loja: o jogo lembra o último pacote que você escolheu.
+- Loja: as chances de cada classe aparecem uma embaixo da outra.
+- Loja: a tabela de raridades abre e fecha com um toque, e fica como você deixou.
+- Loja: o resumo do pacote ficou mais limpo, sem o aviso de cartas repetidas.
+- Batalhar: removido o aviso de energia cheia (a energia já aparece no topo).
+
 ## v0.1.0 — 2026-12-17
 
 - Menu inferior sempre à vista, em qualquer tamanho de tela.

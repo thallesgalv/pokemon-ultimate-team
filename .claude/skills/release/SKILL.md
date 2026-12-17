@@ -8,6 +8,10 @@ description: Commit, tag e deploy do Pokémon Ultimate Team. Use SEMPRE que for 
 Todo commit na `main` é uma release com tag `vX.Y.Z`. Nunca rode `git commit` ou
 `git push` direto na `main`. Detalhes em `DOCS/RELEASES.md`.
 
+**Só lance com autorização.** Depois de cada mudança pedida, pergunte ao
+usuário se deve soltar a release (versão, changelog, commit e publish). Só siga
+os passos abaixo depois do "sim".
+
 ## Passos
 
 1. Confira o que mudou (`git status`, `git diff`).

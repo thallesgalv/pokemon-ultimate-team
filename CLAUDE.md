@@ -8,3 +8,6 @@
   skill `release` (`npm run release`), nunca `git commit` + `git push` direto.
   Todo commit é uma **minor** (padrão), salvo pedido explícito. Veja `DOCS/RELEASES.md`.
 - Toda mudança visível ao jogador ganha um item em `app/CHANGELOG.md` → `## Não lançado`.
+- **Depois de cada mudança pedida, pergunte se deve soltar uma release**
+  (versão + changelog + commit + publish). Não lance nada sem o "sim" do Thalles.
+  Enquanto isso, deixe o item do changelog pronto em `## Não lançado`.
