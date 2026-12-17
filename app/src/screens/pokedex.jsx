@@ -191,8 +191,8 @@ function cardVals(d, r, opts) {
     bx: -(i % COLS) * 80, by: -Math.floor(i / COLS) * 80,
     filter: owned ? 'none' : 'grayscale(1) brightness(0.45)',
     label: o.label || '',
-    frame: '', // moldura especial de rara/lendária desligada por enquanto: todas iguais à comum
-    tintOpacity: r === 2 ? 0.45 : r === 1 ? 0.28 : 0.38, // lendária: fundo da classe mais forte; rara: mais suave
+    frame: r === 2 && owned ? 'frame-leg' : '', // lendária: borda animada; rara e comum: borda simples
+    tintOpacity: r === 2 ? 0.8 : r === 1 ? 0.6 : 0.38, // rara: fundo da classe bem visível; lendária: ainda mais cor
     shineCls: r >= 1 && owned ? 'card-shine' : '', // brilho passando, sempre ativo nas raras e lendárias
     glowCls: ''
   };

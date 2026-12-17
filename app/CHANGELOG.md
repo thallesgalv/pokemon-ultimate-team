@@ -8,6 +8,13 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v0.5.0 — 2026-12-17
+
+- Cartas raras com muito mais cor da classe no fundo (dá para ver o dourado das cartas Ouro).
+- Cartas lendárias com ainda mais cor no fundo e uma borda animada.
+- Prêmio de consolação, 1 vez por dia: quando a energia chega a zero, você ganha gold para 3 pacotes e essência, conforme a copa mais forte que já venceu.
+- O aviso de energia esgotada mostra quanto falta para ganhar 1 de energia e para encher tudo.
+
 ## v0.4.0 — 2026-12-17
 
 - Loja: cartas que você já tem agora aparecem como "Já possui".
