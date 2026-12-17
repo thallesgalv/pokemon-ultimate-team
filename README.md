@@ -6,7 +6,7 @@ Projeto de fã, não comercial, de um jogo de cartas e montagem de time com bata
 
 - [Documento de Game Design](DOCS/GAME_DESIGN.md)
 - [Relatório de espécies](packages/data/reports/species-report.md)
-- [Build do jogo publicada](app/) (gerada no Claude; código-fonte ainda não está no repo)
+- [Código do jogo](app/) (React + Vite: `cd app && npm install && npm run dev`)
 - [Créditos da arte](packages/data/CREDITS.md)
 
 Pokémon é marca registrada da Nintendo, Game Freak e The Pokémon Company. Sprites do [PMDCollab SpriteCollab](https://sprites.pmdcollab.org) sob CC BY-NC 4.0.
