@@ -1,5 +1,8 @@
-html, body { margin: 0; height: 100%; background: #0B0D12; color: #F2F3F5; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; overscroll-behavior: none; }
-#root { min-height: 100dvh; display: flex; justify-content: center; }
+/* A página nunca rola nem "estica" (elástico do iOS/Android): fica presa na tela.
+   Só o miolo de cada tela (o <main> com rolagem) se move; cabeçalho e menu ficam parados. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0B0D12; color: #F2F3F5; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; overscroll-behavior: none; }
+body { position: fixed; inset: 0; }
+#root { height: 100%; display: flex; justify-content: center; }
 
 /* A tela ocupa exatamente a área visível (descontando barras do navegador e
    áreas seguras do celular), então o menu inferior fica sempre à vista e só o
@@ -8,7 +11,7 @@ html, body { margin: 0; height: 100%; background: #0B0D12; color: #F2F3F5; font-
 .app-shell {
   width: 100%;
   max-width: 390px;
-  height: 100dvh;
+  height: 100%;
   position: relative;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top);
@@ -32,3 +35,6 @@ html, body { margin: 0; height: 100%; background: #0B0D12; color: #F2F3F5; font-
 .screen { flex: 1; min-height: 0; position: relative; }
 .screen > div { width: 100% !important; height: 100% !important; }
 .scroll::-webkit-scrollbar { display: none; }
+/* a rolagem do miolo não passa para a página (sem arrastar as barras junto) */
+.screen .scroll, .screen main { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.topbar { touch-action: none; }

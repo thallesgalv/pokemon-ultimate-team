@@ -8,6 +8,12 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v0.8.0 — 2026-12-17
+
+- A aura de desvantagem agora usa um vermelho mais puro.
+- O filtro Vantagem / Desvantagem / Qualquer, ao trocar uma carta antes da batalha, lembra a última escolha.
+- O cabeçalho e o menu de baixo ficam parados no celular: só o meio da tela rola, sem a página inteira "esticar" junto.
+
 ## v0.7.0 — 2026-12-17
 
 - A aura vermelha de desvantagem, antes da batalha, agora pulsa devagar, num fade suave, em vez de piscar.
