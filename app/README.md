@@ -18,8 +18,3 @@ Versão React + Vite do protótipo validado no canvas. Progresso salvo no aparel
 
 Para mudar algo no jogo: edite o .dc.html em `prototipo/` e rode `npm run convert`,
 ou edite direto o .jsx em `src/screens/` (aí não reconverta aquela tela).
-
-## Publicação
-
-Contém nomes, sprites e ícones de Pokémon (marcas da Nintendo / The Pokémon Company).
-Mantenha com acesso restrito; não publique aberto.

@@ -1,0 +1,10 @@
+{
+  "name": "pokemon-ultimate-team-root",
+  "private": true,
+  "scripts": {
+    "postinstall": "npm ci --prefix app",
+    "dev": "npm run dev --prefix app",
+    "build": "npm run build --prefix app",
+    "preview": "npm run preview --prefix app"
+  }
+}
