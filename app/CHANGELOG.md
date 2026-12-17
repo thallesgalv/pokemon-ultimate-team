@@ -8,16 +8,18 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
-## v1.1.0 — 2026-12-17
+## v0.1.0 — 2026-12-17
 
 - Menu inferior sempre à vista, em qualquer tamanho de tela.
 - Dá para instalar o jogo como app na tela inicial do celular e jogar em tela cheia.
+- Quando sai uma versão nova, o jogo avisa e atualiza com um toque.
+- Depois de atualizar, as novidades aparecem sozinhas uma vez.
 - Novo cabeçalho fixo com sua energia, gold e essência.
 - A versão do jogo aparece no cabeçalho: toque nela para ver as novidades.
 - Loja: a tela agora rola, e as chances de cada classe não ficam mais escondidas atrás do menu.
 - Removidos os botões de teste "+120 de energia" e "Zerar progresso".
 
-## v1.0.0 — 2026-12-17
+## v0.0.1 — 2026-12-17
 
 - Primeira versão pública: Meu Time, Batalhar, Loja, Pokédex e Conquistas.
 - Progresso salvo no próprio aparelho.

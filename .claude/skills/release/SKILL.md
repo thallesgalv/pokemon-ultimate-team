@@ -14,13 +14,13 @@ Todo commit na `main` é uma release com tag `vX.Y.Z`. Nunca rode `git commit` o
 2. Edite `app/CHANGELOG.md`, seção `## Não lançado`: um item `- ` por mudança
    visível, em português, escrito para o jogador (aparece no modal Novidades do
    jogo). Nada de nomes de arquivo ou jargão técnico.
-3. Escolha o nível: `patch` (correção/ajuste), `minor` (novidade), `major`
-   (quebra o save). Na dúvida, pergunte.
+3. Nível: **todo commit é `minor`** (o padrão do script). Use `patch`, `major`
+   ou uma versão exata só se o usuário pedir explicitamente.
 4. Rode na raiz, com `--dry-run` primeiro para conferir:
 
    ```
-   npm run release -- minor --dry-run
-   npm run release -- minor --trailer "Co-Authored-By: <linha de atribuição>"
+   npm run release -- --dry-run
+   npm run release -- --trailer "Co-Authored-By: <linha de atribuição>"
    ```
 
    Passe cada linha de atribuição de commit exigida na sessão como um

@@ -6,5 +6,5 @@
   `npm run convert`, ele sobrescreveria as telas).
 - **Todo commit na `main` é uma release com tag.** Para commitar/publicar, use a
   skill `release` (`npm run release`), nunca `git commit` + `git push` direto.
-  Veja `DOCS/RELEASES.md`.
+  Todo commit é uma **minor** (padrão), salvo pedido explícito. Veja `DOCS/RELEASES.md`.
 - Toda mudança visível ao jogador ganha um item em `app/CHANGELOG.md` → `## Não lançado`.

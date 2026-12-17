@@ -11,9 +11,15 @@ jogo. O site só é publicado a partir dessas tags.
 3. Rode, na raiz do projeto:
 
    ```
-   npm run release -- patch    # correção:           1.1.0 → 1.1.1
-   npm run release -- minor    # novidade:           1.1.0 → 1.2.0
-   npm run release -- major    # mudança grande/quebra save: 1.1.0 → 2.0.0
+   npm run release             # padrão: minor, 0.1.0 → 0.2.0
+   ```
+
+   **Todo commit é uma minor**, a não ser que o Thalles peça outra coisa:
+
+   ```
+   npm run release -- patch    # 0.2.0 → 0.2.1
+   npm run release -- major    # 0.2.0 → 1.0.0
+   npm run release -- 1.0.0    # versão exata
    ```
 
    Use `--dry-run` para só ver o que seria feito.
@@ -39,10 +45,19 @@ A versão (`app/package.json`) aparece no cabeçalho fixo. Tocar nela abre o
 modal **Novidades**, que lê `app/CHANGELOG.md`. A seção **Não lançado** não
 aparece no jogo.
 
-## Qual número subir
+## Numeração
 
-| Mudou…                                         | Use     |
-|------------------------------------------------|---------|
-| Só correção, texto, ajuste visual              | `patch` |
-| Tela, função, carta, torneio novos             | `minor` |
-| Algo que zera ou quebra o progresso salvo      | `major` |
+A primeira versão foi a `v0.0.1`. Daí em diante cada release sobe a minor
+(`v0.1.0`, `v0.2.0`, …). `patch` e `major` só quando pedido explicitamente.
+
+## Atualização no app instalado (PWA)
+
+- O build publica `version.json` com a versão do site.
+- O jogo aberto confere esse arquivo ao voltar para a tela, ao ganhar foco e a
+  cada 5 minutos. Se a versão no ar for outra, aparece a faixa **Nova versão
+  disponível** com o botão **Atualizar** (recarrega o jogo).
+- O service worker busca sempre na rede primeiro, então abrir ou recarregar já
+  traz a versão nova; o cache só é usado offline.
+- Na primeira abertura depois de atualizar, o modal **Novidades** abre sozinho
+  uma vez.
+- O progresso do jogador (localStorage) não é afetado pela atualização.

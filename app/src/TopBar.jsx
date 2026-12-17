@@ -35,6 +35,15 @@ function parseChangelog(md) {
 }
 const RELEASES = parseChangelog(changelogMd);
 export const VERSION = __APP_VERSION__;
+const SEEN_KEY = 'put-versao-vista';
+
+// Versão publicada no site agora (version.json, sem cache). null se offline/dev.
+async function liveVersion() {
+  try {
+    const r = await fetch('./version.json', { cache: 'no-store' });
+    return r.ok ? (await r.json()).version : null;
+  } catch (e) { return null; }
+}
 
 const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace('.0', '') + 'kk' : n >= 1e4 ? Math.floor(n / 1e3) + 'k' : String(n));
 const fmtDate = (d) => { const m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${m[3]}/${m[2]}/${m[1]}` : d; };
@@ -47,7 +56,29 @@ const Essence = () => (<span aria-hidden="true" style={{ width: 12, height: 12, 
 
 export default function TopBar() {
   const [w, setW] = useState(readWallet);
-  const [open, setOpen] = useState(false);
+  // Depois de atualizar, mostra as novidades uma vez. Jogador novo só registra a versão.
+  const [open, setOpen] = useState(() => {
+    try {
+      const seen = localStorage.getItem(SEEN_KEY);
+      localStorage.setItem(SEEN_KEY, VERSION);
+      return !!seen && seen !== VERSION && RELEASES.some((r) => r.version === VERSION);
+    } catch (e) { return false; }
+  });
+  // Versão nova no ar enquanto o jogo está aberto (comum no app instalado, que fica em segundo plano).
+  const [update, setUpdate] = useState(null);
+  useEffect(() => {
+    if (import.meta.env.DEV) return;
+    const check = async () => {
+      if (document.visibilityState !== 'visible') return;
+      const v = await liveVersion();
+      if (v && v !== VERSION) setUpdate(v);
+    };
+    check();
+    const id = setInterval(check, 5 * 60 * 1000);
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('focus', check);
+    return () => { clearInterval(id); document.removeEventListener('visibilitychange', check); window.removeEventListener('focus', check); };
+  }, []);
   useEffect(() => {
     const tick = () => setW((prev) => { const n = readWallet(); return n.gold === prev.gold && n.essence === prev.essence && n.energy === prev.energy ? prev : n; });
     const id = setInterval(tick, 500);
@@ -76,6 +107,14 @@ export default function TopBar() {
           <span style={{ ...chip, gap: 7, paddingLeft: 9 }} aria-label={`Essência: ${w.essence}`}><Essence />{fmt(w.essence)}</span>
         </div>
       </header>
+      {update ? (
+        <div role="status" style={{ flexShrink: 0, display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', background: 'rgba(250, 204, 21, 0.12)', borderBottom: '1px solid #4A3F12', fontSize: 13, color: '#F2F3F5' }}>
+          <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: 4, background: '#FACC15', flexShrink: 0 }} />
+          <span style={{ flex: 1, minWidth: 0 }}>{'Nova versão v' + update + ' disponível'}</span>
+          <button type="button" onClick={() => window.location.reload()}
+            style={{ height: 32, padding: '0 14px', borderRadius: 16, border: 0, background: '#FACC15', color: '#12141A', fontSize: 13, fontWeight: 700, cursor: 'pointer', flexShrink: 0 }}>Atualizar</button>
+        </div>
+      ) : null}
 
       {open ? (
         <div onClick={() => setOpen(false)} style={{ position: 'absolute', zIndex: 300, inset: 0, background: 'rgba(5, 6, 9, 0.8)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>

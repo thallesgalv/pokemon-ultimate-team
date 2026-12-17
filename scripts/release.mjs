@@ -2,7 +2,9 @@
 // Cria uma release: versão nova + changelog + commit + tag + push.
 // Todo commit na main é uma release (veja DOCS/RELEASES.md).
 //
-//   npm run release -- <patch|minor|major|X.Y.Z> [--trailer "Chave: valor"]... [--no-push] [--dry-run]
+//   npm run release [-- <minor|patch|major|X.Y.Z>] [--trailer "Chave: valor"]... [--no-push] [--dry-run]
+//
+// Sem nível, sobe a minor (0.1.0 → 0.2.0): é o padrão para todo commit.
 //
 // O que faz, nesta ordem:
 //  1. confere: branch main, em dia com o origin, tag ainda não existe;
@@ -38,7 +40,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (!bump) bump = a;
   else die('argumento desconhecido: ' + a);
 }
-if (!bump) die('uso: npm run release -- <patch|minor|major|X.Y.Z> [--trailer "Chave: valor"] [--no-push] [--dry-run]');
+if (!bump) bump = 'minor';
 
 // 1. estado do git
 const branch = git('rev-parse', '--abbrev-ref', 'HEAD');
