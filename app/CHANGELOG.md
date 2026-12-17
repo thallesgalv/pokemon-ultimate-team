@@ -8,6 +8,10 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v0.7.0 — 2026-12-17
+
+- A aura vermelha de desvantagem, antes da batalha, agora pulsa devagar, num fade suave, em vez de piscar.
+
 ## v0.6.0 — 2026-12-17
 
 - A energia recarrega mais rápido: 1 ponto a cada 6 minutos, e de 0 a 120 em 12 horas (antes eram 20 horas).
