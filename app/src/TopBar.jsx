@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import changelogMd from '../CHANGELOG.md?raw';
+import { heldGold } from './walletHold.js';
 
 // Cabeçalho fixo: moedas do jogador + versão atual. Tocar na versão abre o changelog.
 // Lê o mesmo save das telas (localStorage). As telas gravam sem avisar a mesma aba,
@@ -15,7 +16,8 @@ function loadSave() {
 }
 function readWallet() {
   const s = loadSave();
-  const gold = typeof s.gold === 'number' ? s.gold : START_GOLD;
+  const held = heldGold();
+  const gold = held !== null ? held : typeof s.gold === 'number' ? s.gold : START_GOLD;
   const essence = s.essence || 0;
   const e = s.energy;
   let energy = ENERGY_MAX;

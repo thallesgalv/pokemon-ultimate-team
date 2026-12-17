@@ -113,6 +113,10 @@ function spendEnergy() {
 function onSaveChange(fn) {
   const handler = (e) => { if (e.key === SAVE_KEY || e.key === null) { applySavedCards(); fn(); } };
   window.addEventListener('storage', handler);
+  // O evento 'storage' só chega de OUTRAS abas. Dentro do app as telas trocam sem
+  // recarregar, e este módulo guarda a coleção lida quando carregou: ao abrir a tela,
+  // relê o save para pegar o que outra tela gravou (ex.: cartas tiradas na Loja).
+  applySavedCards(); fn();
   return () => window.removeEventListener('storage', handler);
 }
 const RARITIES = [{ name: 'Comum' }, { name: 'Rara' }, { name: 'Lendária' }];

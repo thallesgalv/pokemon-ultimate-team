@@ -8,6 +8,12 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v0.3.0 — 2026-12-17
+
+- Batalhar: o gold do topo só muda quando o resultado aparece, sem entregar o vencedor antes da hora.
+- Batalhar: removido o botão de teste que acelerava a batalha em 50x.
+- Cartas tiradas na Loja aparecem na hora na Pokédex, em Meu Time e nas outras telas, sem precisar fechar o jogo.
+
 ## v0.2.0 — 2026-12-17
 
 - Loja: a tela ganhou mais espaço, sem o título no topo.
