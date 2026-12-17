@@ -8,6 +8,13 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v0.4.0 — 2026-12-17
+
+- Loja: cartas que você já tem agora aparecem como "Já possui".
+- Antes da batalha: se o seu time passar do OVR da copa, o limite aparece ao lado do seu OVR.
+- Pokédex: o botão Aprimorar ficou azul, para não confundir com a cor da essência.
+- Cartas raras com fundo mais suave.
+
 ## v0.3.0 — 2026-12-17
 
 - Batalhar: o gold do topo só muda quando o resultado aparece, sem entregar o vencedor antes da hora.

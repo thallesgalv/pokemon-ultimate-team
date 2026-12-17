@@ -232,7 +232,7 @@ function cardVals(d, r, opts) {
     filter: owned ? 'none' : 'grayscale(1) brightness(0.45)',
     label: o.label || '',
     frame: '', // moldura especial de rara/lendária desligada por enquanto: todas iguais à comum
-    tintOpacity: r >= 1 ? 0.45 : 0.38, // raras e lendárias: fundo da classe mais forte
+    tintOpacity: r === 2 ? 0.45 : r === 1 ? 0.28 : 0.38, // lendária: fundo da classe mais forte; rara: mais suave
     shineCls: r >= 1 && owned ? 'card-shine' : '', // brilho passando, sempre ativo nas raras e lendárias
     glowCls: ''
   };

@@ -192,7 +192,7 @@ function cardVals(d, r, opts) {
     filter: owned ? 'none' : 'grayscale(1) brightness(0.45)',
     label: o.label || '',
     frame: '', // moldura especial de rara/lendária desligada por enquanto: todas iguais à comum
-    tintOpacity: r >= 1 ? 0.45 : 0.38, // raras e lendárias: fundo da classe mais forte
+    tintOpacity: r === 2 ? 0.45 : r === 1 ? 0.28 : 0.38, // lendária: fundo da classe mais forte; rara: mais suave
     shineCls: r >= 1 && owned ? 'card-shine' : '', // brilho passando, sempre ativo nas raras e lendárias
     glowCls: ''
   };
@@ -401,7 +401,7 @@ class Component extends DCLogic {
         },
         upCost: fmtGold(upCost),
         upDisabled: canUp ? 'false' : 'true', upCursor: canUp ? 'pointer' : 'not-allowed',
-        upBg: canUp ? '#B57EDC' : '#262A35', upFg: canUp ? '#12141A' : '#6B7180',
+        upBg: canUp ? '#4C9BEA' : '#262A35', upFg: canUp ? '#12141A' : '#6B7180',
         upNote: rarity >= 2 ? 'Já é lendária: raridade máxima'
           : hasNext ? 'Você já tem a versão ' + RARITIES[rarity + 1].name.toLowerCase()
           : !enough ? 'Falta ' + fmtGold(upCost - savedEssence()) + ' de essência'
