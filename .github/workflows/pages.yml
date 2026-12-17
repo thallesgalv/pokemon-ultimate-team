@@ -1,12 +1,13 @@
 name: Deploy GitHub Pages
 
+# Só publica releases: o push de uma tag vX.Y.Z (feito pelo `npm run release`).
 on:
   push:
-    branches: [main]
+    tags: ['v*']
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -19,6 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Tag e versão do jogo precisam bater
+        if: github.ref_type == 'tag'
+        run: |
+          v=$(node -p "require('./app/package.json').version")
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "::error::tag $GITHUB_REF_NAME, mas app/package.json diz $v"; exit 1; }
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -42,3 +48,16 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  github-release:
+    needs: deploy
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cria a release no GitHub com as notas do changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk -v h="## $GITHUB_REF_NAME " 'index($0,h)==1{on=1;next} on&&/^## /{exit} on' app/CHANGELOG.md > notes.md
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md

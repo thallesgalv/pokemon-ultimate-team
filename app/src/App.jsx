@@ -4,6 +4,7 @@ import Batalhar from './screens/batalhar.jsx';
 import Pacote from './screens/pacote.jsx';
 import Pokedex from './screens/pokedex.jsx';
 import Conquistas from './screens/conquistas.jsx';
+import TopBar from './TopBar.jsx';
 
 const SCREENS = { time: Time, batalhar: Batalhar, pacote: Pacote, pokedex: Pokedex, conquistas: Conquistas };
 const route = () => {
@@ -21,7 +22,10 @@ export default function App() {
   const Screen = SCREENS[screen];
   return (
     <div className="app-shell">
-      <Screen key={screen} />
+      <TopBar />
+      <div className="screen">
+        <Screen key={screen} />
+      </div>
     </div>
   );
 }

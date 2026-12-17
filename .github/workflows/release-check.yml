@@ -1,0 +1,18 @@
+name: Release check
+
+# Todo commit na main precisa ser uma release (ter a tag vX.Y.Z da versão do jogo).
+on:
+  push:
+    branches: [main]
+
+jobs:
+  tagged:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          v=$(node -p "require('./app/package.json').version")
+          tags=$(git tag --points-at HEAD)
+          echo "$tags" | grep -qx "v$v" || { echo "::error::o commit ${GITHUB_SHA::7} não tem a tag v$v. Use 'npm run release' (DOCS/RELEASES.md)."; exit 1; }

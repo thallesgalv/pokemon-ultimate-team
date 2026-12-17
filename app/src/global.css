@@ -14,5 +14,21 @@ html, body { margin: 0; height: 100%; background: #0B0D12; color: #F2F3F5; font-
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
   background: #15171E;
+  display: flex;
+  flex-direction: column;
 }
-.app-shell > div { width: 100% !important; height: 100% !important; }
+/* Cabeçalho fixo no topo, no mesmo estilo do menu inferior */
+.topbar {
+  height: 52px;
+  flex-shrink: 0;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #15171E;
+  border-bottom: 1px solid #262A35;
+  box-sizing: border-box;
+}
+.screen { flex: 1; min-height: 0; position: relative; }
+.screen > div { width: 100% !important; height: 100% !important; }
+.scroll::-webkit-scrollbar { display: none; }

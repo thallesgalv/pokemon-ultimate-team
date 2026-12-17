@@ -8,6 +8,7 @@ Projeto de fã, não comercial, de um jogo de cartas e montagem de time com bata
 - [Relatório de espécies](packages/data/reports/species-report.md)
 - [Código do jogo](app/) (React + Vite)
 - [Créditos da arte](packages/data/CREDITS.md)
+- [Novidades (changelog)](app/CHANGELOG.md) · [Como lançar uma versão](DOCS/RELEASES.md)
 
 ## Rodar localmente
 
