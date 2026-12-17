@@ -9,7 +9,7 @@ import { heldWallet } from './walletHold.js';
 const SAVE_KEY = 'put-prototipo-v1';
 const START_GOLD = 20;
 const ENERGY_MAX = 120;
-const ENERGY_MS = 10 * 60 * 1000;
+const ENERGY_MS = 6 * 60 * 1000;
 
 function loadSave() {
   try { return JSON.parse(window.localStorage.getItem(SAVE_KEY) || '{}') || {}; } catch (e) { return {}; }

@@ -8,6 +8,13 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v0.6.0 — 2026-12-17
+
+- A energia recarrega mais rápido: 1 ponto a cada 6 minutos, e de 0 a 120 em 12 horas (antes eram 20 horas).
+- Novo adversário: Caioshow, com Charizard, Dragonite, Gyarados, Pidgeot, Gengar e Alakazam. Aparece a partir da Copa Rubi.
+- Antes da batalha, os Pokémon do seu time com muita desvantagem de tipo contra o próximo treinador ganham uma aura vermelha pulsando.
+- Ao trocar uma carta antes da batalha, há um novo filtro: Vantagem (já vem marcado), Desvantagem ou Qualquer, contra o time do próximo treinador. As cartas com mais vantagem aparecem primeiro.
+
 ## v0.5.0 — 2026-12-17
 
 - Cartas raras com muito mais cor da classe no fundo (dá para ver o dourado das cartas Ouro).
