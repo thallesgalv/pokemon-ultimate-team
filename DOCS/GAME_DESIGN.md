@@ -365,7 +365,7 @@ Os pacotes são a **única forma de obter cartas**, e as cartas são um **recurs
 
 Regras da carta de escolha:
 - As 3 opções são sorteadas de forma independente, sempre com **raridade rara ou superior** (tabela 6.4). Isso garante pelo menos 1 carta rara+ por pacote, como no Hearthstone.
-- Se nenhuma carta do pacote atingir a garantia de classe (tabela 6.2), uma das opções é forçada a cumpri-la (ver 6.5).
+- Não há garantia de classe: cada carta, opções incluídas, segue só as chances de classe do pacote (6.3).
 - As opções não repetem espécie entre si.
 - A escolha é **obrigatória e definitiva**. Se o jogador fechar o app no meio, a escolha fica pendente e reaparece no próximo acesso (as 3 opções já estão salvas no servidor, então não dá para "re-sortear").
 
@@ -373,12 +373,14 @@ Regras da carta de escolha:
 
 Os preços crescem **×100 de um pacote para o próximo**, e as recompensas dos treinadores crescem **×10 por tier** (seção 10). Cada pacote corresponde a 2 tiers de treinador:
 
-| Pacote | Preço (gold) | Garantia de classe (cartas 1–3 ou escolha) | Farm típico |
-|---|---|---|---|
-| Pacote Novato | **5** | — | 5 vitórias contra treinadores **bronze** |
-| Pacote Desafiante | **500** | ≥ 1 espécie de classe ouro ou superior | 50 vitórias **prata** ou 5 vitórias **ouro** |
-| Pacote Líder | **50.000** | ≥ 1 espécie de classe esmeralda ou superior | 50 vitórias **esmeralda** ou 5 vitórias **safira** |
-| Pacote Mestre | **5.000.000** | ≥ 1 espécie de classe safira ou superior | 50 vitórias **rubi** ou 5 vitórias **ametista** |
+| Pacote | Preço (gold) | Farm típico |
+|---|---|---|
+| Pacote Novato | **5** | 5 vitórias contra treinadores **bronze** |
+| Pacote Desafiante | **500** | 50 vitórias **prata** ou 5 vitórias **ouro** |
+| Pacote Líder | **50.000** | 50 vitórias **esmeralda** ou 5 vitórias **safira** |
+| Pacote Mestre | **5.000.000** | 50 vitórias **rubi** ou 5 vitórias **ametista** |
+
+Nenhum pacote tem garantia de classe mínima: um pacote caro pode vir todo de classes baixas.
 
 A escala é exponencial, como num *idle game*:
 - **Dá para farmar em qualquer tier já liberado**, mas subir de tier vale muito a pena: cada tier paga 10× o anterior.
@@ -421,9 +423,8 @@ Com esses números, sai uma lendária a cada **~9 pacotes** em média (11% por p
 1. Validar que o jogador tem saldo e debitar o gold.
 2. **Cartas 1–3:** para cada uma, sortear a **classe** (6.3), sortear uma **espécie** de forma uniforme entre as espécies daquela classe, e sortear a **raridade** (6.4, coluna da esquerda).
 3. **Opções da carta 4:** sortear 3 opções do mesmo jeito, mas com raridade rara+ (6.4, coluna da direita), aplicando o *pity timer*, sem espécie repetida entre elas.
-4. **Garantia de classe:** se nenhuma das 6 cartas sorteadas (3 normais + 3 opções) atingiu o mínimo do pacote, uma das opções é sorteada de novo, restrita ao conjunto que cumpre a garantia. Assim a carta boa aparece **como opção**, e o jogador escolhe se quer ficar com ela.
-5. Gravar as cartas 1–3, as 3 opções (status `pending`) e a entrada em `pack_openings` (com a seed, para auditoria), junto com a transação.
-6. O jogador escolhe uma opção, e só então a 4ª carta é criada.
+4. Gravar as cartas 1–3, as 3 opções (status `pending`) e a entrada em `pack_openings` (com a seed, para auditoria), junto com a transação.
+5. O jogador escolhe uma opção, e só então a 4ª carta é criada.
 
 **Abertura animada:** o pacote treme e abre. As cartas 1–3 são viradas uma a uma, da pior para a melhor. Depois as 3 opções aparecem lado a lado, viradas para cima, para o jogador escolher. Cartas lendárias **brilham antes de virar**, à moda do *walkout* do FUT.
 

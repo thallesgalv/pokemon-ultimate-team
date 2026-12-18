@@ -8,6 +8,11 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v1.3.0 — 2026-12-18
+
+- Loja: ao abrir um pacote, o verso de cada carta agora tem a cor da classe dela (Bronze, Prata, Ouro…), não mais a cor do pacote. Dá para ter uma ideia do que vem antes de virar.
+- Pacotes sem garantia mínima: antes, Desafiante, Líder e Mestre sempre traziam ao menos uma carta de classe alta (Ouro, Esmeralda e Safira ou melhor). Agora cada carta segue só as chances de classe do pacote, então um pacote pode vir todo de classes baixas. O aviso de "Garantia mínima" também saiu da Loja.
+
 ## v1.2.0 — 2026-12-18
 
 - Antessala: ao trocar uma carta do time, os Pokémon que já estão no time não aparecem mais na lista (antes apareciam apagados, marcados "No time").
