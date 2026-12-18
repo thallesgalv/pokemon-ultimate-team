@@ -38,3 +38,26 @@ body { position: fixed; inset: 0; }
 /* a rolagem do miolo não passa para a página (sem arrastar as barras junto) */
 .screen .scroll, .screen main { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .topbar { touch-action: none; }
+
+/* ===== Cartas: vidro, contorno e efeitos da lendária (src/cardfx.jsx) =====
+   Paleta por nível: --fb = base (tom médio), --fh = realce (tom claro). */
+.ft1{--fb:#B06F33;--fh:#F0BE8A}.ft2{--fb:#8E97A8;--fh:#E6EBF2}.ft3{--fb:#D4A017;--fh:#FFE680}.ft4{--fb:#27AE60;--fh:#9EEBBE}
+.ft5{--fb:#4C9BEA;--fh:#A5CDF4}.ft6{--fb:#E0386F;--fh:#F7A2BF}.ft7{--fb:#B57EDC;--fh:#DABFED}.ft8{--fb:#4FB8DC;--fh:#D6F6FF}
+/* lâmina de vidro: reflexo no topo e sombra interna embaixo (todas as raridades) */
+.cardfx-glass{position:absolute;inset:0;border-radius:4px;pointer-events:none;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,0) 45%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -14px 24px -10px rgba(0,0,0,.4)}
+.cardfx-glass::before{content:'';position:absolute;left:-20%;right:-20%;top:-60%;height:95%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent)}
+/* contorno animado (rara e lendária): feixe girando por cima da borda de 2px, na paleta do nível */
+.frame-tier{position:absolute;box-sizing:border-box;inset:-2px;padding:2px;border-radius:6px;pointer-events:none;overflow:hidden;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.frame-tier::before{content:'';position:absolute;left:50%;top:50%;width:440px;height:440px;margin:-220px 0 0 -220px;animation:cardfx-spin 1.4s linear infinite;--ft:color-mix(in srgb,var(--fb) 45%,var(--fh));background:conic-gradient(var(--fb) 0deg,var(--fb) 95deg,var(--fh) 150deg,var(--ft) 175deg,var(--fb) 215deg,var(--fb) 275deg,var(--fh) 330deg,var(--ft) 355deg,var(--fb) 360deg)}
+@keyframes cardfx-spin{to{transform:rotate(360deg)}}
+/* lendária: glow respirando + foil suave no fundo */
+.cardfx-glow{position:absolute;inset:0;border-radius:4px;pointer-events:none;opacity:.6;background:radial-gradient(70% 55% at 30% 22%,color-mix(in srgb,var(--fh) 70%,transparent),transparent 70%),radial-gradient(60% 45% at 75% 85%,color-mix(in srgb,var(--fb) 55%,transparent),transparent 70%);background-size:160% 160%;animation:cardfx-glow 6s ease-in-out infinite alternate}
+@keyframes cardfx-glow{0%{background-position:0% 0%,100% 100%;filter:brightness(.8)}50%{filter:brightness(1.15)}100%{background-position:100% 60%,0% 30%;filter:brightness(.9)}}
+.cardfx-foil{position:absolute;inset:0;border-radius:4px;pointer-events:none;opacity:.6;mix-blend-mode:screen;background:linear-gradient(115deg,transparent 15%,color-mix(in srgb,var(--fb) 35%,transparent) 32%,color-mix(in srgb,var(--fh) 55%,transparent) 44%,rgba(255,255,255,.18) 50%,color-mix(in srgb,var(--fh) 45%,transparent) 56%,color-mix(in srgb,var(--fb) 30%,transparent) 68%,transparent 85%);background-size:300% 300%;animation:cardfx-foil 9s ease-in-out infinite alternate}
+@keyframes cardfx-foil{from{background-position:100% 0%}to{background-position:0% 100%}}
+/* lendária: aura pulsando por fora e raios estalando na borda */
+.cardfx-aura{position:absolute;inset:-2px;border-radius:6px;pointer-events:none;animation:cardfx-aura 1.8s ease-in-out infinite alternate}
+@keyframes cardfx-aura{from{box-shadow:0 0 8px 1px color-mix(in srgb,var(--fb) 45%,transparent)}to{box-shadow:0 0 22px 5px color-mix(in srgb,var(--fb) 75%,transparent)}}
+.cardfx-zap{position:absolute;left:-16px;top:-16px;width:calc(100% + 32px);height:calc(100% + 32px);z-index:7;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 2px var(--fh)) drop-shadow(0 0 5px var(--fb))}
+.cardfx-zap path{fill:none;stroke:var(--fh);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:0;animation:cardfx-zap 2.6s linear infinite}
+@keyframes cardfx-zap{0%{opacity:0}3%{opacity:1}6%{opacity:.3}9%{opacity:1}14%{opacity:.5}17%{opacity:1}24%{opacity:0}100%{opacity:0}}

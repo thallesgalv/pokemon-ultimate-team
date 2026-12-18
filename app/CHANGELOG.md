@@ -8,6 +8,14 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v1.4.0 — 2026-12-18
+
+- Aprimorar ficou mais caro e cresce com o nível da carta: 1.500 de essência para subir uma carta Bronze, e o custo sobe cada vez mais rápido a cada nível (Prata 3.000, Ouro 6.000, Esmeralda 15.000, Safira 37.500, Rubi 112.500, Ametista 337.500, Diamante 1.181.250).
+- Cartas com visual novo, em vidro. Todas ganharam um reflexo de vidro e o fundo na cor do nível ficou equilibrado: níveis de cor clara (Prata, Ouro, Diamante) não gritam mais que os outros. Raras agora têm um contorno animado na cor do nível. Lendárias têm o contorno animado, um brilho e um reflexo metálico se movendo devagar no fundo, uma aura pulsando e raios estalando na borda. O brilho passando ficou só nas lendárias.
+- Batalha: o replay ficou um pouco mais calmo (cerca de 12% mais lento), para dar tempo de acompanhar cada lance.
+- Batalha: imunidade agora é de verdade, como nos jogos. Elétrico em Pokémon de Terra, Normal em Fantasma, Terra em Voador e afins não causam dano nenhum (antes tiravam um pouquinho), e a carta mostra o carimbo IMUNE. Quando nenhum dos dois em campo consegue ferir o outro (Normal contra Misdreavus), o duelo acaba na hora: sai quem tem menos HP, com o carimbo IMPASSE.
+- Batalha: os avisos do lance agora aparecem como carimbos em cima dos atributos da carta, no lugar da faixa no topo da tela. A efetividade ficou mais clara: Ultra efetivo (×4, verde), Super efetivo (×2, verde-claro) e Resistiu (vermelho, no lugar de Pouco efetivo). Também há Golpe crítico (laranja), Errou e Mais rápido (amarelo, no lugar de Atacou primeiro). O carimbo de KO também desceu para cima dos atributos, deixando a arte do Pokémon à mostra.
+
 ## v1.3.0 — 2026-12-18
 
 - Loja: ao abrir um pacote, o verso de cada carta agora tem a cor da classe dela (Bronze, Prata, Ouro…), não mais a cor do pacote. Dá para ter uma ideia do que vem antes de virar.

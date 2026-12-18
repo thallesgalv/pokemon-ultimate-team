@@ -3,6 +3,7 @@
 import React from 'react';
 import { DCLogic, S } from '../dc.js';
 import { DATA } from '../species-data.js';
+import { CardFx, tintFor } from '../cardfx.jsx';
 import { CUPS } from '../league.js';
 import { achList } from '../achievements.js';
 
@@ -81,10 +82,11 @@ function scrapCard(d, r) {
   return gain;
 }
 // Aprimorar (4.3, só a parte de essência por enquanto): a carta sobe uma raridade.
-// Custo por nível da carta comum (bronze 1 … diamante 8): [comum → rara, rara → lendária].
-// Bronze e prata baratos; do ouro para cima sobe rápido (o passo para lendária custa 3× o primeiro).
-const UPGRADE_COST = [null, [150, 450], [300, 900], [800, 2400], [1500, 4500], [3000, 9000], [5000, 15000], [8000, 24000], [12000, 36000]];
-function upgradeCost(d, r) { return r >= 2 ? 0 : UPGRADE_COST[d[4][0][5]][r]; }
+// Custo pelo nível atual da carta (o aprimoramento a leva, em geral, ao nível seguinte):
+// 1.500 de bronze para prata; o custo multiplica a cada nível, ×2 nos dois primeiros e +0,5 no multiplicador a cada dois níveis
+// (×2, ×2, ×2,5, ×2,5, ×3, ×3, ×3,5). Bronze 1,5k · Prata 3k · Ouro 6k · Esmeralda 15k · Safira 37,5k · Rubi 112,5k · Ametista 337,5k · Diamante 1,18kk.
+const UPGRADE_COST = [null, 1500, 3000, 6000, 15000, 37500, 112500, 337500, 1181250];
+function upgradeCost(d, r) { return r >= 2 ? 0 : UPGRADE_COST[d[4][r][5]]; }
 function upgradeCard(d, r) {
   const cost = upgradeCost(d, r);
   if (r >= 2 || !d[4][r][6] || d[4][r + 1][6] || savedEssence() < cost) return false;
@@ -144,7 +146,7 @@ const BALLS = [
   ballSvg('#26272B', "<path d='M5.6 3.6v4.6M14.4 3.6v4.6' stroke='#F5C518' stroke-width='2.4' stroke-linecap='round'/>"),
   ballSvg('#7B3FA0', "<circle cx='5.4' cy='6.4' r='1.6' fill='#E86AA6'/><circle cx='14.6' cy='6.4' r='1.6' fill='#E86AA6'/><path d='M7.6 7.8V4.6l2.4 2 2.4-2v3.2' stroke='#fff' stroke-width='1.1' fill='none' stroke-linejoin='round'/>")
 ];
-// Seção 8.6: tabela de tipos corrigida (Gen 2+), com os 17 tipos da Gen 2. Imunidade vira ×0,25 (8.4).
+// Seção 8.6: tabela de tipos corrigida (Gen 2+), com os 17 tipos da Gen 2. Imunidade (×0) não causa dano (8.4).
 const TYPE_KEYS = ['normal', 'fire', 'water', 'grass', 'electric', 'ice', 'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel'];
 const TYPE_INFO = {
   normal: ['Normal', '#A8A77A'], fire: ['Fogo', '#EE8130'], water: ['Água', '#6390F0'], grass: ['Grama', '#7AC74C'],
@@ -172,8 +174,9 @@ const CHART = {
   dark: { fighting: 0.5, psychic: 2, ghost: 2, dark: 0.5, steel: 0.5 },
   steel: { fire: 0.5, water: 0.5, electric: 0.5, ice: 2, rock: 2, steel: 0.5 }
 };
+// imunidade (×0) zera o dano, também contra um Pokémon de dois tipos
 function eff(atk, defTypes) {
-  return defTypes.reduce((m, d) => { const v = CHART[atk][d]; return m * (v === undefined ? 1 : v === 0 ? 0.25 : v); }, 1);
+  return defTypes.reduce((m, d) => { const v = CHART[atk][d]; return m * (v === undefined ? 1 : v); }, 1);
 }
 const COLS = 13;
 const BY_ID = {};
@@ -238,9 +241,10 @@ function cardVals(d, r, opts) {
     bx: -(i % COLS) * 80, by: -Math.floor(i / COLS) * 80,
     filter: owned ? 'none' : 'grayscale(1) brightness(0.45)',
     label: o.label || '',
-    frame: r === 2 && owned ? 'frame-leg' : '', // lendária: borda animada; rara e comum: borda simples
-    tintOpacity: r === 2 ? 0.8 : r === 1 ? 0.6 : 0.38, // rara: fundo da classe bem visível; lendária: ainda mais cor
-    shineCls: r >= 1 && owned ? 'card-shine' : '', // brilho passando, sempre ativo nas raras e lendárias
+    frame: r >= 1 && owned ? 'frame-tier ft' + c[5] : '', // rara e lendária: contorno animado na paleta do nível (global.css)
+    tintOpacity: tintFor(r, c[5]), // fundo na cor do nível, mais forte quanto maior a raridade (src/cardfx.jsx)
+    shineCls: r === 2 && owned ? 'card-shine' : '', // brilho passando, só na lendária
+    fxR: r, fxTier: c[5], fxOwned: owned, // vidro e efeitos da lendária (<CardFx>)
     glowCls: ''
   };
 }

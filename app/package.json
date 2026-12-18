@@ -1,13 +1,15 @@
 {
   "name": "pokemon-ultimate-team",
   "private": true,
-  "version": "1.3.0",
+  "version": "1.4.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "convert": "python3 tools/convert.py prototipo src/screens tools/blobmap.json"
+    "convert": "python3 tools/convert.py prototipo src/screens tools/blobmap.json",
+    "test": "node --test tests/",
+    "test:fetch": "node tests/fetch-pokeapi.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

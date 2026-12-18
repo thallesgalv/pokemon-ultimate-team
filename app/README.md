@@ -7,6 +7,8 @@ Versão React + Vite do protótipo validado no canvas. Progresso salvo no aparel
     npm install
     npm run dev      # desenvolvimento
     npm run build    # gera dist/ (site estático)
+    npm test         # testes de tipos (tabela e tipos dos 251) contra a PokeAPI
+    npm run test:fetch  # baixa de novo a referência da PokeAPI (tests/fixtures/)
 
 ## Estrutura
 

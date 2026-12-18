@@ -1,0 +1,1769 @@
+{
+ "source": "https://pokeapi.co (dados da geração 2)",
+ "fetchedAt": "2026-12-18",
+ "generation": 2,
+ "chart": {
+  "normal": {
+   "rock": 0.5,
+   "steel": 0.5,
+   "ghost": 0
+  },
+  "fire": {
+   "bug": 2,
+   "steel": 2,
+   "grass": 2,
+   "ice": 2,
+   "rock": 0.5,
+   "fire": 0.5,
+   "water": 0.5,
+   "dragon": 0.5
+  },
+  "water": {
+   "ground": 2,
+   "rock": 2,
+   "fire": 2,
+   "water": 0.5,
+   "grass": 0.5,
+   "dragon": 0.5
+  },
+  "grass": {
+   "ground": 2,
+   "rock": 2,
+   "water": 2,
+   "flying": 0.5,
+   "poison": 0.5,
+   "bug": 0.5,
+   "steel": 0.5,
+   "fire": 0.5,
+   "grass": 0.5,
+   "dragon": 0.5
+  },
+  "electric": {
+   "flying": 2,
+   "water": 2,
+   "grass": 0.5,
+   "electric": 0.5,
+   "dragon": 0.5,
+   "ground": 0
+  },
+  "ice": {
+   "flying": 2,
+   "ground": 2,
+   "grass": 2,
+   "dragon": 2,
+   "steel": 0.5,
+   "fire": 0.5,
+   "water": 0.5,
+   "ice": 0.5
+  },
+  "fighting": {
+   "normal": 2,
+   "rock": 2,
+   "steel": 2,
+   "ice": 2,
+   "dark": 2,
+   "flying": 0.5,
+   "poison": 0.5,
+   "bug": 0.5,
+   "psychic": 0.5,
+   "ghost": 0
+  },
+  "poison": {
+   "grass": 2,
+   "poison": 0.5,
+   "ground": 0.5,
+   "rock": 0.5,
+   "ghost": 0.5,
+   "steel": 0
+  },
+  "ground": {
+   "poison": 2,
+   "rock": 2,
+   "steel": 2,
+   "fire": 2,
+   "electric": 2,
+   "bug": 0.5,
+   "grass": 0.5,
+   "flying": 0
+  },
+  "flying": {
+   "fighting": 2,
+   "bug": 2,
+   "grass": 2,
+   "rock": 0.5,
+   "steel": 0.5,
+   "electric": 0.5
+  },
+  "psychic": {
+   "fighting": 2,
+   "poison": 2,
+   "steel": 0.5,
+   "psychic": 0.5,
+   "dark": 0
+  },
+  "bug": {
+   "grass": 2,
+   "psychic": 2,
+   "dark": 2,
+   "fighting": 0.5,
+   "flying": 0.5,
+   "poison": 0.5,
+   "ghost": 0.5,
+   "steel": 0.5,
+   "fire": 0.5
+  },
+  "rock": {
+   "flying": 2,
+   "bug": 2,
+   "fire": 2,
+   "ice": 2,
+   "fighting": 0.5,
+   "ground": 0.5,
+   "steel": 0.5
+  },
+  "ghost": {
+   "ghost": 2,
+   "psychic": 2,
+   "dark": 0.5,
+   "steel": 0.5,
+   "normal": 0
+  },
+  "dragon": {
+   "dragon": 2,
+   "steel": 0.5
+  },
+  "dark": {
+   "ghost": 2,
+   "psychic": 2,
+   "fighting": 0.5,
+   "dark": 0.5,
+   "steel": 0.5
+  },
+  "steel": {
+   "rock": 2,
+   "ice": 2,
+   "steel": 0.5,
+   "fire": 0.5,
+   "water": 0.5,
+   "electric": 0.5
+  }
+ },
+ "species": {
+  "1": [
+   "bulbasaur",
+   [
+    "grass",
+    "poison"
+   ]
+  ],
+  "2": [
+   "ivysaur",
+   [
+    "grass",
+    "poison"
+   ]
+  ],
+  "3": [
+   "venusaur",
+   [
+    "grass",
+    "poison"
+   ]
+  ],
+  "4": [
+   "charmander",
+   [
+    "fire"
+   ]
+  ],
+  "5": [
+   "charmeleon",
+   [
+    "fire"
+   ]
+  ],
+  "6": [
+   "charizard",
+   [
+    "fire",
+    "flying"
+   ]
+  ],
+  "7": [
+   "squirtle",
+   [
+    "water"
+   ]
+  ],
+  "8": [
+   "wartortle",
+   [
+    "water"
+   ]
+  ],
+  "9": [
+   "blastoise",
+   [
+    "water"
+   ]
+  ],
+  "10": [
+   "caterpie",
+   [
+    "bug"
+   ]
+  ],
+  "11": [
+   "metapod",
+   [
+    "bug"
+   ]
+  ],
+  "12": [
+   "butterfree",
+   [
+    "bug",
+    "flying"
+   ]
+  ],
+  "13": [
+   "weedle",
+   [
+    "bug",
+    "poison"
+   ]
+  ],
+  "14": [
+   "kakuna",
+   [
+    "bug",
+    "poison"
+   ]
+  ],
+  "15": [
+   "beedrill",
+   [
+    "bug",
+    "poison"
+   ]
+  ],
+  "16": [
+   "pidgey",
+   [
+    "normal",
+    "flying"
+   ]
+  ],
+  "17": [
+   "pidgeotto",
+   [
+    "normal",
+    "flying"
+   ]
+  ],
+  "18": [
+   "pidgeot",
+   [
+    "normal",
+    "flying"
+   ]
+  ],
+  "19": [
+   "rattata",
+   [
+    "normal"
+   ]
+  ],
+  "20": [
+   "raticate",
+   [
+    "normal"
+   ]
+  ],
+  "21": [
+   "spearow",
+   [
+    "normal",
+    "flying"
+   ]
+  ],
+  "22": [
+   "fearow",
+   [
+    "normal",
+    "flying"
+   ]
+  ],
+  "23": [
+   "ekans",
+   [
+    "poison"
+   ]
+  ],
+  "24": [
+   "arbok",
+   [
+    "poison"
+   ]
+  ],
+  "25": [
+   "pikachu",
+   [
+    "electric"
+   ]
+  ],
+  "26": [
+   "raichu",
+   [
+    "electric"
+   ]
+  ],
+  "27": [
+   "sandshrew",
+   [
+    "ground"
+   ]
+  ],
+  "28": [
+   "sandslash",
+   [
+    "ground"
+   ]
+  ],
+  "29": [
+   "nidoran-f",
+   [
+    "poison"
+   ]
+  ],
+  "30": [
+   "nidorina",
+   [
+    "poison"
+   ]
+  ],
+  "31": [
+   "nidoqueen",
+   [
+    "poison",
+    "ground"
+   ]
+  ],
+  "32": [
+   "nidoran-m",
+   [
+    "poison"
+   ]
+  ],
+  "33": [
+   "nidorino",
+   [
+    "poison"
+   ]
+  ],
+  "34": [
+   "nidoking",
+   [
+    "poison",
+    "ground"
+   ]
+  ],
+  "35": [
+   "clefairy",
+   [
+    "normal"
+   ]
+  ],
+  "36": [
+   "clefable",
+   [
+    "normal"
+   ]
+  ],
+  "37": [
+   "vulpix",
+   [
+    "fire"
+   ]
+  ],
+  "38": [
+   "ninetales",
+   [
+    "fire"
+   ]
+  ],
+  "39": [
+   "jigglypuff",
+   [
+    "normal"
+   ]
+  ],
+  "40": [
+   "wigglytuff",
+   [
+    "normal"
+   ]
+  ],
+  "41": [
+   "zubat",
+   [
+    "poison",
+    "flying"
+   ]
+  ],
+  "42": [
+   "golbat",
+   [
+    "poison",
+    "flying"
+   ]
+  ],
+  "43": [
+   "oddish",
+   [
+    "grass",
+    "poison"
+   ]
+  ],
+  "44": [
+   "gloom",
+   [
+    "grass",
+    "poison"
+   ]
+  ],
+  "45": [
+   "vileplume",
+   [
+    "grass",
+    "poison"
+   ]
+  ],
+  "46": [
+   "paras",
+   [
+    "bug",
+    "grass"
+   ]
+  ],
+  "47": [
+   "parasect",
+   [
+    "bug",
+    "grass"
+   ]
+  ],
+  "48": [
+   "venonat",
+   [
+    "bug",
+    "poison"
+   ]
+  ],
+  "49": [
+   "venomoth",
+   [
+    "bug",
+    "poison"
+   ]
+  ],
+  "50": [
+   "diglett",
+   [
+    "ground"
+   ]
+  ],
+  "51": [
+   "dugtrio",
+   [
+    "ground"
+   ]
+  ],
+  "52": [
+   "meowth",
+   [
+    "normal"
+   ]
+  ],
+  "53": [
+   "persian",
+   [
+    "normal"
+   ]
+  ],
+  "54": [
+   "psyduck",
+   [
+    "water"
+   ]
+  ],
+  "55": [
+   "golduck",
+   [
+    "water"
+   ]
+  ],
+  "56": [
+   "mankey",
+   [
+    "fighting"
+   ]
+  ],
+  "57": [
+   "primeape",
+   [
+    "fighting"
+   ]
+  ],
+  "58": [
+   "growlithe",
+   [
+    "fire"
+   ]
+  ],
+  "59": [
+   "arcanine",
+   [
+    "fire"
+   ]
+  ],
+  "60": [
+   "poliwag",
+   [
+    "water"
+   ]
+  ],
+  "61": [
+   "poliwhirl",
+   [
+    "water"
+   ]
+  ],
+  "62": [
+   "poliwrath",
+   [
+    "water",
+    "fighting"
+   ]
+  ],
+  "63": [
+   "abra",
+   [
+    "psychic"
+   ]
+  ],
+  "64": [
+   "kadabra",
+   [
+    "psychic"
+   ]
+  ],
+  "65": [
+   "alakazam",
+   [
+    "psychic"
+   ]
+  ],
+  "66": [
+   "machop",
+   [
+    "fighting"
+   ]
+  ],
+  "67": [
+   "machoke",
+   [
+    "fighting"
+   ]
+  ],
+  "68": [
+   "machamp",
+   [
+    "fighting"
+   ]
+  ],
+  "69": [
+   "bellsprout",
+   [
+    "grass",
+    "poison"
+   ]
+  ],
+  "70": [
+   "weepinbell",
+   [
+    "grass",
+    "poison"
+   ]
+  ],
+  "71": [
+   "victreebel",
+   [
+    "grass",
+    "poison"
+   ]
+  ],
+  "72": [
+   "tentacool",
+   [
+    "water",
+    "poison"
+   ]
+  ],
+  "73": [
+   "tentacruel",
+   [
+    "water",
+    "poison"
+   ]
+  ],
+  "74": [
+   "geodude",
+   [
+    "rock",
+    "ground"
+   ]
+  ],
+  "75": [
+   "graveler",
+   [
+    "rock",
+    "ground"
+   ]
+  ],
+  "76": [
+   "golem",
+   [
+    "rock",
+    "ground"
+   ]
+  ],
+  "77": [
+   "ponyta",
+   [
+    "fire"
+   ]
+  ],
+  "78": [
+   "rapidash",
+   [
+    "fire"
+   ]
+  ],
+  "79": [
+   "slowpoke",
+   [
+    "water",
+    "psychic"
+   ]
+  ],
+  "80": [
+   "slowbro",
+   [
+    "water",
+    "psychic"
+   ]
+  ],
+  "81": [
+   "magnemite",
+   [
+    "electric",
+    "steel"
+   ]
+  ],
+  "82": [
+   "magneton",
+   [
+    "electric",
+    "steel"
+   ]
+  ],
+  "83": [
+   "farfetchd",
+   [
+    "normal",
+    "flying"
+   ]
+  ],
+  "84": [
+   "doduo",
+   [
+    "normal",
+    "flying"
+   ]
+  ],
+  "85": [
+   "dodrio",
+   [
+    "normal",
+    "flying"
+   ]
+  ],
+  "86": [
+   "seel",
+   [
+    "water"
+   ]
+  ],
+  "87": [
+   "dewgong",
+   [
+    "water",
+    "ice"
+   ]
+  ],
+  "88": [
+   "grimer",
+   [
+    "poison"
+   ]
+  ],
+  "89": [
+   "muk",
+   [
+    "poison"
+   ]
+  ],
+  "90": [
+   "shellder",
+   [
+    "water"
+   ]
+  ],
+  "91": [
+   "cloyster",
+   [
+    "water",
+    "ice"
+   ]
+  ],
+  "92": [
+   "gastly",
+   [
+    "ghost",
+    "poison"
+   ]
+  ],
+  "93": [
+   "haunter",
+   [
+    "ghost",
+    "poison"
+   ]
+  ],
+  "94": [
+   "gengar",
+   [
+    "ghost",
+    "poison"
+   ]
+  ],
+  "95": [
+   "onix",
+   [
+    "rock",
+    "ground"
+   ]
+  ],
+  "96": [
+   "drowzee",
+   [
+    "psychic"
+   ]
+  ],
+  "97": [
+   "hypno",
+   [
+    "psychic"
+   ]
+  ],
+  "98": [
+   "krabby",
+   [
+    "water"
+   ]
+  ],
+  "99": [
+   "kingler",
+   [
+    "water"
+   ]
+  ],
+  "100": [
+   "voltorb",
+   [
+    "electric"
+   ]
+  ],
+  "101": [
+   "electrode",
+   [
+    "electric"
+   ]
+  ],
+  "102": [
+   "exeggcute",
+   [
+    "grass",
+    "psychic"
+   ]
+  ],
+  "103": [
+   "exeggutor",
+   [
+    "grass",
+    "psychic"
+   ]
+  ],
+  "104": [
+   "cubone",
+   [
+    "ground"
+   ]
+  ],
+  "105": [
+   "marowak",
+   [
+    "ground"
+   ]
+  ],
+  "106": [
+   "hitmonlee",
+   [
+    "fighting"
+   ]
+  ],
+  "107": [
+   "hitmonchan",
+   [
+    "fighting"
+   ]
+  ],
+  "108": [
+   "lickitung",
+   [
+    "normal"
+   ]
+  ],
+  "109": [
+   "koffing",
+   [
+    "poison"
+   ]
+  ],
+  "110": [
+   "weezing",
+   [
+    "poison"
+   ]
+  ],
+  "111": [
+   "rhyhorn",
+   [
+    "ground",
+    "rock"
+   ]
+  ],
+  "112": [
+   "rhydon",
+   [
+    "ground",
+    "rock"
+   ]
+  ],
+  "113": [
+   "chansey",
+   [
+    "normal"
+   ]
+  ],
+  "114": [
+   "tangela",
+   [
+    "grass"
+   ]
+  ],
+  "115": [
+   "kangaskhan",
+   [
+    "normal"
+   ]
+  ],
+  "116": [
+   "horsea",
+   [
+    "water"
+   ]
+  ],
+  "117": [
+   "seadra",
+   [
+    "water"
+   ]
+  ],
+  "118": [
+   "goldeen",
+   [
+    "water"
+   ]
+  ],
+  "119": [
+   "seaking",
+   [
+    "water"
+   ]
+  ],
+  "120": [
+   "staryu",
+   [
+    "water"
+   ]
+  ],
+  "121": [
+   "starmie",
+   [
+    "water",
+    "psychic"
+   ]
+  ],
+  "122": [
+   "mr-mime",
+   [
+    "psychic"
+   ]
+  ],
+  "123": [
+   "scyther",
+   [
+    "bug",
+    "flying"
+   ]
+  ],
+  "124": [
+   "jynx",
+   [
+    "ice",
+    "psychic"
+   ]
+  ],
+  "125": [
+   "electabuzz",
+   [
+    "electric"
+   ]
+  ],
+  "126": [
+   "magmar",
+   [
+    "fire"
+   ]
+  ],
+  "127": [
+   "pinsir",
+   [
+    "bug"
+   ]
+  ],
+  "128": [
+   "tauros",
+   [
+    "normal"
+   ]
+  ],
+  "129": [
+   "magikarp",
+   [
+    "water"
+   ]
+  ],
+  "130": [
+   "gyarados",
+   [
+    "water",
+    "flying"
+   ]
+  ],
+  "131": [
+   "lapras",
+   [
+    "water",
+    "ice"
+   ]
+  ],
+  "132": [
+   "ditto",
+   [
+    "normal"
+   ]
+  ],
+  "133": [
+   "eevee",
+   [
+    "normal"
+   ]
+  ],
+  "134": [
+   "vaporeon",
+   [
+    "water"
+   ]
+  ],
+  "135": [
+   "jolteon",
+   [
+    "electric"
+   ]
+  ],
+  "136": [
+   "flareon",
+   [
+    "fire"
+   ]
+  ],
+  "137": [
+   "porygon",
+   [
+    "normal"
+   ]
+  ],
+  "138": [
+   "omanyte",
+   [
+    "rock",
+    "water"
+   ]
+  ],
+  "139": [
+   "omastar",
+   [
+    "rock",
+    "water"
+   ]
+  ],
+  "140": [
+   "kabuto",
+   [
+    "rock",
+    "water"
+   ]
+  ],
+  "141": [
+   "kabutops",
+   [
+    "rock",
+    "water"
+   ]
+  ],
+  "142": [
+   "aerodactyl",
+   [
+    "rock",
+    "flying"
+   ]
+  ],
+  "143": [
+   "snorlax",
+   [
+    "normal"
+   ]
+  ],
+  "144": [
+   "articuno",
+   [
+    "ice",
+    "flying"
+   ]
+  ],
+  "145": [
+   "zapdos",
+   [
+    "electric",
+    "flying"
+   ]
+  ],
+  "146": [
+   "moltres",
+   [
+    "fire",
+    "flying"
+   ]
+  ],
+  "147": [
+   "dratini",
+   [
+    "dragon"
+   ]
+  ],
+  "148": [
+   "dragonair",
+   [
+    "dragon"
+   ]
+  ],
+  "149": [
+   "dragonite",
+   [
+    "dragon",
+    "flying"
+   ]
+  ],
+  "150": [
+   "mewtwo",
+   [
+    "psychic"
+   ]
+  ],
+  "151": [
+   "mew",
+   [
+    "psychic"
+   ]
+  ],
+  "152": [
+   "chikorita",
+   [
+    "grass"
+   ]
+  ],
+  "153": [
+   "bayleef",
+   [
+    "grass"
+   ]
+  ],
+  "154": [
+   "meganium",
+   [
+    "grass"
+   ]
+  ],
+  "155": [
+   "cyndaquil",
+   [
+    "fire"
+   ]
+  ],
+  "156": [
+   "quilava",
+   [
+    "fire"
+   ]
+  ],
+  "157": [
+   "typhlosion",
+   [
+    "fire"
+   ]
+  ],
+  "158": [
+   "totodile",
+   [
+    "water"
+   ]
+  ],
+  "159": [
+   "croconaw",
+   [
+    "water"
+   ]
+  ],
+  "160": [
+   "feraligatr",
+   [
+    "water"
+   ]
+  ],
+  "161": [
+   "sentret",
+   [
+    "normal"
+   ]
+  ],
+  "162": [
+   "furret",
+   [
+    "normal"
+   ]
+  ],
+  "163": [
+   "hoothoot",
+   [
+    "normal",
+    "flying"
+   ]
+  ],
+  "164": [
+   "noctowl",
+   [
+    "normal",
+    "flying"
+   ]
+  ],
+  "165": [
+   "ledyba",
+   [
+    "bug",
+    "flying"
+   ]
+  ],
+  "166": [
+   "ledian",
+   [
+    "bug",
+    "flying"
+   ]
+  ],
+  "167": [
+   "spinarak",
+   [
+    "bug",
+    "poison"
+   ]
+  ],
+  "168": [
+   "ariados",
+   [
+    "bug",
+    "poison"
+   ]
+  ],
+  "169": [
+   "crobat",
+   [
+    "poison",
+    "flying"
+   ]
+  ],
+  "170": [
+   "chinchou",
+   [
+    "water",
+    "electric"
+   ]
+  ],
+  "171": [
+   "lanturn",
+   [
+    "water",
+    "electric"
+   ]
+  ],
+  "172": [
+   "pichu",
+   [
+    "electric"
+   ]
+  ],
+  "173": [
+   "cleffa",
+   [
+    "normal"
+   ]
+  ],
+  "174": [
+   "igglybuff",
+   [
+    "normal"
+   ]
+  ],
+  "175": [
+   "togepi",
+   [
+    "normal"
+   ]
+  ],
+  "176": [
+   "togetic",
+   [
+    "normal",
+    "flying"
+   ]
+  ],
+  "177": [
+   "natu",
+   [
+    "psychic",
+    "flying"
+   ]
+  ],
+  "178": [
+   "xatu",
+   [
+    "psychic",
+    "flying"
+   ]
+  ],
+  "179": [
+   "mareep",
+   [
+    "electric"
+   ]
+  ],
+  "180": [
+   "flaaffy",
+   [
+    "electric"
+   ]
+  ],
+  "181": [
+   "ampharos",
+   [
+    "electric"
+   ]
+  ],
+  "182": [
+   "bellossom",
+   [
+    "grass"
+   ]
+  ],
+  "183": [
+   "marill",
+   [
+    "water"
+   ]
+  ],
+  "184": [
+   "azumarill",
+   [
+    "water"
+   ]
+  ],
+  "185": [
+   "sudowoodo",
+   [
+    "rock"
+   ]
+  ],
+  "186": [
+   "politoed",
+   [
+    "water"
+   ]
+  ],
+  "187": [
+   "hoppip",
+   [
+    "grass",
+    "flying"
+   ]
+  ],
+  "188": [
+   "skiploom",
+   [
+    "grass",
+    "flying"
+   ]
+  ],
+  "189": [
+   "jumpluff",
+   [
+    "grass",
+    "flying"
+   ]
+  ],
+  "190": [
+   "aipom",
+   [
+    "normal"
+   ]
+  ],
+  "191": [
+   "sunkern",
+   [
+    "grass"
+   ]
+  ],
+  "192": [
+   "sunflora",
+   [
+    "grass"
+   ]
+  ],
+  "193": [
+   "yanma",
+   [
+    "bug",
+    "flying"
+   ]
+  ],
+  "194": [
+   "wooper",
+   [
+    "water",
+    "ground"
+   ]
+  ],
+  "195": [
+   "quagsire",
+   [
+    "water",
+    "ground"
+   ]
+  ],
+  "196": [
+   "espeon",
+   [
+    "psychic"
+   ]
+  ],
+  "197": [
+   "umbreon",
+   [
+    "dark"
+   ]
+  ],
+  "198": [
+   "murkrow",
+   [
+    "dark",
+    "flying"
+   ]
+  ],
+  "199": [
+   "slowking",
+   [
+    "water",
+    "psychic"
+   ]
+  ],
+  "200": [
+   "misdreavus",
+   [
+    "ghost"
+   ]
+  ],
+  "201": [
+   "unown",
+   [
+    "psychic"
+   ]
+  ],
+  "202": [
+   "wobbuffet",
+   [
+    "psychic"
+   ]
+  ],
+  "203": [
+   "girafarig",
+   [
+    "normal",
+    "psychic"
+   ]
+  ],
+  "204": [
+   "pineco",
+   [
+    "bug"
+   ]
+  ],
+  "205": [
+   "forretress",
+   [
+    "bug",
+    "steel"
+   ]
+  ],
+  "206": [
+   "dunsparce",
+   [
+    "normal"
+   ]
+  ],
+  "207": [
+   "gligar",
+   [
+    "ground",
+    "flying"
+   ]
+  ],
+  "208": [
+   "steelix",
+   [
+    "steel",
+    "ground"
+   ]
+  ],
+  "209": [
+   "snubbull",
+   [
+    "normal"
+   ]
+  ],
+  "210": [
+   "granbull",
+   [
+    "normal"
+   ]
+  ],
+  "211": [
+   "qwilfish",
+   [
+    "water",
+    "poison"
+   ]
+  ],
+  "212": [
+   "scizor",
+   [
+    "bug",
+    "steel"
+   ]
+  ],
+  "213": [
+   "shuckle",
+   [
+    "bug",
+    "rock"
+   ]
+  ],
+  "214": [
+   "heracross",
+   [
+    "bug",
+    "fighting"
+   ]
+  ],
+  "215": [
+   "sneasel",
+   [
+    "dark",
+    "ice"
+   ]
+  ],
+  "216": [
+   "teddiursa",
+   [
+    "normal"
+   ]
+  ],
+  "217": [
+   "ursaring",
+   [
+    "normal"
+   ]
+  ],
+  "218": [
+   "slugma",
+   [
+    "fire"
+   ]
+  ],
+  "219": [
+   "magcargo",
+   [
+    "fire",
+    "rock"
+   ]
+  ],
+  "220": [
+   "swinub",
+   [
+    "ice",
+    "ground"
+   ]
+  ],
+  "221": [
+   "piloswine",
+   [
+    "ice",
+    "ground"
+   ]
+  ],
+  "222": [
+   "corsola",
+   [
+    "water",
+    "rock"
+   ]
+  ],
+  "223": [
+   "remoraid",
+   [
+    "water"
+   ]
+  ],
+  "224": [
+   "octillery",
+   [
+    "water"
+   ]
+  ],
+  "225": [
+   "delibird",
+   [
+    "ice",
+    "flying"
+   ]
+  ],
+  "226": [
+   "mantine",
+   [
+    "water",
+    "flying"
+   ]
+  ],
+  "227": [
+   "skarmory",
+   [
+    "steel",
+    "flying"
+   ]
+  ],
+  "228": [
+   "houndour",
+   [
+    "dark",
+    "fire"
+   ]
+  ],
+  "229": [
+   "houndoom",
+   [
+    "dark",
+    "fire"
+   ]
+  ],
+  "230": [
+   "kingdra",
+   [
+    "water",
+    "dragon"
+   ]
+  ],
+  "231": [
+   "phanpy",
+   [
+    "ground"
+   ]
+  ],
+  "232": [
+   "donphan",
+   [
+    "ground"
+   ]
+  ],
+  "233": [
+   "porygon2",
+   [
+    "normal"
+   ]
+  ],
+  "234": [
+   "stantler",
+   [
+    "normal"
+   ]
+  ],
+  "235": [
+   "smeargle",
+   [
+    "normal"
+   ]
+  ],
+  "236": [
+   "tyrogue",
+   [
+    "fighting"
+   ]
+  ],
+  "237": [
+   "hitmontop",
+   [
+    "fighting"
+   ]
+  ],
+  "238": [
+   "smoochum",
+   [
+    "ice",
+    "psychic"
+   ]
+  ],
+  "239": [
+   "elekid",
+   [
+    "electric"
+   ]
+  ],
+  "240": [
+   "magby",
+   [
+    "fire"
+   ]
+  ],
+  "241": [
+   "miltank",
+   [
+    "normal"
+   ]
+  ],
+  "242": [
+   "blissey",
+   [
+    "normal"
+   ]
+  ],
+  "243": [
+   "raikou",
+   [
+    "electric"
+   ]
+  ],
+  "244": [
+   "entei",
+   [
+    "fire"
+   ]
+  ],
+  "245": [
+   "suicune",
+   [
+    "water"
+   ]
+  ],
+  "246": [
+   "larvitar",
+   [
+    "rock",
+    "ground"
+   ]
+  ],
+  "247": [
+   "pupitar",
+   [
+    "rock",
+    "ground"
+   ]
+  ],
+  "248": [
+   "tyranitar",
+   [
+    "rock",
+    "dark"
+   ]
+  ],
+  "249": [
+   "lugia",
+   [
+    "psychic",
+    "flying"
+   ]
+  ],
+  "250": [
+   "ho-oh",
+   [
+    "fire",
+    "flying"
+   ]
+  ],
+  "251": [
+   "celebi",
+   [
+    "psychic",
+    "grass"
+   ]
+  ]
+ }
+}
