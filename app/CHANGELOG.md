@@ -8,6 +8,16 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v1.2.0 — 2026-12-18
+
+- Antessala: ao trocar uma carta do time, os Pokémon que já estão no time não aparecem mais na lista (antes apareciam apagados, marcados "No time").
+- Antessala: se o OVR do time passar do limite da copa, a troca mostra o OVR atual e o OVR máximo que o substituto pode ter para o time voltar ao limite.
+- Agora dá para se inscrever num torneio com o OVR do time acima do limite. O limite só impede de batalhar: o botão do torneio abre a antessala para você ajustar o time.
+- Novas chances dos pacotes, por carta. Novato: Bronze 88%, Prata 10% e Ouro 2%. Desafiante: Bronze 80%, Prata 16%, Ouro 3% e Esmeralda 1%. Líder: Bronze 40%, Prata 35%, Ouro 15%, Esmeralda 7,5%, Safira 2% e Rubi 0,5%. Mestre: Bronze 15%, Prata 25%, Ouro 25%, Esmeralda 20%, Safira 12%, Rubi 2%, Ametista 0,75% e Diamante 0,25%.
+- Loja: saiu a tabela "Chance de cada raridade" e a imagem do pacote ficou um pouco menor.
+- Pokédex: não dá mais para desfazer cartas por essência. A essência agora vem só das cartas repetidas que saem nos pacotes.
+- Conquistas: novo botão "Resetar progresso" no fim da tela, com confirmação, que apaga todo o progresso e recomeça o jogo.
+
 ## v1.1.0 — 2026-12-18
 
 - Chances dos pacotes corrigidas. Desafiante: Bronze 73%, Prata 20%, Ouro 5% e Esmeralda 2%. Líder: Prata 45%, Ouro 28%, Esmeralda 20%, Safira 5% e Rubi 2%. Mestre: Ouro 40%, Esmeralda 32,5%, Safira 20%, Rubi 5%, Ametista 2% e Diamante 0,5%.
