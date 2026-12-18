@@ -95,9 +95,10 @@ function upgradeCard(d, r) {
   setOwned([[d[0], r, 0], [d[0], r + 1, 1]]);
   return true;
 }
-// Energia: cada batalha gasta 1; volta 1 a cada 6 min de tempo real, até 120 (0 a 120 em 12 h).
-const ENERGY_MAX = 120;
-const ENERGY_MS = 6 * 60 * 1000;
+// Energia: cada batalha gasta 1; volta 1 a cada ~3 min de tempo real, até 234 (0 a 234 em 12 h).
+// 234 = sessão de 2h30 no ritmo observado (~1,9 batalha por minuto), contando o que recarrega durante a sessão.
+const ENERGY_MAX = 234;
+const ENERGY_MS = Math.round((12 * 60 * 60 * 1000) / ENERGY_MAX); // 0 ao máximo em 12 h
 function energyNow() {
   const e = loadSave().energy;
   const now = Date.now();

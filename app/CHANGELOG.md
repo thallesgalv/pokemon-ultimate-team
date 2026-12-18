@@ -8,6 +8,10 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v1.0.0 — 2026-12-18
+
+- A energia máxima subiu de 120 para 234, o suficiente para umas 2h30 de batalhas seguidas. Ela continua enchendo do zero ao máximo em 12 horas (agora 1 ponto a cada ~3 minutos).
+
 ## v0.9.0 — 2026-12-18
 
 - Chegaram os 100 Pokémon de Johto (nº 152 a 251), de Chikorita a Celebi, com arte e tudo. A Pokédex agora tem 251 espécies.
