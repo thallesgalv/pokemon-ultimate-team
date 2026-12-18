@@ -134,9 +134,9 @@ const TIERS = [null,
 // Seção 6 do GAME_DESIGN.md: preço, chances de classe (6.3) e garantia de classe (6.2).
 const PACKS = [
   { name: 'Novato', price: 5, priceLabel: fmtGold(5), color: '#C98A4B', odds: { 1: 85, 2: 12, 3: 3 }, min: 0, rarity: [100, 0, 0], choice: [100, 0, 0] },
-  { name: 'Desafiante', price: 500, priceLabel: fmtGold(500), color: '#C0C0C0', odds: { 2: 73, 3: 20, 4: 5, 5: 2 }, min: 3, rarity: [100, 0, 0], choice: [95, 5, 0] },
-  { name: 'Líder', price: 50000, priceLabel: fmtGold(50000), color: '#FFD700', odds: { 3: 73, 4: 20, 5: 5, 6: 2 }, min: 4, rarity: [95, 5, 0], choice: [92, 5, 3] },
-  { name: 'Mestre', price: 5000000, priceLabel: fmtGold(5000000), color: '#B9F2FF', odds: { 4: 72.5, 5: 20, 6: 5, 7: 2, 8: 0.5 }, min: 5, rarity: [95, 5, 0], choice: [92, 5, 3] }
+  { name: 'Desafiante', price: 500, priceLabel: fmtGold(500), color: '#C0C0C0', odds: { 1: 73, 2: 20, 3: 5, 4: 2 }, min: 3, rarity: [100, 0, 0], choice: [95, 5, 0] },
+  { name: 'Líder', price: 50000, priceLabel: fmtGold(50000), color: '#FFD700', odds: { 2: 45, 3: 28, 4: 20, 5: 5, 6: 2 }, min: 4, rarity: [95, 5, 0], choice: [92, 5, 3] },
+  { name: 'Mestre', price: 5000000, priceLabel: fmtGold(5000000), color: '#B9F2FF', odds: { 3: 40, 4: 32.5, 5: 20, 6: 5, 7: 2, 8: 0.5 }, min: 5, rarity: [95, 5, 0], choice: [92, 5, 3] }
 ];
 // Raridade por pacote: rarity = cartas 1–3, choice = opções da carta de escolha (comum, rara, lendária).
 // Novato só tem comuns; as raras começam no Desafiante e as lendárias no Líder.

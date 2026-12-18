@@ -8,6 +8,10 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v1.1.0 — 2026-12-18
+
+- Chances dos pacotes corrigidas. Desafiante: Bronze 73%, Prata 20%, Ouro 5% e Esmeralda 2%. Líder: Prata 45%, Ouro 28%, Esmeralda 20%, Safira 5% e Rubi 2%. Mestre: Ouro 40%, Esmeralda 32,5%, Safira 20%, Rubi 5%, Ametista 2% e Diamante 0,5%.
+
 ## v1.0.0 — 2026-12-18
 
 - A energia máxima subiu de 120 para 234, o suficiente para umas 2h30 de batalhas seguidas. Ela continua enchendo do zero ao máximo em 12 horas (agora 1 ponto a cada ~3 minutos).

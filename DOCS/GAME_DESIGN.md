@@ -393,11 +393,11 @@ O pacote sorteia a **classe** da espécie (o grupo dela nos pacotes, seção 4.2
 
 | Classe | Novato | Desafiante | Líder | Mestre |
 |---|---|---|---|---|
-| Bronze | 85% | — | — | — |
-| Prata | 12% | 73% | — | — |
-| Ouro | 3% | 20% | 73% | — |
-| Esmeralda | — | 5% | 20% | 72,5% |
-| Safira | — | 2% | 5% | 20% |
+| Bronze | 85% | 73% | — | — |
+| Prata | 12% | 20% | 45% | — |
+| Ouro | 3% | 5% | 28% | 40% |
+| Esmeralda | — | 2% | 20% | 32,5% |
+| Safira | — | — | 5% | 20% |
 | Rubi | — | — | 2% | 5% |
 | Ametista | — | — | — | 2% |
 | Diamante | — | — | — | 0,5% |
