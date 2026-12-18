@@ -8,6 +8,17 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v0.9.0 — 2026-12-18
+
+- Chegaram os 100 Pokémon de Johto (nº 152 a 251), de Chikorita a Celebi, com arte e tudo. A Pokédex agora tem 251 espécies.
+- Novos tipos: Sombrio e Aço, com a tabela de tipos da 2ª geração. Magnemite e Magneton agora são Elétrico/Aço.
+- Rebalanceamento: cada Pokémon tem um nível mínimo e a carta comum dele cai exatamente nesse nível (os stats sobem ou descem juntos, sem perder os pontos fortes). Muitos favoritos de Kanto subiram, como os iniciais finais, que agora são Ametista.
+- A partir do Diamante, subir a raridade (comum → rara → lendária) soma +5 em cada stat, em vez de +10.
+- Aprimorar ficou bem mais caro do Ouro para cima: levar uma carta de comum a lendária custa 3.200 de essência no Ouro, 12.000 na Safira, 20.000 no Rubi, 32.000 na Ametista e 48.000 no Diamante. Bronze e Prata seguem iguais (600 e 1.200).
+- Novas chances de classe nos pacotes: Novato 85/12/3%, Desafiante e Líder 73/20/5/2% e Mestre 72,5/20/5/2/0,5%.
+- Treinadores de Johto: os Líderes Falkner, Bugsy, Whitney, Morty, Chuck, Jasmine, Pryce e Clair, a Elite 4 Will e Karen, o Professor Carvalho, Jessie & James, Raymond, o Domador de Feras e o Fazendeiro. Os treinadores antigos ganharam Pokémon de Johto, e o Vidente juntou-se ao Médium.
+- Novas conquistas: Pokédex de Kanto e de Johto (e a metade de cada), vencer com 6 cartas do mesmo nível (do Bronze ao Diamante), vencer cada Líder de Ginásio em todas as copas onde ele aparece, e Especialista Sombrio, Aço e Gelo.
+
 ## v0.8.0 — 2026-12-17
 
 - A aura de desvantagem agora usa um vermelho mais puro.

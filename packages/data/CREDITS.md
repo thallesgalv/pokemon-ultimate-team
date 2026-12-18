@@ -160,3 +160,103 @@ Pokémon é marca registrada da Nintendo, Game Freak e The Pokémon Company.
 | 149 | Dragonite | CHUNSOFT, Emboarger, AlexGroeger | CHUNSOFT, SethY, Deeshura |
 | 150 | Mewtwo | CHUNSOFT, baronessfaron | CHUNSOFT, JFain |
 | 151 | Mew | CHUNSOFT, G〜, baronessfaron | CHUNSOFT, JFain |
+| 152 | Chikorita | CHUNSOFT, baronessfaron | CHUNSOFT |
+| 153 | Bayleef | CHUNSOFT, C_Pariah | CHUNSOFT |
+| 154 | Meganium | CHUNSOFT, 0palite | CHUNSOFT |
+| 155 | Cyndaquil | CHUNSOFT | CHUNSOFT |
+| 156 | Quilava | CHUNSOFT, C_Pariah | CHUNSOFT, JFain |
+| 157 | Typhlosion | CHUNSOFT, 0palite | CHUNSOFT, Emmuffin |
+| 158 | Totodile | CHUNSOFT | CHUNSOFT |
+| 159 | Croconaw | CHUNSOFT, C_Pariah | CHUNSOFT |
+| 160 | Feraligatr | CHUNSOFT, Noo | CHUNSOFT |
+| 161 | Sentret | CHUNSOFT, Deleca7755, Emmuffin | CHUNSOFT, Emmuffin, Neat_Neato |
+| 162 | Furret | CHUNSOFT, RelicCipher | CHUNSOFT, Neat_Neato |
+| 163 | Hoothoot | CHUNSOFT, JFain | CHUNSOFT |
+| 164 | Noctowl | CHUNSOFT, G〜, Magu | CHUNSOFT, Emmuffin |
+| 165 | Ledyba | CHUNSOFT, JFain | CHUNSOFT, JFain |
+| 166 | Ledian | CHUNSOFT, JFain | CHUNSOFT |
+| 167 | Spinarak | CHUNSOFT, JFain | CHUNSOFT |
+| 168 | Ariados | CHUNSOFT, G〜, radpeepo | CHUNSOFT |
+| 169 | Crobat | CHUNSOFT, <ElGian>, Emmuffin | CHUNSOFT |
+| 170 | Chinchou | CHUNSOFT, JFain | CHUNSOFT |
+| 171 | Lanturn | CHUNSOFT, <@!571847167489343507> | CHUNSOFT, JFain |
+| 172 | Pichu | CHUNSOFT, C_Pariah | CHUNSOFT, Spikey-Valentine |
+| 173 | Cleffa | CHUNSOFT, Deleca7755, baronessfaron | CHUNSOFT |
+| 174 | Igglybuff | CHUNSOFT, Estelarists | CHUNSOFT |
+| 175 | Togepi | CHUNSOFT, JFain, baronessfaron | CHUNSOFT |
+| 176 | Togetic | CHUNSOFT, Emmuffin | CHUNSOFT, Emmuffin |
+| 177 | Natu | CHUNSOFT, JFain | CHUNSOFT, Hanbei |
+| 178 | Xatu | CHUNSOFT, Top_Kec | CHUNSOFT |
+| 179 | Mareep | CHUNSOFT, Felis-Licht | CHUNSOFT, Emmuffin |
+| 180 | Flaaffy | CHUNSOFT, <@!436940337865293834> | CHUNSOFT, Emmuffin |
+| 181 | Ampharos | CHUNSOFT, Soulja | CHUNSOFT |
+| 182 | Bellossom | CHUNSOFT, gromchurch | CHUNSOFT |
+| 183 | Marill | CHUNSOFT, Fearless-Quit, Jarleypeño | CHUNSOFT, JFain |
+| 184 | Azumarill | CHUNSOFT, Emmuffin, ShyStarryRain | CHUNSOFT |
+| 185 | Sudowoodo | CHUNSOFT, <@!589906152708505648> | CHUNSOFT |
+| 186 | Politoed | CHUNSOFT, Caitemis | CHUNSOFT |
+| 187 | Hoppip | CHUNSOFT, JFain | CHUNSOFT |
+| 188 | Skiploom | CHUNSOFT, Morei, Emmuffin | CHUNSOFT |
+| 189 | Jumpluff | CHUNSOFT, Deleca7755 | CHUNSOFT |
+| 190 | Aipom | CHUNSOFT, JFain, baronessfaron | CHUNSOFT, JFain |
+| 191 | Sunkern | CHUNSOFT, MeepTheMareep02, Top_Kec | CHUNSOFT, Emboarger |
+| 192 | Sunflora | CHUNSOFT, Estelarists | CHUNSOFT |
+| 193 | Yanma | CHUNSOFT, JFain | CHUNSOFT |
+| 194 | Wooper | CHUNSOFT, Emmuffin, ShyStarryRain | CHUNSOFT, Anon, Uni |
+| 195 | Quagsire | CHUNSOFT, Emmuffin | CHUNSOFT |
+| 196 | Espeon | CHUNSOFT, 0palite, baronessfaron | CHUNSOFT |
+| 197 | Umbreon | CHUNSOFT, Emmuffin | CHUNSOFT, Emmuffin |
+| 198 | Murkrow | CHUNSOFT, baronessfaron, Emmuffin | CHUNSOFT, Smalusion, Caitemis |
+| 199 | Slowking | CHUNSOFT, Emmuffin | CHUNSOFT |
+| 200 | Misdreavus | CHUNSOFT, RoyalRust, Morei | CHUNSOFT, Emboarger |
+| 201 | Unown | CHUNSOFT, Magu | CHUNSOFT |
+| 202 | Wobbuffet | CHUNSOFT, Tainted#3886, Estelarists | CHUNSOFT |
+| 203 | Girafarig | CHUNSOFT, Emmuffin, Deeshura | CHUNSOFT, JFain |
+| 204 | Pineco | CHUNSOFT, JFain | CHUNSOFT |
+| 205 | Forretress | CHUNSOFT | CHUNSOFT |
+| 206 | Dunsparce | CHUNSOFT, G〜, Caitemis | CHUNSOFT, G〜, Hanbei |
+| 207 | Gligar | CHUNSOFT, NeroIntruder | CHUNSOFT, JFain |
+| 208 | Steelix | CHUNSOFT | CHUNSOFT |
+| 209 | Snubbull | CHUNSOFT, Estelarists | CHUNSOFT, Emmuffin |
+| 210 | Granbull | CHUNSOFT, Johanne2 | CHUNSOFT |
+| 211 | Qwilfish | CHUNSOFT, brookriver | CHUNSOFT |
+| 212 | Scizor | CHUNSOFT, Emboarger | CHUNSOFT |
+| 213 | Shuckle | CHUNSOFT, Emmuffin | CHUNSOFT |
+| 214 | Heracross | CHUNSOFT, JFain | CHUNSOFT |
+| 215 | Sneasel | CHUNSOFT, cosmosully | CHUNSOFT, JFain, Grimlin |
+| 216 | Teddiursa | CHUNSOFT, Estelarists, PhillipsYoung | CHUNSOFT, Emmuffin |
+| 217 | Ursaring | CHUNSOFT, Tainted#3886, PhillipsYoung | CHUNSOFT |
+| 218 | Slugma | CHUNSOFT, JFain | CHUNSOFT |
+| 219 | Magcargo | CHUNSOFT, JFain | CHUNSOFT |
+| 220 | Swinub | CHUNSOFT, JFain | CHUNSOFT, Caitemis |
+| 221 | Piloswine | CHUNSOFT, Emmuffin | CHUNSOFT |
+| 222 | Corsola | CHUNSOFT, Emmuffin, Fearless-Quit | CHUNSOFT |
+| 223 | Remoraid | CHUNSOFT, JFain, Caitemis | CHUNSOFT |
+| 224 | Octillery | CHUNSOFT, Top_Kec | CHUNSOFT |
+| 225 | Delibird | CHUNSOFT, C_Pariah | CHUNSOFT, G〜, FlowerSnek |
+| 226 | Mantine | CHUNSOFT, Emmuffin | CHUNSOFT |
+| 227 | Skarmory | CHUNSOFT, Noo | CHUNSOFT |
+| 228 | Houndour | CHUNSOFT, Estelarists | CHUNSOFT, JFain |
+| 229 | Houndoom | CHUNSOFT, <@!967585139485999154>, Morei | CHUNSOFT |
+| 230 | Kingdra | CHUNSOFT, Emmuffin | CHUNSOFT |
+| 231 | Phanpy | CHUNSOFT | CHUNSOFT |
+| 232 | Donphan | CHUNSOFT, Emboarger, G〜 | CHUNSOFT, Emmuffin |
+| 233 | Porygon2 | CHUNSOFT, Blanca, bwappi | CHUNSOFT |
+| 234 | Stantler | CHUNSOFT, G〜 | CHUNSOFT |
+| 235 | Smeargle | CHUNSOFT, Fearless-Quit | CHUNSOFT, Emmuffin |
+| 236 | Tyrogue | CHUNSOFT, PhillipsYoung | CHUNSOFT, Caitemis |
+| 237 | Hitmontop | CHUNSOFT, Noo | CHUNSOFT |
+| 238 | Smoochum | CHUNSOFT, Estelarists | CHUNSOFT, baronessfaron |
+| 239 | Elekid | CHUNSOFT, Angels-Snack, Morei | CHUNSOFT |
+| 240 | Magby | CHUNSOFT, JFain | CHUNSOFT, Emboarger |
+| 241 | Miltank | CHUNSOFT, Vex, Emboarger | CHUNSOFT |
+| 242 | Blissey | CHUNSOFT, JFain | CHUNSOFT |
+| 243 | Raikou | CHUNSOFT, programmedsleepstate | CHUNSOFT |
+| 244 | Entei | CHUNSOFT, Top_Kec | CHUNSOFT |
+| 245 | Suicune | CHUNSOFT, Emmuffin | CHUNSOFT |
+| 246 | Larvitar | CHUNSOFT, Emmuffin | CHUNSOFT, JFain |
+| 247 | Pupitar | CHUNSOFT | CHUNSOFT |
+| 248 | Tyranitar | CHUNSOFT, Ichor | CHUNSOFT |
+| 249 | Lugia | CHUNSOFT, G〜 | CHUNSOFT |
+| 250 | Ho-Oh | CHUNSOFT, CamusZekeSirius | CHUNSOFT |
+| 251 | Celebi | CHUNSOFT, leafia_barrett | CHUNSOFT, Smalusion, Emmuffin |

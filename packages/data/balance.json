@@ -1,31 +1,33 @@
 {
   "$comment": "Valores de balanceamento do GAME_DESIGN.md. Tudo aqui é ajustável (🎚️).",
-  "$tiersComment": "ovrMin: OVR onde começa cada nível (a cor da carta), em faixas de 10. classCount: quantas espécies cada classe (grupo dos pacotes) recebe, pela ordem de força da carta comum.",
+  "$tiersComment": "ovrMin: OVR onde começa cada nível (a cor da carta), em faixas de 10. A classe (grupo nos pacotes) de cada espécie é o nível mínimo dela (minimum-tier.json).",
   "tiers": [
-    { "id": 1, "key": "bronze",   "name": "Bronze",    "color": "#B87333", "ovrMin": 10, "classCount": 20 },
-    { "id": 2, "key": "silver",   "name": "Prata",     "color": "#C0C0C0", "ovrMin": 30, "classCount": 26 },
-    { "id": 3, "key": "gold",     "name": "Ouro",      "color": "#FFD700", "ovrMin": 40, "classCount": 26 },
-    { "id": 4, "key": "emerald",  "name": "Esmeralda", "color": "#2ECC71", "ovrMin": 50, "classCount": 25 },
-    { "id": 5, "key": "sapphire", "name": "Safira",    "color": "#2E86DE", "ovrMin": 60, "classCount": 22 },
-    { "id": 6, "key": "ruby",     "name": "Rubi",      "color": "#E0115F", "ovrMin": 70, "classCount": 18 },
-    { "id": 7, "key": "amethyst", "name": "Ametista",  "color": "#9B59B6", "ovrMin": 80, "classCount": 9 },
-    { "id": 8, "key": "diamond",  "name": "Diamante",  "color": "#B9F2FF", "ovrMin": 90, "classCount": 5 }
+    { "id": 1, "key": "bronze",   "name": "Bronze",    "color": "#B87333", "ovrMin": 10 },
+    { "id": 2, "key": "silver",   "name": "Prata",     "color": "#C0C0C0", "ovrMin": 30 },
+    { "id": 3, "key": "gold",     "name": "Ouro",      "color": "#FFD700", "ovrMin": 40 },
+    { "id": 4, "key": "emerald",  "name": "Esmeralda", "color": "#2ECC71", "ovrMin": 50 },
+    { "id": 5, "key": "sapphire", "name": "Safira",    "color": "#2E86DE", "ovrMin": 60 },
+    { "id": 6, "key": "ruby",     "name": "Rubi",      "color": "#E0115F", "ovrMin": 70 },
+    { "id": 7, "key": "amethyst", "name": "Ametista",  "color": "#9B59B6", "ovrMin": 80 },
+    { "id": 8, "key": "diamond",  "name": "Diamante",  "color": "#B9F2FF", "ovrMin": 90 }
   ],
   "$classOverridesComment": "Força a classe (grupo nos pacotes) de uma espécie: { \"63\": 3 }.",
   "classOverrides": {},
   "$statOverridesComment": "Ajuste manual dos stats da carta COMUM de uma espécie, por cima do ranking: { \"6\": { \"atk\": 60 } }. A raridade soma em cima.",
   "statOverrides": {},
-  "$raritiesComment": "bonus: pontos somados a cada um dos 4 stats (até ratings.statMax). Com faixas de nível de 10, cada degrau de raridade sobe 1 nível.",
+  "$raritiesComment": "bonus: pontos que cada DEGRAU de raridade soma em cada um dos 4 stats (até ratings.statMax): comum → rara → lendária. Com faixas de nível de 10, cada degrau sobe 1 nível.",
   "rarities": [
     { "key": "common",    "name": "Comum",    "bonus": 0 },
     { "key": "rare",      "name": "Rara",     "bonus": 10 },
-    { "key": "legendary", "name": "Lendária", "bonus": 20 }
+    { "key": "legendary", "name": "Lendária", "bonus": 10 }
   ],
+  "$rarityTopTierComment": "A partir do Diamante, o degrau de raridade soma só 5: se a carta do degrau anterior já é Diamante (tier 8), o próximo degrau dá +5 em vez de +10.",
+  "rarityTopTier": { "tier": 8, "bonus": 5 },
   "rarityUpgrade": {
-    "$comment": "Custo de cada passo de raridade. Cópias: da mesma linha evolutiva, qualquer raridade. Essência: essencePerClass × classe da espécie. Gold: preço do pacote da classe × goldPackMultiplier. Pedras: do tipo do Pokémon (qualquer um dos dois).",
+    "$comment": "Custo de cada passo de raridade. Cópias: da mesma linha evolutiva, qualquer raridade. Essência: essenceByTier[nível da carta comum] (bronze 1 … diamante 8; índice 0 vazio). Gold: preço do pacote da classe × goldPackMultiplier. Pedras: do tipo do Pokémon (qualquer um dos dois).",
     "steps": [
-      { "from": "common", "to": "rare",      "copies": 3, "essencePerClass": 150, "typeStones": 2, "goldPackMultiplier": 5 },
-      { "from": "rare",   "to": "legendary", "copies": 7, "essencePerClass": 450, "typeStones": 5, "goldPackMultiplier": 20 }
+      { "from": "common", "to": "rare",      "copies": 3, "essenceByTier": [null, 150, 300, 800, 1500, 3000, 5000, 8000, 12000], "typeStones": 2, "goldPackMultiplier": 5 },
+      { "from": "rare",   "to": "legendary", "copies": 7, "essenceByTier": [null, 450, 900, 2400, 4500, 9000, 15000, 24000, 36000], "typeStones": 5, "goldPackMultiplier": 20 }
     ]
   },
   "dismantle": {

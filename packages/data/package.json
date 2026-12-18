@@ -5,5 +5,8 @@
   "scripts": {
     "build:species": "node scripts/build-species.mjs",
     "build:species:refresh": "node scripts/build-species.mjs --refresh"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }

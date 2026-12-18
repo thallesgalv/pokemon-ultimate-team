@@ -1,7 +1,8 @@
-// Gera packages/data/species.json com os 151 Pokémon da Gen 1.
+// Gera packages/data/species.json com os 251 Pokémon de Kanto (Gen 1) e Johto (Gen 2).
 //
 // Fontes:
-//   - PokéAPI (stats e tipos da Gen 1 via past_stats/past_types, evolução, nomes)
+//   - PokéAPI (stats da geração de origem e tipos da Gen 2 via past_stats/past_types, evolução, nomes)
+//   - minimum-tier.json (nível mínimo de cada espécie, da tierlist)
 //   - PMDCollab SpriteCollab (sprites do Mystery Dungeon, CC BY-NC 4.0) como arte provisória
 //
 // Uso: node scripts/build-species.mjs [--refresh]
@@ -11,12 +12,14 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { assignClasses, cardBaseStats, cardFor, commonStats } from "./card-math.mjs";
+import { buildAppData } from "./build-app-data.mjs";
+import { assignClasses, cardBaseStats, cardFor, commonStats, fitToTier, overall } from "./card-math.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CACHE = join(ROOT, ".cache");
 const REFRESH = process.argv.includes("--refresh");
-const TOTAL = 151;
+const TOTAL = 251;
+const KANTO = 151; // espécies 1–151 são da Gen 1 (stat Special único); 152–251 da Gen 2
 
 const POKEAPI = "https://pokeapi.co/api/v2";
 const PMD_RAW = "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master";
@@ -72,8 +75,11 @@ async function mapLimit(items, limit, fn) {
   return out;
 }
 
-/** Stats da Gen 1: para cada stat, o registro de past_stats mais antigo que o contém. */
-function gen1Stats(pokemon) {
+/**
+ * Stats da geração de origem: para cada stat, o registro de past_stats mais antigo que o contém.
+ * Gen 1 usa o stat Special único; Gen 2+ usa Sp. Atk e Sp. Def separados (sem "special").
+ */
+function baseStats(pokemon, generation) {
   const stats = Object.fromEntries(pokemon.stats.map((s) => [s.stat.name, s.base_stat]));
   const past = [...(pokemon.past_stats ?? [])].sort(
     (a, b) => genNumber(b.generation.url) - genNumber(a.generation.url),
@@ -82,24 +88,32 @@ function gen1Stats(pokemon) {
   for (const entry of past) {
     for (const s of entry.stats) stats[s.stat.name] = s.base_stat;
   }
-  if (stats.special == null) {
-    console.warn(`  ! ${pokemon.name}: sem "special" da Gen 1, usando special-attack`);
-    stats.special = stats["special-attack"];
+  if (generation === 1) {
+    if (stats.special == null) {
+      console.warn(`  ! ${pokemon.name}: sem "special" da Gen 1, usando special-attack`);
+      stats.special = stats["special-attack"];
+    }
+    return { hp: stats.hp, attack: stats.attack, defense: stats.defense, special: stats.special, speed: stats.speed };
   }
   return {
     hp: stats.hp,
     attack: stats.attack,
     defense: stats.defense,
-    special: stats.special,
+    spAtk: stats["special-attack"],
+    spDef: stats["special-defense"],
     speed: stats.speed,
   };
 }
 
-/** Tipos da Gen 1: o registro de past_types mais antigo, senão os tipos atuais. */
-function gen1Types(pokemon) {
-  const past = [...(pokemon.past_types ?? [])].sort(
-    (a, b) => genNumber(a.generation.url) - genNumber(b.generation.url),
-  );
+/**
+ * Tipos da Gen 2 (o jogo tem Aço e Sombrio, mas não Fada): cada registro de past_types vale "até
+ * aquela geração", então o primeiro registro da Gen 2 em diante; sem nenhum, os tipos atuais.
+ * Ex.: Magnemite vira Elétrico/Aço; Clefairy continua Normal.
+ */
+function gen2Types(pokemon) {
+  const past = [...(pokemon.past_types ?? [])]
+    .sort((a, b) => genNumber(a.generation.url) - genNumber(b.generation.url))
+    .filter((p) => genNumber(p.generation.url) >= 2);
   const source = past.length ? past[0].types : pokemon.types;
   return [...source].sort((a, b) => a.slot - b.slot).map((t) => t.type.name);
 }
@@ -123,6 +137,12 @@ function creditList(credit, names) {
 
 async function main() {
   const balance = JSON.parse(await readFile(join(ROOT, "balance.json"), "utf8"));
+  const minimumTiers = JSON.parse(await readFile(join(ROOT, "minimum-tier.json"), "utf8")).tiers;
+  const tierIdOf = (key) => {
+    const t = balance.tiers.find((x) => x.key === key);
+    if (!t) throw new Error(`minimum-tier.json: nível desconhecido "${key}"`);
+    return t.id;
+  };
 
   console.log("Baixando dados do SpriteCollab (PMD)…");
   const tracker = await cached("pmd/tracker.json", `${PMD_RAW}/tracker.json`);
@@ -137,8 +157,10 @@ async function main() {
       cached(`pokeapi/pokemon/${id}.json`, `${POKEAPI}/pokemon/${id}`),
       cached(`pokeapi/species/${id}.json`, `${POKEAPI}/pokemon-species/${id}`),
     ]);
-    const gen1 = gen1Stats(pokemon);
-    const gen1Total = gen1.hp + gen1.attack + gen1.defense + gen1.special + gen1.speed;
+    const generation = id <= KANTO ? 1 : 2;
+    const base = baseStats(pokemon, generation);
+    const baseTotal = Object.values(base).reduce((a, b) => a + b, 0);
+    if (!minimumTiers[pokemon.name]) throw new Error(`minimum-tier.json: falta ${pokemon.name}`);
     const evolvesFrom = spec.evolves_from_species ? idFromUrl(spec.evolves_from_species.url) : null;
     const name = spec.names.find((n) => n.language.name === "en")?.name ?? pokemon.name;
 
@@ -152,13 +174,17 @@ async function main() {
       id,
       key: pokemon.name,
       name,
-      types: gen1Types(pokemon),
+      generation,
+      types: gen2Types(pokemon),
       evolvesFrom: evolvesFrom && evolvesFrom <= TOTAL ? evolvesFrom : null,
-      gen1,
-      gen1Total,
-      classTier: null, // classe (grupo nos pacotes); definida depois, pelo ranking das comuns
-      cardBase: cardBaseStats(gen1), // valores base usados no ranking (seção 4.4, passo 1)
-      stats: null, // stats da carta comum (10–85, ou o ajuste manual); definidos depois
+      base, // stats da geração de origem (Gen 1: special; Gen 2: spAtk/spDef)
+      baseTotal,
+      minimumTier: tierIdOf(minimumTiers[pokemon.name]), // nível da carta comum (minimum-tier.json)
+      classTier: null, // classe (grupo nos pacotes) = nível mínimo; definida depois
+      cardBase: cardBaseStats(base), // valores base usados no ranking (seção 4.4, passo 1)
+      rankStats: null, // stats da comum só pelo ranking (10–85), antes do ajuste de nível
+      tierShift: 0, // quantos pontos (±) cada stat andou para a comum cair no nível mínimo
+      stats: null, // stats da carta comum (ranking + ajuste de nível + ajuste manual); definidos depois
       art: {
         source: "pmd-collab",
         placeholder: true,
@@ -171,7 +197,12 @@ async function main() {
     };
   });
 
-  // Stats da comum pelo ranking (seção 4.4) e classe de cada espécie (seção 4.2).
+  // Stats da comum pelo ranking (seção 4.4), ajustados ao nível mínimo, e classe de cada espécie (seção 4.2).
+  const ranked = commonStats(species.map(({ minimumTier, ...s }) => s), balance);
+  for (const s of species) {
+    s.rankStats = ranked.get(s.id);
+    s.tierShift = fitToTier(s.rankStats, s.minimumTier, balance).shift;
+  }
   const stats = commonStats(species, balance);
   for (const s of species) s.stats = stats.get(s.id);
   const classes = assignClasses(species, balance);
@@ -182,17 +213,19 @@ async function main() {
       generatedAt: new Date().toISOString(),
       count: species.length,
       sources: {
-        stats: "PokéAPI (https://pokeapi.co) — stats e tipos da Gen 1 via past_stats/past_types",
+        stats: "PokéAPI (https://pokeapi.co) — stats da geração de origem e tipos da Gen 2 via past_stats/past_types",
+        minimumTier: "minimum-tier.json — nível mínimo de cada espécie (tierlist)",
         art: "PMDCollab SpriteCollab (https://sprites.pmdcollab.org) — CC BY-NC 4.0, arte provisória; créditos em CREDITS.md",
       },
       notes:
-        "cardBase = valores base da Gen 1 usados no ranking; stats = stats da carta comum (GAME_DESIGN.md 4.4), já com statOverrides; a raridade soma pontos em cima. classTier = classe (grupo nos pacotes, pelo ranking das comuns); o nível da carta sai do OVR.",
+        "cardBase = valores base usados no ranking; rankStats = comum só pelo ranking; stats = comum ajustada ao minimumTier (±tierShift em cada stat) e com statOverrides; a raridade soma pontos em cima. classTier = classe (grupo nos pacotes) = minimumTier; o nível da carta sai do OVR.",
     },
     species,
   };
   await writeFile(join(ROOT, "species.json"), JSON.stringify(out, null, 2) + "\n");
   await writeCredits(species);
   await writeReport(species, balance);
+  await buildAppData();
 
   const missingArt = species.filter((s) => !s.art.portrait).map((s) => s.name);
   console.log(`\nOK: species.json com ${species.length} espécies.`);
@@ -270,7 +303,7 @@ async function writeReport(species, balance) {
     "",
     "## Espécies por classe (grupo nos pacotes)",
     "",
-    "Stats da carta comum (10–85, pelo ranking). As colunas de OVR mostram o OVR e a inicial do nível em cada raridade.",
+    "Stats da carta comum (ranking 10–85 + ajuste de nível). Ajuste = pontos somados (ou tirados) em cada stat para a comum cair no nível mínimo; Ranking = OVR da comum só pelo ranking. As colunas de OVR mostram o OVR e a inicial do nível em cada raridade.",
     "",
   ];
 
@@ -282,12 +315,13 @@ async function writeReport(species, balance) {
     lines.push(
       `### ${tierName(tier.id)} (${list.length})`,
       "",
-      `| # | Pokémon | Tipos | HP | ATK | DEF | VEL | ${balance.rarities.map((r) => r.name).join(" | ")} |`,
-      `|---|---|---|---|---|---|---|${balance.rarities.map(() => "---").join("|")}|`,
+      `| # | Pokémon | Tipos | HP | ATK | DEF | VEL | Ranking | Ajuste | ${balance.rarities.map((r) => r.name).join(" | ")} |`,
+      `|---|---|---|---|---|---|---|---|---|${balance.rarities.map(() => "---").join("|")}|`,
       ...list.map(({ s, cards }) => {
         const r = cards[0].stats;
         const ovrs = cards.map((c, i) => (i === 0 ? `**${c.ovr}**` : `${c.ovr} ${short(c.tier)}`));
-        return `| ${s.id} | ${s.name} | ${s.types.join("/")} | ${r.hp} | ${r.atk} | ${r.def} | ${r.spe} | ${ovrs.join(" | ")} |`;
+        const shift = s.tierShift > 0 ? `+${s.tierShift}` : s.tierShift < 0 ? String(s.tierShift) : "0";
+        return `| ${s.id} | ${s.name} | ${s.types.join("/")} | ${r.hp} | ${r.atk} | ${r.def} | ${r.spe} | ${overall(s.rankStats, balance)} | ${shift} | ${ovrs.join(" | ")} |`;
       }),
       "",
     );

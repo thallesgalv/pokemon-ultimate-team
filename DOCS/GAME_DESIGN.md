@@ -34,7 +34,7 @@
 |---|---|
 | Público | Grupo fechado de amigos. Só entra quem o admin autorizou |
 | Plataforma | Navegador, pensado primeiro para celular (*mobile first*) e responsivo no desktop |
-| Escopo de Pokémon | Os da 1ª geração (#001–#151) ❓ |
+| Escopo de Pokémon | Kanto e Johto: 1ª e 2ª gerações (#001–#251) |
 | Modo de jogo | PvE (contra o computador). As batalhas são simuladas: o jogador monta o time e assiste |
 | Monetização | Nenhuma. O gold só se ganha jogando |
 
@@ -91,7 +91,7 @@ Uma barra de navegação inferior com 5 abas, que cabem no polegar:
 | ⚔️ **Batalhar** | Batalha rápida (treinador aleatório da sua faixa), lista de torneios por tier, histórico e replays |
 | 🛒 **Loja** | Pacotes à venda e a tela de abertura animada |
 | 🧩 **Meu Time** | Montar o time (6 posições, arrastar para ordenar) e acessar a **Coleção** (todas as cartas, com filtros de tipo, nível e raridade, opção de desmanchar e de fazer upgrade) |
-| 📖 **Pokédex** | Os 151 Pokémon, com silhueta para os que você ainda não tem e ficha completa para os que tem |
+| 📖 **Pokédex** | Os 251 Pokémon, com silhueta para os que você ainda não tem e ficha completa para os que tem |
 
 Diretrizes de UI:
 - As cartas aparecem em **grade de 3 colunas** no celular e mais colunas no desktop. Tocar abre a carta em tela cheia.
@@ -154,33 +154,33 @@ Quantas espécies caem em cada nível, por raridade:
 
 | Nível | Comum | Rara | Lendária |
 |---|---|---|---|
-| Bronze | 30 | 4 | 0 |
-| Prata | 28 | 26 | 4 |
-| Ouro | 25 | 28 | 26 |
-| Esmeralda | 30 | 25 | 28 |
-| Safira | 27 | 30 | 26 |
-| Rubi | 10 | 27 | 29 |
-| Ametista | 1 | 10 | 29 |
-| Diamante | 0 | 1 | 9 |
+| Bronze | 36 | 11 | 0 |
+| Prata | 69 | 25 | 11 |
+| Ouro | 42 | 69 | 26 |
+| Esmeralda | 38 | 43 | 69 |
+| Safira | 32 | 38 | 45 |
+| Rubi | 13 | 34 | 38 |
+| Ametista | 10 | 15 | 37 |
+| Diamante | 11 | 16 | 25 |
 
-Como cada raridade soma **+10** em todos os stats, ela soma +10 no OVR e **sobe exatamente 1 nível**. Um Charizard comum é safira (62), o raro é rubi (72) e o lendário é ametista (82). Diamante é para a elite: só 10 cartas chegam lá (o Mewtwo raro e 9 lendárias).
+Cada degrau de raridade soma **+10** em todos os stats (até 99), ou seja +10 no OVR, e **sobe 1 nível**. A partir do Diamante o degrau soma só **+5** (4.3). Um Charizard comum é ametista (80) e o lendário é diamante (96). Quando um stat bate no teto de 99, a carta ganha menos e pode não subir de nível (o Charizard raro fica com 89).
 
 #### Classe da espécie (grupo nos pacotes)
 
-A **classe** decide **em quais pacotes a espécie aparece** (seção 6) e entra no custo do upgrade (4.3). Ela **não é o nível da carta**: as espécies são ordenadas pelo OVR da carta comum, e cada classe recebe um número fixo delas (`classCount` 🎚️). Assim todo pacote tem espécies suficientes para sortear, inclusive nas classes de cima, onde quase não há cartas comuns.
+A **classe** decide **em quais pacotes a espécie aparece** (seção 6) e entra no custo do upgrade (4.3). Ela é o **nível mínimo** da espécie (`packages/data/minimum-tier.json` 🎚️, tirado da tierlist): o nível da carta **comum**. As cartas rara e lendária sobem a partir dele.
 
-| Classe | Espécies | OVR da comum | Exemplos |
-|---|---|---|---|
-| Bronze | 20 | 16–26 | Caterpie, Weedle, Magikarp, Pidgey, Charmander, Squirtle, Dratini |
-| Prata | 26 | 27–34 | Bulbasaur, Pikachu, Eevee, Growlithe |
-| Ouro | 26 | 35–44 | Ivysaur, Charmeleon, Wartortle, Butterfree, Porygon |
-| Esmeralda | 25 | 45–56 | Pidgeot, Raichu, Abra, Gastly, Snorlax, Chansey, Dragonair |
-| Safira | 22 | 56–61 | Blastoise, Kadabra |
-| Rubi | 18 | 61–67 | Charizard, Venusaur, Ninetales, Lapras, Vaporeon, Flareon, Aerodactyl |
-| Ametista | 9 | 67–73 | Gengar, Alakazam, Arcanine, Gyarados, Jolteon, Tentacruel, Mew |
-| Diamante | 5 | 75–84 | Mewtwo, Articuno, Zapdos, Moltres, Dragonite |
+| Classe | Espécies | Exemplos |
+|---|---|---|
+| Bronze | 36 | Caterpie, Pidgey, Magikarp, Pichu, Togepi, Unown |
+| Prata | 69 | Bulbasaur, Charmander, Pikachu, Eevee, Chikorita, Cyndaquil, Totodile |
+| Ouro | 42 | Ivysaur, Charmeleon, Dratini, Larvitar, Bayleef, Heracross |
+| Esmeralda | 38 | Raichu, as evoluções do Eevee, Onix, Donphan, Sneasel, Hitmontop |
+| Safira | 32 | Pidgeot, Kadabra, Scyther, Dragonair, Pupitar, Blissey, Skarmory |
+| Rubi | 13 | Machamp, Snorlax, Gyarados, Lapras, Arcanine, Scizor, Steelix, Kingdra |
+| Ametista | 10 | Iniciais finais das duas regiões, Dragonite, Tyranitar, Gengar, Alakazam |
+| Diamante | 11 | Aves e cães lendários, Lugia, Ho-Oh, Mewtwo, Mew, Celebi |
 
-Classe e nível costumam ser parecidos, mas não iguais. Um Articuno é da **classe** diamante (só sai no Pacote Mestre), mas a carta comum é **nível** rubi (OVR 75). A lista completa está em `packages/data/reports/species-report.md`.
+A lista completa está em `packages/data/reports/species-report.md`.
 
 ### 4.3 Raridade (comum → rara → lendária)
 
@@ -192,9 +192,9 @@ A raridade **soma pontos a cada um dos 4 stats** 🎚️, até o máximo de 99:
 |---|---|---|---|
 | Comum | +0 | Poké Ball | Carta padrão |
 | Rara | +10 | Ultra Ball | Borda brilhante |
-| Lendária | +20 | Master Ball | Holográfico animado e revelação especial na abertura do pacote |
+| Lendária | +10 sobre a rara | Master Ball | Holográfico animado e revelação especial na abertura do pacote |
 
-Como o OVR é a média dos stats, ele sobe os mesmos +10 por degrau, e o nível sobe 1. Os Pokémon que já são os melhores num stat batem no teto de 99 e ganham um pouco menos (o Alakazam lendário fica com 89 em vez de 92).
+Como o OVR é a média dos stats, ele sobe os mesmos +10 por degrau, e o nível sobe 1. **A partir do Diamante** (`rarityTopTier` 🎚️), o degrau soma só **+5**: se a carta do degrau anterior já é diamante, o próximo dá +5 em vez de +10 (o Mewtwo é 90 → 95 → 99). Os Pokémon que já são os melhores num stat batem no teto de 99 e ganham um pouco menos (o Alakazam lendário fica com 89 em vez de 92).
 
 > Atenção para não confundir com os **Pokémon lendários** (Mewtwo, Articuno etc.). Um "Mewtwo lendário" é a carta de raridade lendária do Mewtwo, o OVR 99 do jogo. Se a confusão incomodar, dá para renomear a raridade (por exemplo, para "Mítica" ou "Master") ❓.
 
@@ -206,16 +206,29 @@ Cada passo custa **quatro moedas** ao mesmo tempo 🎚️:
 
 | Passo | Cópias da mesma linha evolutiva | Essência | Pedras do tipo | Gold |
 |---|---|---|---|---|
-| Comum → Rara | 3 | 150 × classe | 2 | 5 × preço do pacote da classe |
-| Rara → Lendária | 7 | 450 × classe | 5 | 20 × preço do pacote da classe |
-| **Total** | **10** | **600 × classe** | **7** | **25 × preço do pacote** |
+| Comum → Rara | 3 | tabela abaixo | 2 | 5 × preço do pacote da classe |
+| Rara → Lendária | 7 | tabela abaixo (3× o primeiro passo) | 5 | 20 × preço do pacote da classe |
+| **Total** | **10** | **tabela abaixo** | **7** | **25 × preço do pacote** |
+
+Essência de cada passo, pelo nível da carta comum 🎚️ (`essenceByTier`): bronze e prata ficam baratos para o começo do jogo; do ouro para cima o custo sobe rápido.
+
+| Nível da comum | Comum → Rara | Rara → Lendária | Total |
+|---|---|---|---|
+| Bronze | 150 | 450 | 600 |
+| Prata | 300 | 900 | 1.200 |
+| Ouro | 800 | 2.400 | 3.200 |
+| Esmeralda | 1.500 | 4.500 | 6.000 |
+| Safira | 3.000 | 9.000 | 12.000 |
+| Rubi | 5.000 | 15.000 | 20.000 |
+| Ametista | 8.000 | 24.000 | 32.000 |
+| Diamante | 12.000 | 36.000 | 48.000 |
 
 - **Cópias:** valem cartas de **qualquer espécie da mesma linha evolutiva**, em qualquer raridade. Charmanders e Charmeleons servem para subir um Charizard. Isso dá um caminho para os favoritos: farmar os pacotes baratos onde a pré-evolução aparece.
-- **Essência:** sai de desmanchar cartas (4.6). No custo do upgrade, a conta usa a **classe** da espécie (bronze = 1 … diamante = 8), que não muda durante o upgrade.
-- **Pedras do tipo:** uma moeda nova, com uma pedra para cada um dos 15 tipos (Pedra de Fogo, Pedra de Água…). Valem pedras de **qualquer um dos tipos** do Pokémon: o Charizard aceita Fogo ou Voador. Fontes na seção 10.2.
+- **Essência:** sai de desmanchar cartas (4.6). No custo do upgrade, a conta usa o nível da carta **comum** da espécie (a classe), que não muda durante o upgrade.
+- **Pedras do tipo:** uma moeda nova, com uma pedra para cada um dos 17 tipos (Pedra de Fogo, Pedra de Água…). Valem pedras de **qualquer um dos tipos** do Pokémon: o Charizard aceita Fogo ou Voador. Fontes na seção 10.2.
 - **Gold:** o preço do pacote em que a classe aparece. As classes bronze e prata usam o Pacote Novato, ouro e esmeralda o Desafiante, safira e rubi o Líder, e ametista e diamante o Mestre (seção 6.2).
 
-Exemplo: levar um **Charizard** (classe rubi = 6, Pacote Líder de 50 mil) de comum a lendária custa 10 cópias da linha do Charmander, 3.600 de Essência, 7 Pedras de Fogo ou Voador e 1,25 milhão de gold.
+Exemplo: levar um **Charizard** (classe ametista = 7, Pacote Mestre) de comum a lendária custa 10 cópias da linha do Charmander, 32.000 de Essência, 7 Pedras de Fogo ou Voador e 125 milhões de gold.
 
 A carta mostra um indicador de upgrade (por exemplo, `▲▲` para quem subiu 2 passos), para diferenciar uma lendária "de pacote" de uma comum que foi melhorada.
 
@@ -223,7 +236,7 @@ A carta mostra um indicador de upgrade (por exemplo, `▲▲` para quem subiu 2 
 
 A carta tem só **4 stats**, sempre de **10 a 99**. São os números que aparecem na carta **e** os que a batalha usa: o que o jogador vê é o que luta.
 
-**Passo 1: de onde vem cada stat.** Os stats base originais do Pokémon (Gen 1) viram 4:
+**Passo 1: de onde vem cada stat.** Os stats base originais do Pokémon, da geração em que ele estreou, viram 4. Na Gen 1 o Especial era um stat só; na Gen 2 ele se divide em Ataque Especial e Defesa Especial, que entram no lugar dele (ATK = maior entre Ataque e Atq. Especial; DEF = média de Defesa e Def. Especial):
 
 | Stat da carta | Origem | Por quê |
 |---|---|---|
@@ -232,10 +245,10 @@ A carta tem só **4 stats**, sempre de **10 a 99**. São os números que aparece
 | **DEF** | média de Defesa e Especial | O Especial também servia para defender, então entra na defesa |
 | **VEL** | Velocidade | Define quem ataca primeiro e a chance de crítico |
 
-**Passo 2: o ranking vira o stat da carta comum.** Em cada stat, as 151 espécies são ordenadas, e a posição de cada uma vira um número entre **10** (último lugar) e **85** (1º lugar) 🎚️ (`statScale` no `balance.json`):
+**Passo 2: o ranking vira o stat da carta comum.** Em cada stat, as 251 espécies são ordenadas, e a posição de cada uma vira um número entre **10** (último lugar) e **85** (1º lugar) 🎚️ (`statScale` no `balance.json`):
 
 ```
-percentil = espécies com valor menor / 150          (empates ficam com o mesmo número)
+percentil = espécies com valor menor / 250          (empates ficam com o mesmo número)
 stat_comum = round( 10 + 75 × percentil )
 stat_carta = mínimo( stat_comum + bônus da raridade, 99 )
 ```
@@ -248,6 +261,8 @@ Por que ranking e não o valor bruto:
 - **A raridade vale o mesmo para todos:** +10 por degrau, seja Caterpie ou Mewtwo.
 
 O custo: o ranking apaga a distância real. Se muitos Pokémon têm valores parecidos num stat, uma diferença pequena no original pode virar 10 ou 15 pontos na carta. O Charizard, por exemplo, tem ATK 46, porque ATK/Especial entre 80 e 95 é muito comum na Gen 1.
+
+**Passo 3: ajuste ao nível mínimo** 🎚️. Cada espécie tem um nível mínimo (`minimum-tier.json`). Se o OVR da comum ficou abaixo do nível, os 4 stats sobem **+1 juntos** até chegar no começo da faixa; se ficou acima, descem **−1 juntos** até o topo da faixa. Como todos andam juntos, a "identidade" da espécie (onde é forte e onde é fraca) não muda. O relatório mostra quanto cada espécie andou (coluna Ajuste).
 
 **Ajuste manual** 🎚️: quando um caso ficar estranho, o `statOverrides` do `balance.json` troca o stat da carta comum de uma espécie (por exemplo, `{ "6": { "atk": 60 } }`). A raridade soma em cima do valor ajustado.
 
@@ -326,10 +341,10 @@ Cartas que estão no time, que são a última cópia de uma espécie ou que pass
 
 ## 5. Pokédex
 
-- Lista os Pokémon de #001 a #151 ❓ (150 sem o Mew, ou 151 com ele).
+- Lista os Pokémon de #001 a #251 (Kanto e Johto).
 - Cada espécie aparece em um de três estados: **desconhecido** (silhueta preta), **visto** (já enfrentou em batalha: aparece o sprite em cinza) e **obtido** (colorido).
 - A ficha da espécie mostra os tipos, os stats base, a classe, o OVR em cada raridade, a linha evolutiva (só como informação, porque cada forma é uma carta separada), **quantas cópias você tem da linha evolutiva** (útil para o upgrade) e a melhor raridade que você já tem dela.
-- Há um contador de progresso: "Obtidos 47/151".
+- Há um contador de progresso: "Obtidos 47/251".
 - Ideia futura: recompensas por completar a Pokédex (por exemplo, completar todos os bronze dá X gold).
 
 ### Evolução
@@ -378,14 +393,14 @@ O pacote sorteia a **classe** da espécie (o grupo dela nos pacotes, seção 4.2
 
 | Classe | Novato | Desafiante | Líder | Mestre |
 |---|---|---|---|---|
-| Bronze | 60% | 25% | — | — |
-| Prata | 30% | 40% | 20% | — |
-| Ouro | 10% | 25% | 35% | 20% |
-| Esmeralda | — | 10% | 25% | 30% |
-| Safira | — | — | 15% | 25% |
-| Rubi | — | — | 5% | 17% |
-| Ametista | — | — | — | 7% |
-| Diamante | — | — | — | 1% |
+| Bronze | 85% | — | — | — |
+| Prata | 12% | 73% | — | — |
+| Ouro | 3% | 20% | 73% | — |
+| Esmeralda | — | 5% | 20% | 72,5% |
+| Safira | — | 2% | 5% | 20% |
+| Rubi | — | — | 2% | 5% |
+| Ametista | — | — | — | 2% |
+| Diamante | — | — | — | 0,5% |
 
 ### 6.4 Probabilidade de raridade 🎚️
 
@@ -514,7 +529,7 @@ Ideia futura: "táticas" por posição, como "trocar quando estiver em desvantag
 
 ### 8.6 Tabela de tipos
 
-São os 15 tipos da Gen 1: Normal, Fogo, Água, Grama, Elétrico, Gelo, Lutador, Venenoso, Terra, Voador, Psíquico, Inseto, Pedra, Fantasma e Dragão. A tabela fica como dados (`type_chart`), não no código.
+São os 17 tipos da Gen 2: Normal, Fogo, Água, Grama, Elétrico, Gelo, Lutador, Venenoso, Terra, Voador, Psíquico, Inseto, Pedra, Fantasma, Dragão, Sombrio e Aço. Os Pokémon usam os tipos da Gen 2 (Magnemite e Magneton são Elétrico/Aço; Fada não existe). A tabela fica como dados (`type_chart`), não no código.
 
 > ❓ Usar a tabela **original da Gen 1** (com seus bugs famosos: Fantasma sem efeito em Psíquico, Psíquico quase sem fraquezas) ou a **tabela corrigida**? Recomendação: a tabela corrigida (Gen 2+, restrita aos 15 tipos), que é mais equilibrada.
 

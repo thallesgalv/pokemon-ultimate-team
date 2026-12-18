@@ -1,0 +1,110 @@
+// Monta app/public/assets/sprites.png: os retratos 40×40 do PMDCollab SpriteCollab (CC BY-NC 4.0),
+// 13 por linha, em 5 blocos de "cara" (um embaixo do outro):
+//   0 Normal · 1 Determined (atacando) · 2 Pain (levando dano) · 3 Dizzy (nocaute) · 4 Joyous (feliz)
+// Quando a espécie não tem a emoção, usa a próxima da lista de FALLBACK.
+//
+// Uso: node scripts/build-sprites.mjs [--keep N]
+//   --keep N: copia da sheet atual as N primeiras espécies (para a arte já usada não mudar) e só
+//             baixa as outras. Sem --keep, baixa tudo.
+// Os PNGs baixados ficam em .cache/pmd/portrait/.
+
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const CACHE = join(ROOT, ".cache", "pmd", "portrait");
+const SHEET = join(ROOT, "..", "..", "app", "public", "assets", "sprites.png");
+const PMD_RAW = "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master";
+const COLS = 13;
+const CELL = 40;
+const FACES = [
+  ["Normal"],
+  ["Determined", "Angry", "Normal"],
+  ["Pain", "Normal"],
+  ["Dizzy", "Sigh", "Worried", "Sad", "Normal"],
+  ["Joyous", "Happy", "Inspired", "Normal"],
+];
+
+const pad4 = (n) => String(n).padStart(4, "0");
+const argKeep = process.argv.indexOf("--keep");
+const KEEP = argKeep > 0 ? Number(process.argv[argKeep + 1]) : 0;
+
+/** PNG da emoção (do cache ou baixado); null se o SpriteCollab não tem. */
+async function portrait(id, emotion) {
+  const file = join(CACHE, pad4(id), `${emotion}.png`);
+  const miss = file + ".missing";
+  if (existsSync(file)) return readFile(file);
+  if (existsSync(miss)) return null;
+  await mkdir(dirname(file), { recursive: true });
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(`${PMD_RAW}/portrait/${pad4(id)}/${emotion}.png`);
+    if (res.ok) {
+      const buf = Buffer.from(await res.arrayBuffer());
+      await writeFile(file, buf);
+      return buf;
+    }
+    if (res.status === 404) {
+      await writeFile(miss, "");
+      return null;
+    }
+    if (attempt >= 3) throw new Error(`${res.status} em ${id}/${emotion}`);
+    await new Promise((r) => setTimeout(r, 1000 * attempt));
+  }
+}
+
+async function main() {
+  const { species } = JSON.parse(await readFile(join(ROOT, "species.json"), "utf8"));
+  const total = species.length;
+  const rows = Math.ceil(total / COLS);
+  const blockH = rows * CELL;
+  const width = COLS * CELL;
+
+  // sheet atual: quantas linhas por bloco ela tinha (altura / 5 caras)
+  let old = null;
+  let oldBlockH = 0;
+  if (KEEP) {
+    old = sharp(SHEET);
+    const meta = await old.metadata();
+    oldBlockH = meta.height / FACES.length;
+    old = await old.ensureAlpha().png().toBuffer();
+  }
+
+  const comps = [];
+  const fallbacks = [];
+  for (const s of species) {
+    const i = s.id - 1;
+    const x = (i % COLS) * CELL;
+    const y = Math.floor(i / COLS) * CELL;
+    for (let f = 0; f < FACES.length; f++) {
+      let input;
+      if (s.id <= KEEP) {
+        input = await sharp(old).extract({ left: x, top: f * oldBlockH + y, width: CELL, height: CELL }).png().toBuffer();
+      } else {
+        for (const emo of FACES[f]) {
+          input = await portrait(s.id, emo);
+          if (input) {
+            if (emo !== FACES[f][0]) fallbacks.push(`${s.name}: ${FACES[f][0]} → ${emo}`);
+            break;
+          }
+        }
+        if (!input) throw new Error(`${s.name} sem retrato PMD`);
+        input = await sharp(input).resize(CELL, CELL, { kernel: "nearest" }).png().toBuffer();
+      }
+      comps.push({ input, left: x, top: f * blockH + y });
+    }
+  }
+  await sharp({ create: { width, height: blockH * FACES.length, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+    .composite(comps)
+    .png({ compressionLevel: 9 })
+    .toFile(SHEET);
+  console.log(`OK: sprites.png ${width}×${blockH * FACES.length} (${total} espécies, ${rows} linhas por cara).`);
+  if (fallbacks.length) console.log("Emoções substituídas:\n  " + fallbacks.join("\n  "));
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
