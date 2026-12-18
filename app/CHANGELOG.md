@@ -8,6 +8,10 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v1.5.0 — 2026-12-18
+
+- Aprimorar voltou aos custos de essência anteriores: o valor depende do nível da carta comum, de 150 (Bronze) a 12.000 (Diamante) para virar rara, e o triplo disso para virar lendária.
+
 ## v1.4.0 — 2026-12-18
 
 - Aprimorar ficou mais caro e cresce com o nível da carta: 1.500 de essência para subir uma carta Bronze, e o custo sobe cada vez mais rápido a cada nível (Prata 3.000, Ouro 6.000, Esmeralda 15.000, Safira 37.500, Rubi 112.500, Ametista 337.500, Diamante 1.181.250).

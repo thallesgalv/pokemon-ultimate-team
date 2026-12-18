@@ -81,11 +81,10 @@ function scrapCard(d, r) {
   return gain;
 }
 // Aprimorar (4.3, só a parte de essência por enquanto): a carta sobe uma raridade.
-// Custo pelo nível atual da carta (o aprimoramento a leva, em geral, ao nível seguinte):
-// 1.500 de bronze para prata; o custo multiplica a cada nível, ×2 nos dois primeiros e +0,5 no multiplicador a cada dois níveis
-// (×2, ×2, ×2,5, ×2,5, ×3, ×3, ×3,5). Bronze 1,5k · Prata 3k · Ouro 6k · Esmeralda 15k · Safira 37,5k · Rubi 112,5k · Ametista 337,5k · Diamante 1,18kk.
-const UPGRADE_COST = [null, 1500, 3000, 6000, 15000, 37500, 112500, 337500, 1181250];
-function upgradeCost(d, r) { return r >= 2 ? 0 : UPGRADE_COST[d[4][r][5]]; }
+// Custo por nível da carta comum (bronze 1 … diamante 8): [comum → rara, rara → lendária].
+// Bronze e prata baratos; do ouro para cima sobe rápido (o passo para lendária custa 3× o primeiro).
+const UPGRADE_COST = [null, [150, 450], [300, 900], [800, 2400], [1500, 4500], [3000, 9000], [5000, 15000], [8000, 24000], [12000, 36000]];
+function upgradeCost(d, r) { return r >= 2 ? 0 : UPGRADE_COST[d[4][0][5]][r]; }
 function upgradeCard(d, r) {
   const cost = upgradeCost(d, r);
   if (r >= 2 || !d[4][r][6] || d[4][r + 1][6] || savedEssence() < cost) return false;

@@ -206,29 +206,29 @@ Cada passo custa **quatro moedas** ao mesmo tempo 🎚️:
 
 | Passo | Cópias da mesma linha evolutiva | Essência | Pedras do tipo | Gold |
 |---|---|---|---|---|
-| Comum → Rara | 3 | tabela abaixo (pelo nível da comum) | 2 | 5 × preço do pacote da classe |
-| Rara → Lendária | 7 | tabela abaixo (pelo nível da rara) | 5 | 20 × preço do pacote da classe |
+| Comum → Rara | 3 | tabela abaixo | 2 | 5 × preço do pacote da classe |
+| Rara → Lendária | 7 | tabela abaixo (3× o primeiro passo) | 5 | 20 × preço do pacote da classe |
 | **Total** | **10** | **tabela abaixo** | **7** | **25 × preço do pacote** |
 
-Essência de cada passo, pelo **nível atual da carta** 🎚️ (o passo, em geral, leva ao nível seguinte): **1.500** de bronze para prata, e o custo multiplica a cada nível. O multiplicador começa em **×2** e sobe **0,5** a cada dois níveis (×2, ×2, ×2,5, ×2,5, ×3, ×3, ×3,5).
+Essência de cada passo, pelo nível da carta comum 🎚️ (`essenceByTier`): bronze e prata ficam baratos para o começo do jogo; do ouro para cima o custo sobe rápido.
 
-| Nível atual da carta | Essência do passo |
-|---|---|
-| Bronze | 1.500 |
-| Prata | 3.000 |
-| Ouro | 6.000 |
-| Esmeralda | 15.000 |
-| Safira | 37.500 |
-| Rubi | 112.500 |
-| Ametista | 337.500 |
-| Diamante | 1.181.250 |
+| Nível da comum | Comum → Rara | Rara → Lendária | Total |
+|---|---|---|---|
+| Bronze | 150 | 450 | 600 |
+| Prata | 300 | 900 | 1.200 |
+| Ouro | 800 | 2.400 | 3.200 |
+| Esmeralda | 1.500 | 4.500 | 6.000 |
+| Safira | 3.000 | 9.000 | 12.000 |
+| Rubi | 5.000 | 15.000 | 20.000 |
+| Ametista | 8.000 | 24.000 | 32.000 |
+| Diamante | 12.000 | 36.000 | 48.000 |
 
 - **Cópias:** valem cartas de **qualquer espécie da mesma linha evolutiva**, em qualquer raridade. Charmanders e Charmeleons servem para subir um Charizard. Isso dá um caminho para os favoritos: farmar os pacotes baratos onde a pré-evolução aparece.
-- **Essência:** sai de desmanchar cartas (4.6). No custo do upgrade, a conta usa o nível **atual** da carta que vai subir: subir de rara para lendária custa mais que de comum para rara.
+- **Essência:** sai de desmanchar cartas (4.6). No custo do upgrade, a conta usa o nível da carta **comum** da espécie (a classe), que não muda durante o upgrade.
 - **Pedras do tipo:** uma moeda nova, com uma pedra para cada um dos 17 tipos (Pedra de Fogo, Pedra de Água…). Valem pedras de **qualquer um dos tipos** do Pokémon: o Charizard aceita Fogo ou Voador. Fontes na seção 10.2.
 - **Gold:** o preço do pacote em que a classe aparece. As classes bronze e prata usam o Pacote Novato, ouro e esmeralda o Desafiante, safira e rubi o Líder, e ametista e diamante o Mestre (seção 6.2).
 
-Exemplo: levar um **Charizard** (classe ametista = 7, Pacote Mestre) de comum a lendária custa 10 cópias da linha do Charmander, 675.000 de Essência (337.500 da comum ametista + 337.500 da rara, que também é ametista), 7 Pedras de Fogo ou Voador e 125 milhões de gold.
+Exemplo: levar um **Charizard** (classe ametista = 7, Pacote Mestre) de comum a lendária custa 10 cópias da linha do Charmander, 32.000 de Essência, 7 Pedras de Fogo ou Voador e 125 milhões de gold.
 
 A carta mostra um indicador de upgrade (por exemplo, `▲▲` para quem subiu 2 passos), para diferenciar uma lendária "de pacote" de uma comum que foi melhorada.
 
