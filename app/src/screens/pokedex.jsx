@@ -130,7 +130,7 @@ const RARITIES = [
 ];
 const TIERS = [null,
   { name: 'Bronze', color: '#C98A4B' }, { name: 'Prata', color: '#C0C0C0' }, { name: 'Ouro', color: '#FFD700' },
-  { name: 'Esmeralda', color: '#2ECC71' }, { name: 'Safira', color: '#4C9BEA' }, { name: 'Rubi', color: '#F0457F' },
+  { name: 'Esmeralda', color: '#2ECC71' }, { name: 'Safira', color: '#2E6DEB' }, { name: 'Rubi', color: '#F0457F' },
   { name: 'Ametista', color: '#B57EDC' }, { name: 'Diamante', color: '#B9F2FF' }];
 const TYPES = { normal: 'Normal', fire: 'Fogo', water: 'Água', grass: 'Grama', electric: 'Elétrico', ice: 'Gelo', fighting: 'Lutador', poison: 'Venenoso', ground: 'Terra', flying: 'Voador', psychic: 'Psíquico', bug: 'Inseto', rock: 'Pedra', ghost: 'Fantasma', dragon: 'Dragão', dark: 'Sombrio', steel: 'Aço' };
 // Ícone de cada raridade: Poké Ball, Ultra Ball, Master Ball.
@@ -251,7 +251,13 @@ function installAchToasts(C) {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { own: 'all', rarity: 0, tier: 0, sort: 'dex', selected: null, rev: 0, asking: false, toast: '' };
+    this.state = { own: 'have', rarity: 0, tier: 0, sort: 'dex', selected: null, rev: 0, asking: false, toast: '' };
+    // Vindo do "Localizar na Pokédex" do Meu Time: já abre o modal da carta
+    try {
+      const o = JSON.parse(sessionStorage.getItem('put.openDex') || 'null');
+      sessionStorage.removeItem('put.openDex');
+      if (o && BY_ID[o.id]) Object.assign(this.state, { selected: o.id, rarity: o.rarity || 0 });
+    } catch (e) { /* ignora */ }
   }
 
   // cartas novas tiradas na Loja aparecem aqui sem recarregar

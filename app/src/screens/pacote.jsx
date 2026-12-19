@@ -130,7 +130,7 @@ const RARITIES = [
 ];
 const TIERS = [null,
   { name: 'Bronze', color: '#C98A4B' }, { name: 'Prata', color: '#C0C0C0' }, { name: 'Ouro', color: '#FFD700' },
-  { name: 'Esmeralda', color: '#2ECC71' }, { name: 'Safira', color: '#4C9BEA' }, { name: 'Rubi', color: '#F0457F' },
+  { name: 'Esmeralda', color: '#2ECC71' }, { name: 'Safira', color: '#2E6DEB' }, { name: 'Rubi', color: '#F0457F' },
   { name: 'Ametista', color: '#B57EDC' }, { name: 'Diamante', color: '#B9F2FF' }];
 // Seção 6 do GAME_DESIGN.md: preço e chances de classe (6.3). Sem garantia de classe mínima.
 const PACKS = [

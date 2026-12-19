@@ -8,6 +8,13 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v1.6.0 — 2026-12-19
+
+- Cartas Safira com um azul mais puro e mais escuro, que não se confunde mais com o ciano das cartas Diamante (dá para ver bem nas raras e lendárias). O ciano agora é só do Diamante.
+- Meu Time: ao trocar um Pokémon, a lista de substitutos não mostra mais quem já está no time. O topo da janela agora mostra o Pokémon que vai sair (foto, nome, raridade e OVR) com um botão para localizá-lo na Pokédex, que abre a ficha dele direto. Logo abaixo vêm os filtros e as cartas para escolher o substituto.
+- Batalhar: a lista de copas agora mostra à direita o valor da inscrição, em vez do prêmio (o prêmio continua no detalhe da copa). Nas copas em que você já é campeão, a inscrição aparece riscada, porque entrar de novo é grátis.
+- Pokédex: abre mostrando só os Pokémon que você tem (filtro "Tenho"). Todas e Faltam continuam a um toque.
+
 ## v1.5.0 — 2026-12-18
 
 - Aprimorar voltou aos custos de essência anteriores: o valor depende do nível da carta comum, de 150 (Bronze) a 12.000 (Diamante) para virar rara, e o triplo disso para virar lendária.
