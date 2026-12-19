@@ -47,7 +47,9 @@ async function liveVersion() {
   } catch (e) { return null; }
 }
 
-const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace('.0', '') + 'kk' : n >= 1e4 ? Math.floor(n / 1e3) + 'k' : String(n));
+// 1 casa decimal, arredondando para baixo (nunca mostra mais do que você tem): 10.5k, 1.2kk
+const short = (v) => String(Math.floor(v * 10) / 10);
+const fmt = (n) => (n >= 1e6 ? short(n / 1e6) + 'kk' : n >= 1e4 ? short(n / 1e3) + 'k' : String(n));
 const fmtDate = (d) => { const m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${m[3]}/${m[2]}/${m[1]}` : d; };
 
 const chip = { height: 30, padding: '0 10px 0 7px', borderRadius: 15, background: '#1C1F27', border: '1px solid #2E3340', display: 'flex', alignItems: 'center', gap: 5, fontFamily: "'Space Grotesk', sans-serif", fontSize: 13, fontWeight: 700, color: '#F2F3F5', boxSizing: 'border-box' };

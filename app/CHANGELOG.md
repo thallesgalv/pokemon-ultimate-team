@@ -8,6 +8,13 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v1.7.0 — 2026-12-19
+
+- Cartas Rubi com um vermelho mais vivo no fundo, no contorno e nos efeitos, sem o tom rosado de antes.
+- Cartas Ametista agora em rosa choque, no fundo, no contorno e nos efeitos, no lugar do lilás.
+- Moedas no topo da tela com uma casa decimal: 10.5k em vez de 10k (e 1.2kk nos milhões).
+- Antes da batalha, a carta com muita desvantagem de tipo contra o adversário ganha um carimbo DESVANTAGEM, no mesmo estilo dos carimbos da luta, no lugar da aura vermelha.
+
 ## v1.6.0 — 2026-12-19
 
 - Cartas Safira com um azul mais puro e mais escuro, que não se confunde mais com o ciano das cartas Diamante (dá para ver bem nas raras e lendárias). O ciano agora é só do Diamante.

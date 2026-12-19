@@ -42,7 +42,7 @@ body { position: fixed; inset: 0; }
 /* ===== Cartas: vidro, contorno e efeitos da lendária (src/cardfx.jsx) =====
    Paleta por nível: --fb = base (tom médio), --fh = realce (tom claro). */
 .ft1{--fb:#B06F33;--fh:#F0BE8A}.ft2{--fb:#8E97A8;--fh:#E6EBF2}.ft3{--fb:#D4A017;--fh:#FFE680}.ft4{--fb:#27AE60;--fh:#9EEBBE}
-.ft5{--fb:#2E6DEB;--fh:#9DBBF7}.ft6{--fb:#E0386F;--fh:#F7A2BF}.ft7{--fb:#B57EDC;--fh:#DABFED}.ft8{--fb:#4FB8DC;--fh:#D6F6FF}
+.ft5{--fb:#2E6DEB;--fh:#9DBBF7}.ft6{--fb:#E01F35;--fh:#FF8F8F}.ft7{--fb:#EC1FA4;--fh:#FFA3DD}.ft8{--fb:#4FB8DC;--fh:#D6F6FF}
 /* lâmina de vidro: reflexo no topo e sombra interna embaixo (todas as raridades) */
 .cardfx-glass{position:absolute;inset:0;border-radius:4px;pointer-events:none;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,0) 45%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -14px 24px -10px rgba(0,0,0,.4)}
 .cardfx-glass::before{content:'';position:absolute;left:-20%;right:-20%;top:-60%;height:95%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent)}

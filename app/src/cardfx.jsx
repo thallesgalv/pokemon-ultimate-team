@@ -10,7 +10,7 @@ import React, { useRef } from 'react';
 const BASE_TINT = [0.2, 0.6, 1];
 // Compensação de luminosidade por nível (1 = Bronze … 8 = Diamante): cores claras
 // recebem menos opacidade para não gritarem mais que as escuras.
-const TIER_K = [1, 0.98, 0.75, 0.66, 0.95, 0.99, 1.11, 1, 0.61];
+const TIER_K = [1, 0.98, 0.75, 0.66, 0.95, 0.99, 1, 1, 0.61];
 
 export function tintFor(r, tier) {
   return Math.min(1, BASE_TINT[r] * (TIER_K[tier] || 1));

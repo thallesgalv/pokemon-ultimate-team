@@ -130,8 +130,8 @@ const RARITIES = [
 ];
 const TIERS = [null,
   { name: 'Bronze', color: '#C98A4B' }, { name: 'Prata', color: '#C0C0C0' }, { name: 'Ouro', color: '#FFD700' },
-  { name: 'Esmeralda', color: '#2ECC71' }, { name: 'Safira', color: '#2E6DEB' }, { name: 'Rubi', color: '#F0457F' },
-  { name: 'Ametista', color: '#B57EDC' }, { name: 'Diamante', color: '#B9F2FF' }];
+  { name: 'Esmeralda', color: '#2ECC71' }, { name: 'Safira', color: '#2E6DEB' }, { name: 'Rubi', color: '#E8283E' },
+  { name: 'Ametista', color: '#F72BB0' }, { name: 'Diamante', color: '#B9F2FF' }];
 // Seção 6 do GAME_DESIGN.md: preço e chances de classe (6.3). Sem garantia de classe mínima.
 const PACKS = [
   { name: 'Novato', price: 5, priceLabel: fmtGold(5), color: '#C98A4B', odds: { 1: 88, 2: 10, 3: 2 }, rarity: [100, 0, 0], choice: [100, 0, 0] },
