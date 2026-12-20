@@ -82,8 +82,8 @@ function scrapCard(d, r) {
 }
 // Aprimorar (4.3, só a parte de essência por enquanto): a carta sobe uma raridade.
 // Custo por nível da carta comum (bronze 1 … diamante 8): [comum → rara, rara → lendária].
-// Bronze e prata baratos; do ouro para cima sobe rápido (o passo para lendária custa 3× o primeiro).
-const UPGRADE_COST = [null, [150, 450], [300, 900], [800, 2400], [1500, 4500], [3000, 9000], [5000, 15000], [8000, 24000], [12000, 36000]];
+// Bronze e prata baratos; do ouro para cima sobe rápido (o passo para lendária custa 6× o primeiro).
+const UPGRADE_COST = [null, [150, 900], [300, 1800], [800, 4800], [1500, 9000], [3000, 18000], [5000, 30000], [8000, 48000], [12000, 72000]];
 function upgradeCost(d, r) { return r >= 2 ? 0 : UPGRADE_COST[d[4][0][5]][r]; }
 function upgradeCard(d, r) {
   const cost = upgradeCost(d, r);
@@ -135,11 +135,13 @@ const TIERS = [null,
 // Seção 6 do GAME_DESIGN.md: preço e chances de classe (6.3). Sem garantia de classe mínima.
 const PACKS = [
   { name: 'Novato', price: 5, priceLabel: fmtGold(5), color: '#C98A4B', odds: { 1: 88, 2: 10, 3: 2 }, rarity: [100, 0, 0], choice: [100, 0, 0] },
-  { name: 'Desafiante', price: 500, priceLabel: fmtGold(500), color: '#C0C0C0', odds: { 1: 80, 2: 16, 3: 3, 4: 1 }, rarity: [100, 0, 0], choice: [95, 5, 0] },
-  { name: 'Líder', price: 50000, priceLabel: fmtGold(50000), color: '#FFD700', odds: { 1: 40, 2: 35, 3: 15, 4: 7.5, 5: 2, 6: 0.5 }, rarity: [95, 5, 0], choice: [92, 5, 3] },
-  { name: 'Mestre', price: 5000000, priceLabel: fmtGold(5000000), color: '#B9F2FF', odds: { 1: 15, 2: 25, 3: 25, 4: 20, 5: 12, 6: 2, 7: 0.75, 8: 0.25 }, rarity: [95, 5, 0], choice: [92, 5, 3] }
+  { name: 'Desafiante', price: 500, priceLabel: fmtGold(500), color: '#C0C0C0', odds: { 1: 80, 2: 16, 3: 3, 4: 1 }, rarity: [100, 0, 0], choice: [98.3, 1.7, 0] },
+  { name: 'Líder', price: 50000, priceLabel: fmtGold(50000), color: '#FFD700', odds: { 1: 40, 2: 35, 3: 15, 4: 7.5, 5: 2, 6: 0.5 }, rarity: [99, 1, 0], choice: [99.5, 0.33, 0.17] },
+  { name: 'Mestre', price: 5000000, priceLabel: fmtGold(5000000), color: '#B9F2FF', odds: { 1: 15, 2: 25, 3: 25, 4: 20, 5: 12, 6: 2, 7: 0.75, 8: 0.25 }, rarity: [99, 1, 0], choice: [99.5, 0.33, 0.17] }
 ];
-// Raridade por pacote: rarity = cartas 1–3, choice = opções da carta de escolha (comum, rara, lendária).
+// Raridade por pacote: rarity = cartas 1–3, choice = opções da carta de escolha (comum, rara, lendária), em % por carta.
+// Valores escolhidos para dar, por pacote (pelo menos 1 em 3): Desafiante 5% de rara na escolha; Líder/Mestre 3% de rara
+// nas cartas 1–3, 1% de rara e 0,5% de lendária na escolha. Por pacote = 1 − (1 − p)³.
 // Novato só tem comuns; as raras começam no Desafiante e as lendárias no Líder.
 // Ícone de cada raridade: Poké Ball, Ultra Ball, Master Ball.
 function ballSvg(top, extra) {

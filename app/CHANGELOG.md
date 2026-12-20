@@ -8,6 +8,13 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v1.8.0 — 2026-12-20
+
+- Cartas raras e lendárias ficaram bem mais difíceis de tirar nos pacotes. Desafiante: 5% de chance de vir uma rara na carta de escolha. Líder e Mestre: 3% de vir uma rara nas 3 primeiras cartas, 1% de rara e 0,5% de lendária na carta de escolha.
+- Aprimorar uma carta de rara para lendária agora custa o dobro de essência (por exemplo, 900 em vez de 450 numa carta bronze). O custo de comum para rara não mudou.
+- Imunidade de tipo não zera mais o dano: o golpe causa 15% do dano normal (aparece como RESISTIU). Por isso não existe mais o impasse entre dois Pokémon que não se machucavam: agora a luta sempre segue até o nocaute.
+- Na hora de trocar uma carta do time: o título agora é só "Trocar", sem a linha de contagem embaixo, os filtros Vantagem, Desvantagem e Todas ficam numa linha só, e os filtros de classe também, numa linha que rola para o lado, com as classes mais fortes primeiro.
+
 ## v1.7.0 — 2026-12-19
 
 - Cartas Rubi com um vermelho mais vivo no fundo, no contorno e nos efeitos, sem o tom rosado de antes.

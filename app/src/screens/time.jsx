@@ -82,8 +82,8 @@ function scrapCard(d, r) {
 }
 // Aprimorar (4.3, só a parte de essência por enquanto): a carta sobe uma raridade.
 // Custo por nível da carta comum (bronze 1 … diamante 8): [comum → rara, rara → lendária].
-// Bronze e prata baratos; do ouro para cima sobe rápido (o passo para lendária custa 3× o primeiro).
-const UPGRADE_COST = [null, [150, 450], [300, 900], [800, 2400], [1500, 4500], [3000, 9000], [5000, 15000], [8000, 24000], [12000, 36000]];
+// Bronze e prata baratos; do ouro para cima sobe rápido (o passo para lendária custa 6× o primeiro).
+const UPGRADE_COST = [null, [150, 900], [300, 1800], [800, 4800], [1500, 9000], [3000, 18000], [5000, 30000], [8000, 48000], [12000, 72000]];
 function upgradeCost(d, r) { return r >= 2 ? 0 : UPGRADE_COST[d[4][0][5]][r]; }
 function upgradeCard(d, r) {
   const cost = upgradeCost(d, r);
