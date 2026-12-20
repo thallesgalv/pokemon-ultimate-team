@@ -80,8 +80,8 @@ export const TRAINER_CLASSES = [
   { id: "potro", name: "Potro", title: "", sprite: null, pokemon: [6, 9, 59, 62, 68, 76] },
   { id: "garra", name: "Garra", title: "", sprite: null, pokemon: [6, 55, 95, 123, 126, 135] },
   { id: "careca", name: "Careca", title: "", sprite: null, pokemon: [38, 59, 94, 106, 123, 125, 130, 141, 144, 197, 212, 215, 229, 230] },
-  { id: "mureta", name: "Mureta", title: "", sprite: null, pokemon: [34, 59, 94, 130, 141, 149] },
-  { id: "borracha", name: "Borracha", title: "", sprite: null, pokemon: [18, 57, 65, 105, 115, 126] },
+  { id: "mureta", name: "Mureta", title: "", sprite: null, pokemon: [34, 59, 94, 130, 141, 144, 149] },
+  { id: "borracha", name: "Borracha", title: "", sprite: null, pokemon: [18, 57, 65, 105, 115, 126, 212, 245] },
   { id: "caioshow", name: "Caioshow", title: "", sprite: null, fixed: true, pokemon: [6, 149, 130, 18, 94, 65] } // fixed: sempre estes 6, sem repetir
 ];
 
@@ -108,7 +108,10 @@ export function classGap(cls, cap, target) {
 
 // Líderes de Ginásio e as "dificuldades" de cada um: as copas (índices em CUPS) em que ele pode
 // aparecer, isto é, em que monta um time perto do alvo de pelo menos uma fase.
-export const LEADERS = TRAINER_CLASSES.filter((c) => c.title === 'Líder').map((c) => ({
-  id: c.id, name: c.name,
-  cups: CUPS.map((cup, i) => i).filter((i) => PHASE_OFFSET.some((o) => classGap(c, CUPS[i].cap, CUPS[i].target + o) === 0))
-}));
+export function cupsOf(c) {
+  return CUPS.map((cup, i) => i).filter((i) => PHASE_OFFSET.some((o) => classGap(c, CUPS[i].cap, CUPS[i].target + o) === 0));
+}
+export const LEADERS = TRAINER_CLASSES.filter((c) => c.title === 'Líder').map((c) => ({ id: c.id, name: c.name, cups: cupsOf(c) }));
+// Maior dificuldade de cada treinador: a copa mais alta em que ele aparece (índice em CUPS).
+export const TOP_CUP = {};
+TRAINER_CLASSES.forEach((c) => { const cups = cupsOf(c); if (cups.length) TOP_CUP[c.id] = cups[cups.length - 1]; });

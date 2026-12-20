@@ -8,6 +8,25 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v1.9.0 — 2026-12-20
+
+- Cada Pokémon agora tem uma carta só na coleção, na maior raridade que você já tirou. Se você tem um Rattata comum e tira um raro, o raro substitui o comum (e um lendário depois substitui o raro). No pacote, a carta que sobe aparece com "✦ Upgrade ✦". Na mesma raridade ou abaixo da sua, a carta é repetida e vira essência, como antes.
+- Quem já tinha o mesmo Pokémon em mais de uma raridade fica só com a mais alta, e o time passa a usar essa carta.
+- Pokédex com uma lista só: as abas Comum, Rara e Lendária viraram filtros (com "Todas" no começo), e cada Pokémon aparece na raridade da sua carta. No detalhe dá para ver as outras raridades, com ✓ na sua.
+- Conquistas agora dão nível de treinador, de Bronze a Diamante, conforme a porcentagem de conquistas feitas (Diamante só com todas). O nível aparece no topo da tela de Conquistas com um brilho animado na cor dele (vermelho no Rubi, rosa no Ametista e assim por diante), junto com quantas conquistas faltam para o próximo. Os 8 símbolos embaixo da barra agora mostram os níveis: acesos até o seu, apagados os que faltam (as copas vencidas continuam no quadro Torneios).
+- Conquistas de cartas raras agora contam raras ou lendárias ("Tenha 10 cartas raras ou lendárias"). As de lendárias continuam iguais.
+- Novas conquistas de coleção: tenha uma carta de nível Ouro, Esmeralda, Safira, Rubi, Ametista e Diamante.
+- Nova conquista LHPC: vença Careca, Borracha, Mureta, Potro e Jake, em qualquer copa. Contam as vitórias a partir desta versão.
+- Nova conquista Ilha do Mewtwo: vença Neesha, Fergus e Corey, em qualquer copa.
+- Novas conquistas Ginásios de Kanto, Ginásios de Johto e Planalto Indigo: vença os 8 líderes de cada região, ou Lorelei, Bruno, Agatha e Lance, na maior dificuldade de cada um (a copa mais alta em que ele aparece). Vitórias contra líderes de ginásio já registradas contam; contra a Elite 4, só a partir desta versão.
+- Novas conquistas de coleção: tenha os 18 iniciais de Kanto e Johto, Eevee e as evoluções dele, Mew e Mewtwo, os pássaros lendários e Lugia, os cães lendários e Ho-Oh, e a turma da Equipe Rocket (Ekans, Arbok, Koffing, Weezing e Meowth).
+- Saíram as conquistas de abrir 10k pacotes (Dono da loja) e de acumular 1b de moedas.
+- O aviso de conquista desbloqueada agora entra descendo do topo com um quiquezinho (e o troféu pula), e sai subindo em vez de sumir de repente.
+- Nas estatísticas das Conquistas, o quadro Melhor sequência deu lugar a Pacotes abertos, com o total de moedas gastas na Loja.
+- No menu de baixo, o item da tela aberta agora fica sempre amarelo (antes mudava de cor na Loja e na Pokédex, e ficava branco em Meu Time e Batalhar).
+- Mureta agora também pode usar Articuno.
+- Borracha agora também pode usar Scizor e Suicune, e passa a aparecer a partir da Copa Safira.
+
 ## v1.8.0 — 2026-12-20
 
 - Cartas raras e lendárias ficaram bem mais difíceis de tirar nos pacotes. Desafiante: 5% de chance de vir uma rara na carta de escolha. Líder e Mestre: 3% de vir uma rara nas 3 primeiras cartas, 1% de rara e 0,5% de lendária na carta de escolha.

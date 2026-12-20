@@ -2,7 +2,7 @@
 // Cada conquista: [grupo, nome, descrição, valor atual, meta, tipo (ícone opcional)].
 // O nome é a chave salva em save.achSeen: renomear uma conquista faz o toast dela aparecer de novo.
 import { DATA, KANTO } from './species-data.js';
-import { CUPS, LEADERS } from './league.js';
+import { CUPS, LEADERS, TOP_CUP } from './league.js';
 
 const TIER_NAMES = ['Bronze', 'Prata', 'Ouro', 'Esmeralda', 'Safira', 'Rubi', 'Ametista', 'Diamante'];
 const JOHTO = DATA.length - KANTO;
@@ -14,14 +14,15 @@ const shortCup = (c) => c.name.replace(/^(Copa|Liga) /, '');
  */
 export function achList(ctx) {
   const { st, own, won, gold, fmtGold, typeNames } = ctx;
-  const col = { species: 0, rare: 0, legend: 0, kanto: 0, johto: 0 };
+  const col = { species: 0, rare: 0, legend: 0, kanto: 0, johto: 0, topTier: 0 };
   DATA.forEach((d, i) => {
     const o = d[4].map((c, r) => own(i, r));
     if (o.some(Boolean)) {
       col.species++;
       if (d[0] <= KANTO) col.kanto++; else col.johto++;
     }
-    if (o[1]) col.rare++;
+    o.forEach((x, r) => { if (x) col.topTier = Math.max(col.topTier, d[4][r][5]); }); // nível (1 bronze … 8 diamante) da sua carta
+    if (o[1] || o[2]) col.rare++; // rara ou lendária (cada espécie tem uma carta só, na maior raridade)
     if (o[2]) col.legend++;
   });
   const total = DATA.length;
@@ -34,9 +35,23 @@ export function achList(ctx) {
   add('Coleção', 'Meio caminho', 'Tenha ' + Math.ceil(total / 2) + ' espécies na coleção', col.species, Math.ceil(total / 2));
   add('Coleção', 'Mestre Pokémon', 'Complete a Pokédex: ' + total + ' espécies', col.species, total);
   [[10, 'Brilho prateado'], [50, 'Prata de lei'], [100, 'Cofre prateado'], [total, 'Pokédex rara completa']].forEach(([n, name]) =>
-    add('Coleção', name, 'Tenha ' + n + ' cartas raras', col.rare, n));
+    add('Coleção', name, 'Tenha ' + n + ' cartas raras ou lendárias', col.rare, n));
   [[1, 'Lenda viva'], [10, 'Hall da fama'], [50, 'Panteão'], [100, 'Mito'], [total, 'Pokédex lendária completa']].forEach(([n, name]) =>
     add('Coleção', name, n === 1 ? 'Tenha uma carta lendária' : 'Tenha ' + n + ' cartas lendárias', col.legend, n));
+
+  // carta de nível alto (a cor da carta, que sai do OVR): só sobe, porque a carta só troca por uma raridade maior
+  [[3, 'Brilho dourado'], [4, 'Joia verde'], [5, 'Mar profundo'], [6, 'Coração de rubi'], [7, 'Cristal roxo'], [8, 'Diamante bruto']].forEach(([t, name]) =>
+    add('Coleção', name, 'Tenha uma carta de nível ' + TIER_NAMES[t - 1] + (t < 8 ? ' ou acima' : ''), col.topTier >= t ? 1 : 0, 1));
+
+  // grupos de Pokémon (iniciais, Eeveelutions…): ter todas as espécies do grupo, em qualquer raridade
+  const hasId = (id) => DATA.some((d, i) => d[0] === id && d[4].some((c, r) => own(i, r)));
+  [['Iniciais', 'Tenha os 18 iniciais de Kanto e Johto, com as evoluções', [1, 2, 3, 4, 5, 6, 7, 8, 9, 152, 153, 154, 155, 156, 157, 158, 159, 160]],
+    ['Eeveelutions', 'Tenha Eevee e todas as evoluções dele: Vaporeon, Jolteon, Flareon, Espeon e Umbreon', [133, 134, 135, 136, 196, 197]],
+    ['Mew e Mewtwo', 'Tenha Mew e Mewtwo', [150, 151]],
+    ['Colecionador', 'Tenha Articuno, Zapdos, Moltres e Lugia', [144, 145, 146, 249]],
+    ['Cães lendários', 'Tenha Raikou, Entei, Suicune e Ho-Oh', [243, 244, 245, 250]],
+    ['Verdadeiro Rocket', 'Tenha Ekans, Arbok, Koffing, Weezing e Meowth', [23, 24, 109, 110, 52]]
+  ].forEach(([name, desc, ids]) => add('Coleção', name, desc, ids.filter(hasId).length, ids.length));
 
   // Pokédex regional: Kanto (nº 1–151) e Johto (nº 152–251), com a metade de cada uma
   add('Pokédex regional', 'Meia Pokédex de Kanto', 'Tenha ' + Math.ceil(KANTO / 2) + ' espécies de Kanto (nº 1–' + KANTO + ')', col.kanto, Math.ceil(KANTO / 2));
@@ -64,12 +79,30 @@ export function achList(ctx) {
     add('Líderes de Ginásio', 'Ginásio de ' + ld.name, 'Vença ' + ld.name + ' em todas as copas onde aparece: ' + ld.cups.map((ci) => shortCup(CUPS[ci])).join(', '), beaten, ld.cups.length);
   });
 
+  // LHPC: a turma toda vencida, em qualquer copa
+  const LHPC = ['careca', 'borracha', 'mureta', 'potro', 'jake'];
+  add('Batalha', 'LHPC', 'Vença Careca, Borracha, Mureta, Potro e Jake, em qualquer copa', LHPC.filter((id) => (st.trainerWins || {})[id]).length, LHPC.length);
+
+  // Ilha do Mewtwo: Neesha, Fergus e Corey, em qualquer copa
+  const MEWTWO = ['neesha', 'fergus', 'corey'];
+  add('Batalha', 'Ilha do Mewtwo', 'Vença Neesha, Fergus e Corey, em qualquer copa', MEWTWO.filter((id) => (st.trainerWins || {})[id]).length, MEWTWO.length);
+
+  // vencido na maior dificuldade dele (a copa mais alta em que aparece)
+  const beatTop = (id) => [(st.trainerCups || {})[id], (st.leaderWins || {})[id]].some((l) => Array.isArray(l) && l.includes(TOP_CUP[id]));
+  const topGroup = (name, desc, ids) => add('Líderes de Ginásio', name, desc, ids.filter(beatTop).length, ids.length);
+  topGroup('Ginásios de Kanto', 'Vença os 8 líderes de Kanto na maior dificuldade de cada um',
+    ['brock', 'misty', 'lt_surge', 'erika', 'koga', 'sabrina', 'blaine', 'giovanni']);
+  topGroup('Ginásios de Johto', 'Vença os 8 líderes de Johto na maior dificuldade de cada um',
+    ['falkner', 'bugsy', 'whitney', 'morty', 'chuck', 'jasmine', 'pryce', 'clair']);
+  topGroup('Planalto Indigo', 'Vença Lorelei, Bruno, Agatha e Lance na maior dificuldade de cada um',
+    ['lorelei', 'bruno', 'agatha', 'lance']);
+
   CUPS.forEach((c, i) => add('Torneios', 'Campeão ' + shortCup(c), 'Vença a ' + c.name, won[i] ? 1 : 0, 1));
 
-  [[10, 'Abridor de pacotes'], [50, 'Freguês'], [100, 'Colecionador compulsivo'], [500, 'Cliente fiel'], [1000, 'Mil pacotes'], [5000, 'Fábrica de cartas'], [10000, 'Dono da loja']].forEach(([n, name]) =>
+  [[10, 'Abridor de pacotes'], [50, 'Freguês'], [100, 'Colecionador compulsivo'], [500, 'Cliente fiel'], [1000, 'Mil pacotes'], [5000, 'Fábrica de cartas']].forEach(([n, name]) =>
     add('Loja', name, 'Abra ' + fmtGold(n) + ' pacotes', packsAll, n));
   add('Loja', 'Cliente Mestre', 'Abra um pacote Mestre', st.packs[3], 1);
-  [500, 1000, 50000, 100000, 500000, 1e6, 1e7, 1e8, 5e8, 1e9].forEach((n) =>
+  [500, 1000, 50000, 100000, 500000, 1e6, 1e7, 1e8, 5e8].forEach((n) =>
     add('Loja', 'Acumule ' + fmtGold(n), 'Tenha ' + fmtGold(n) + ' moedas ao mesmo tempo', peak, n));
   return L;
 }
