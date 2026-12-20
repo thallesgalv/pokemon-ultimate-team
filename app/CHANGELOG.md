@@ -8,6 +8,13 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v1.10.0 — 2026-12-20
+
+- Novo treinador: Luquinhas, com Weedle, Caterpie, Magikarp, Rattata, Tentacool e Zubat. Ele aparece da Copa Bronze até a Copa Esmeralda.
+- Nova conquista CAP: vença Careca, Caioshow e Luquinhas, em qualquer copa.
+- A conquista LHPC agora inclui o Garra.
+- Algumas conquistas ganharam nomes mais claros: as de cartas raras viraram Achado raro, Olho clínico e Caçador de raras; a de carta Diamante virou Brilho de diamante; Cães lendários virou Torre Queimada; e a de 100 pacotes virou Viciado em pacotes.
+
 ## v1.9.0 — 2026-12-20
 
 - Cada Pokémon agora tem uma carta só na coleção, na maior raridade que você já tirou. Se você tem um Rattata comum e tira um raro, o raro substitui o comum (e um lendário depois substitui o raro). No pacote, a carta que sobe aparece com "✦ Upgrade ✦". Na mesma raridade ou abaixo da sua, a carta é repetida e vira essência, como antes.

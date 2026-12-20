@@ -1,6 +1,6 @@
 # Pokémon Ultimate Team — Documento de Game Design
 
-> Status: **rascunho v0.1** · Última atualização: 2026-12-16
+> Status: **rascunho v0.1** · Última atualização: 2026-12-20 (raridades, coleção, imunidade e conquistas conforme o jogo na v1.9.0)
 >
 > Números marcados com 🎚️ são **valores iniciais sugeridos** para balanceamento e devem ser ajustados com testes.
 > Itens marcados com ❓ estão na seção [Decisões em aberto](#14-decisões-em-aberto).
@@ -17,7 +17,7 @@
 6. [Pacotes](#6-pacotes)
 7. [Montagem de time](#7-montagem-de-time)
 8. [Simulação de batalha](#8-simulação-de-batalha)
-9. [PvE: treinadores e torneios](#9-pve-treinadores-e-torneios)
+9. [PvE: treinadores, torneios e conquistas](#9-pve-treinadores-e-torneios)
 10. [Economia](#10-economia)
 11. [Modelo de dados (rascunho)](#11-modelo-de-dados-rascunho)
 12. [Stack proposta](#12-stack-proposta)
@@ -87,11 +87,11 @@ Uma barra de navegação inferior com 5 abas, que cabem no polegar:
 
 | Aba | Conteúdo |
 |---|---|
-| 🏠 **Início** | Saldo (gold e essência), bônus diário, atalho para "continuar torneio", últimas cartas obtidas |
 | ⚔️ **Batalhar** | Batalha rápida (treinador aleatório da sua faixa), lista de torneios por tier, histórico e replays |
 | 🛒 **Loja** | Pacotes à venda e a tela de abertura animada |
-| 🧩 **Meu Time** | Montar o time (6 posições, arrastar para ordenar) e acessar a **Coleção** (todas as cartas, com filtros de tipo, nível e raridade, opção de desmanchar e de fazer upgrade) |
-| 📖 **Pokédex** | Os 251 Pokémon, com silhueta para os que você ainda não tem e ficha completa para os que tem |
+| 🧩 **Meu Time** | Montar o time (6 posições, arrastar para ordenar) e acessar a **Coleção** (todas as cartas, com filtros de tipo, nível e raridade) |
+| 📖 **Pokédex** | Os 251 Pokémon, uma carta por espécie, com o upgrade de raridade com Essência |
+| 🏆 **Conquistas** | Nível de treinador, estatísticas e a lista de conquistas (9.4) |
 
 Diretrizes de UI:
 - As cartas aparecem em **grade de 3 colunas** no celular e mais colunas no desktop. Tocar abre a carta em tela cheia.
@@ -184,7 +184,9 @@ A lista completa está em `packages/data/reports/species-report.md`.
 
 ### 4.3 Raridade (comum → rara → lendária)
 
-A raridade é **sorteada para cada cópia** no momento em que o pacote é aberto (seção 6.4) e pode ser **melhorada** depois, com um custo bem alto.
+A raridade é **sorteada para cada carta** no momento em que o pacote é aberto (seção 6.4) e pode ser **melhorada** depois, com um custo bem alto.
+
+**Uma carta por espécie.** O jogador tem no máximo **uma carta de cada Pokémon**, na maior raridade que já conseguiu. Tirar no pacote uma raridade **maior** que a sua troca a carta (a comum sai da coleção e fica a rara; depois, a lendária substitui a rara), e o pacote mostra "✦ Upgrade ✦". Tirar a **mesma raridade ou uma abaixo** é repetida e vira Essência (4.6). Como o time não repete espécie (seção 7), ter várias raridades do mesmo Pokémon não servia para nada.
 
 A raridade **soma pontos a cada um dos 4 stats** 🎚️, até o máximo de 99:
 
@@ -207,28 +209,30 @@ Cada passo custa **quatro moedas** ao mesmo tempo 🎚️:
 | Passo | Cópias da mesma linha evolutiva | Essência | Pedras do tipo | Gold |
 |---|---|---|---|---|
 | Comum → Rara | 3 | tabela abaixo | 2 | 5 × preço do pacote da classe |
-| Rara → Lendária | 7 | tabela abaixo (3× o primeiro passo) | 5 | 20 × preço do pacote da classe |
+| Rara → Lendária | 7 | tabela abaixo (6× o primeiro passo) | 5 | 20 × preço do pacote da classe |
 | **Total** | **10** | **tabela abaixo** | **7** | **25 × preço do pacote** |
 
 Essência de cada passo, pelo nível da carta comum 🎚️ (`essenceByTier`): bronze e prata ficam baratos para o começo do jogo; do ouro para cima o custo sobe rápido.
 
 | Nível da comum | Comum → Rara | Rara → Lendária | Total |
 |---|---|---|---|
-| Bronze | 150 | 450 | 600 |
-| Prata | 300 | 900 | 1.200 |
-| Ouro | 800 | 2.400 | 3.200 |
-| Esmeralda | 1.500 | 4.500 | 6.000 |
-| Safira | 3.000 | 9.000 | 12.000 |
-| Rubi | 5.000 | 15.000 | 20.000 |
-| Ametista | 8.000 | 24.000 | 32.000 |
-| Diamante | 12.000 | 36.000 | 48.000 |
+| Bronze | 150 | 900 | 1.050 |
+| Prata | 300 | 1.800 | 2.100 |
+| Ouro | 800 | 4.800 | 5.600 |
+| Esmeralda | 1.500 | 9.000 | 10.500 |
+| Safira | 3.000 | 18.000 | 21.000 |
+| Rubi | 5.000 | 30.000 | 35.000 |
+| Ametista | 8.000 | 48.000 | 56.000 |
+| Diamante | 12.000 | 72.000 | 84.000 |
+
+> **No jogo hoje (v1.9):** o upgrade custa **só a Essência** desta tabela. Cópias, pedras e gold ainda não existem como custo. O passo para lendária dobrou na v1.8 (antes era 3× o primeiro).
 
 - **Cópias:** valem cartas de **qualquer espécie da mesma linha evolutiva**, em qualquer raridade. Charmanders e Charmeleons servem para subir um Charizard. Isso dá um caminho para os favoritos: farmar os pacotes baratos onde a pré-evolução aparece.
-- **Essência:** sai de desmanchar cartas (4.6). No custo do upgrade, a conta usa o nível da carta **comum** da espécie (a classe), que não muda durante o upgrade.
+- **Essência:** sai das cartas repetidas nos pacotes (4.6). No custo do upgrade, a conta usa o nível da carta **comum** da espécie (a classe), que não muda durante o upgrade.
 - **Pedras do tipo:** uma moeda nova, com uma pedra para cada um dos 17 tipos (Pedra de Fogo, Pedra de Água…). Valem pedras de **qualquer um dos tipos** do Pokémon: o Charizard aceita Fogo ou Voador. Fontes na seção 10.2.
 - **Gold:** o preço do pacote em que a classe aparece. As classes bronze e prata usam o Pacote Novato, ouro e esmeralda o Desafiante, safira e rubi o Líder, e ametista e diamante o Mestre (seção 6.2).
 
-Exemplo: levar um **Charizard** (classe ametista = 7, Pacote Mestre) de comum a lendária custa 10 cópias da linha do Charmander, 32.000 de Essência, 7 Pedras de Fogo ou Voador e 125 milhões de gold.
+Exemplo: levar um **Charizard** (classe ametista = 7, Pacote Mestre) de comum a lendária custa 10 cópias da linha do Charmander, 56.000 de Essência, 7 Pedras de Fogo ou Voador e 125 milhões de gold.
 
 A carta mostra um indicador de upgrade (por exemplo, `▲▲` para quem subiu 2 passos), para diferenciar uma lendária "de pacote" de uma comum que foi melhorada.
 
@@ -309,7 +313,9 @@ Exemplo: Charizard comum, com HP 65, ATK 46, DEF 65 e VEL 74. A conta dá 61,8, 
 | Zapdos | 77 Rubi | 87 Ametista | 97 Diamante |
 | Mewtwo | 84 Ametista | 94 Diamante | **99** Diamante |
 
-### 4.6 Desmanchar cartas → Essência e Pedras 🎚️
+### 4.6 Repetidas → Essência (e Pedras) 🎚️
+
+> **No jogo hoje (v1.9):** não existe mais desmanchar carta. A Essência vem só das **repetidas** nos pacotes: uma carta da mesma raridade ou abaixo da sua vira Essência na hora, pela fórmula abaixo. As pedras ainda não existem.
 
 A Essência depende da **raridade** e do **nível atual da carta** (o nível que vem do OVR, seção 4.2):
 
@@ -333,15 +339,15 @@ Como a raridade também sobe o nível, ela conta duas vezes. Exemplos:
 | Charizard raro | Rubi (6) | 150 |
 | Dragonite lendário | Diamante (8) | 960 |
 
-As pedras saem do tipo do Pokémon desmanchado. Se ele tiver dois tipos, o jogador escolhe qual.
-
-Cartas que estão no time, que são a última cópia de uma espécie ou que passaram por upgrade pedem confirmação antes de desmanchar.
+As pedras (quando existirem) saem do tipo do Pokémon repetido. Se ele tiver dois tipos, o jogador escolhe qual.
 
 ---
 
 ## 5. Pokédex
 
-- Lista os Pokémon de #001 a #251 (Kanto e Johto).
+- Lista os Pokémon de #001 a #251 (Kanto e Johto), **uma vez cada**, na raridade da sua carta (os que você não tem aparecem como comum, apagados).
+- Filtros no topo: **Todas · Comum · Rara · Lendária** (as cartas que você tem em cada raridade), nível (bronze … diamante), posse (Todas / Tenho / Faltam) e ordem (Nº ou OVR).
+- No detalhe da carta dá para ver as três raridades como prévia (OVR e nível de cada uma), com ✓ na sua. O upgrade com Essência fica aí.
 - Cada espécie aparece em um de três estados: **desconhecido** (silhueta preta), **visto** (já enfrentou em batalha: aparece o sprite em cinza) e **obtido** (colorido).
 - A ficha da espécie mostra os tipos, os stats base, a classe, o OVR em cada raridade, a linha evolutiva (só como informação, porque cada forma é uma carta separada), **quantas cópias você tem da linha evolutiva** (útil para o upgrade) e a melhor raridade que você já tem dela.
 - Há um contador de progresso: "Obtidos 47/251".
@@ -364,7 +370,7 @@ Os pacotes são a **única forma de obter cartas**, e as cartas são um **recurs
 | **Carta 4: escolha** | O jogador vê **3 opções** e fica com **1**, como nos *barris* do Gwent antigo. As outras 2 são descartadas |
 
 Regras da carta de escolha:
-- As 3 opções são sorteadas de forma independente, sempre com **raridade rara ou superior** (tabela 6.4). Isso garante pelo menos 1 carta rara+ por pacote, como no Hearthstone.
+- As 3 opções são sorteadas de forma independente, com a raridade da coluna "opções" da tabela 6.4. **Não há rara garantida**: na maioria dos pacotes as 3 opções são comuns.
 - Não há garantia de classe: cada carta, opções incluídas, segue só as chances de classe do pacote (6.3).
 - As opções não repetem espécie entre si.
 - A escolha é **obrigatória e definitiva**. Se o jogador fechar o app no meio, a escolha fica pendente e reaparece no próximo acesso (as 3 opções já estão salvas no servidor, então não dá para "re-sortear").
@@ -406,25 +412,38 @@ O pacote sorteia a **classe** da espécie (o grupo dela nos pacotes, seção 4.2
 
 ### 6.4 Probabilidade de raridade 🎚️
 
-A raridade **não depende do tipo de pacote**: é a mesma em todos, como no Hearthstone. O que muda entre os pacotes é a classe das espécies.
+A raridade **depende do pacote** e é sorteada para cada carta, sem garantia mínima. Rara e lendária são **escassas** de propósito: o caminho normal para subir uma carta é a Essência (4.3).
 
-| Raridade | Cartas 1–3 (por carta) | Opções da carta de escolha (rara+) |
+Chance **por carta** (comum / rara / lendária):
+
+| Pacote | Cartas 1–3 | Cada opção da carta de escolha |
 |---|---|---|
-| Comum | 74% | — |
-| Rara | 25% | 97% |
-| Lendária | 1% | 3% |
+| Novato | 100 / 0 / 0 | 100 / 0 / 0 |
+| Desafiante | 100 / 0 / 0 | 98,3 / 1,7 / 0 |
+| Líder | 99 / 1 / 0 | 99,5 / 0,33 / 0,17 |
+| Mestre | 99 / 1 / 0 | 99,5 / 0,33 / 0,17 |
 
-Com esses números, sai uma lendária a cada **~9 pacotes** em média (11% por pacote): cerca de 3% de chance nas cartas 1–3 e 8,7% de pelo menos uma entre as 3 opções. Cada pacote tem pelo menos 1 rara garantida, a da escolha.
+O que isso dá **por pacote** (pelo menos uma em 3 cartas, `1 − (1 − p)³`):
 
-**Proteção contra azar** (*pity timer*, como no Hearthstone), contada por tipo de pacote: se passar **20 pacotes sem lendária**, a próxima carta de escolha traz pelo menos 1 lendária entre as opções. Abrir uma lendária zera o contador.
+| Pacote | Rara nas cartas 1–3 | Rara entre as opções | Lendária entre as opções |
+|---|---|---|---|
+| Novato | 0% | 0% | 0% |
+| Desafiante | 0% | 5% | 0% |
+| Líder | 3% | 1% | 0,5% |
+| Mestre | 3% | 1% | 0,5% |
+
+Lendária só sai como **opção da carta de escolha**, nos pacotes Líder e Mestre, e só entra na coleção se o jogador escolher essa opção. Líder e Mestre têm as mesmas chances de raridade: o que muda entre eles é a classe (6.3).
+
+**Proteção contra azar** (*pity timer*) ❓: **não está no jogo**. Fica como ideia, se a lendária ficar rara demais na prática.
 
 ### 6.5 Algoritmo de abertura
 
 1. Validar que o jogador tem saldo e debitar o gold.
 2. **Cartas 1–3:** para cada uma, sortear a **classe** (6.3), sortear uma **espécie** de forma uniforme entre as espécies daquela classe, e sortear a **raridade** (6.4, coluna da esquerda).
-3. **Opções da carta 4:** sortear 3 opções do mesmo jeito, mas com raridade rara+ (6.4, coluna da direita), aplicando o *pity timer*, sem espécie repetida entre elas.
-4. Gravar as cartas 1–3, as 3 opções (status `pending`) e a entrada em `pack_openings` (com a seed, para auditoria), junto com a transação.
-5. O jogador escolhe uma opção, e só então a 4ª carta é criada.
+3. **Opções da carta 4:** sortear 3 opções do mesmo jeito, com a raridade da coluna de opções (6.4), sem espécie repetida entre elas.
+4. Comparar cada carta com a coleção: espécie nova entra, raridade maior substitui a sua (upgrade), mesma raridade ou abaixo vira Essência.
+5. Gravar as cartas 1–3, as 3 opções (status `pending`) e a entrada em `pack_openings` (com a seed, para auditoria), junto com a transação.
+6. O jogador escolhe uma opção, e só então a 4ª carta é criada.
 
 **Abertura animada:** o pacote treme e abre. As cartas 1–3 são viradas uma a uma, da pior para a melhor. Depois as 3 opções aparecem lado a lado, viradas para cima, para o jogador escolher. Cartas lendárias **brilham antes de virar**, à moda do *walkout* do FUT.
 
@@ -494,17 +513,17 @@ A fórmula usa os stats de 10 a 99 da carta (seção 4.4):
 
 ```
 dano = round( ATK × 50 / (50 + DEF)
-            × Efetividade   (pela tabela de tipos: 0 · 0,25 · 0,5 · 1 · 2 · 4)
+            × Efetividade   (pela tabela de tipos: 0,15 · 0,25 · 0,3 · 0,5 · 1 · 2 · 4)
             × Crítico       (1,5 com chance de VEL/240; senão 1)
             × Aleatório     (entre 0,85 e 1,00) )
 
-dano mínimo = 1 (imunidade: 0)
+dano mínimo = 1
 ```
 
 - **DEF reduz o dano de forma suave.** Com DEF 50 o dano cai pela metade, com DEF 99 cai para um terço. Nunca chega a zero.
 - **Crítico pela velocidade**, inspirado na Gen 1: um Pokémon rápido acerta mais críticos. Com VEL 50 a chance é de ~21%, e com VEL 99 de ~41%. Assim a VEL vale para alguma coisa além de atacar primeiro.
-- **Imunidade é ×0, como nos jogos.** O golpe não causa dano nenhum, nem com crítico, e também zera contra um Pokémon de dois tipos (Elétrico contra Quagsire, Água/Terra, dá ×0). O atacante usa o melhor dos seus tipos, então só fica sem dano quando nenhum deles passa.
-- **Impasse:** se nenhum dos dois Pokémon em campo consegue causar dano no outro (na 2ª geração, só Normal puro contra Fantasma puro, o Misdreavus), o duelo acaba na hora. Sai quem tem a menor % de HP; em empate, o mais lento; empate de novo, sorteio. Não conta como nocaute nas estatísticas.
+- **Imunidade é ×0,15, e não ×0.** O golpe contra um tipo imune causa 15% do dano normal (aparece como RESISTIU). Contra um Pokémon de dois tipos, o ×0,15 multiplica com o outro tipo, igual às resistências: Elétrico contra Quagsire (Água/Terra) dá ×2 × ×0,15 = ×0,3. O atacante continua usando o melhor dos seus tipos.
+- **Sem impasse:** como todo golpe causa pelo menos um pouco de dano, a luta sempre segue até o nocaute. (Até a v1.8 havia uma regra de impasse para quando nenhum dos dois causava dano; ela saiu junto com o ×0.)
 
 Exemplos com a tabela de tipos corrigida (sem crítico, aleatório = 1):
 
@@ -585,6 +604,22 @@ Os prêmios seguem a mesma escala da batalha rápida: **2× a recompensa do tier
 
 - **Primeira vitória** em cada torneio: prêmio do título em dobro e uma conquista exibida no perfil.
 - Ideia futura: **torneios semanais com regra especial** ("só tipo Água", "só cartas comuns", "OVR do time ≤ 50"), com prêmio maior.
+
+### 9.4 Conquistas e nível de treinador
+
+A aba **Conquistas** lista objetivos calculados a partir do save (coleção, batalhas, torneios, loja). Um aviso desce do topo quando uma conquista fecha.
+
+**Nível de treinador:** a porcentagem de conquistas feitas define um nível com as cores das cartas. Bronze até Ametista dividem 0–99% em **7 faixas iguais** (~14,3% cada); **Diamante só com 100%**. O nome do nível aparece com um brilho animado na cor dele, e os 8 símbolos embaixo da barra ficam acesos até o nível atual. Como é uma porcentagem, adicionar conquistas novas ao jogo pode baixar o nível de quem já jogou.
+
+Grupos principais:
+- **Coleção:** espécies (25, metade, todas), cartas **raras ou lendárias** (10, 50, 100, todas), lendárias (1, 10, 50, 100, todas), carta de nível Ouro … Diamante (ou acima), e grupos de Pokémon em qualquer raridade: Iniciais (os 18 de Kanto e Johto), Eeveelutions (Eevee e as 5 evoluções), Mew e Mewtwo, Colecionador (pássaros lendários e Lugia), Torre Queimada (cães lendários e Ho-Oh) e Verdadeiro Rocket (Ekans, Arbok, Koffing, Weezing e Meowth).
+- **Pokédex regional:** metade e todas de Kanto e de Johto.
+- **Batalha:** vitórias, sequências, vitória sem perder ninguém, e turmas de treinadores em qualquer copa: **LHPC** (Careca, Borracha, Mureta, Potro, Jake e Garra), **Ilha do Mewtwo** (Neesha, Fergus e Corey) e **CAP** (Careca, Caioshow e Luquinhas).
+- **Um tipo só / Um nível só:** vencer com os 6 do mesmo tipo ou da mesma cor de carta.
+- **Líderes de Ginásio:** cada líder em todas as copas onde aparece, e **Ginásios de Kanto**, **Ginásios de Johto** e **Planalto Indigo** (Lorelei, Bruno, Agatha e Lance): todos vencidos na **maior dificuldade** de cada um, isto é, a copa mais alta em que o treinador pode aparecer (quase sempre a Liga Diamante; a Whitney vai só até a Copa Ametista).
+- **Torneios** e **Loja** (pacotes abertos até 5k, moedas acumuladas até 500kk).
+
+O jogo guarda, por treinador, quantas vezes e em quais copas ele foi vencido (`trainerWins`, `trainerCups`). Isso começou na v1.9; antes só os Líderes de Ginásio eram registrados (`leaderWins`).
 
 ---
 
@@ -731,7 +766,7 @@ pokemon-ultimate-team/
 | 7 | **Nomes e tema dos torneios** | "Copa <Nível>" e "Liga Diamante" (originais) |
 | 8 | **Probabilidades e preços dos pacotes** | Valores 🎚️ deste documento, ajustados pelos logs |
 | 8b | **Quantos pacotes?** Hoje são 4 (cada um cobre 2 tiers de treinador, preço ×100). A alternativa é ter 8 pacotes, um por tier, com preço ×10 | 4 pacotes: menos opções na loja e cada compra pesa mais |
-| 8c | **Pity timer** (lendária garantida a cada 20 pacotes) | Manter. Num grupo pequeno, ninguém deve ficar muito tempo sem lendária |
+| 8c | **Pity timer** (lendária garantida a cada 20 pacotes) | Não implementado. As chances de raridade ficaram baixas de propósito (6.4); reavaliar se a lendária ficar rara demais |
 | 9 | **Arte das cartas**: sprites oficiais (PokéAPI) ou arte própria | Sprites oficiais, aceitáveis **só porque o jogo é privado entre amigos**. Não publicar abertamente nem monetizar, porque Pokémon é marca registrada da Nintendo/Game Freak/The Pokémon Company |
 | 10 | **Limite diário de batalhas ou energia?** | Não no MVP. Avaliar se a economia inflar |
 | 11 | **Ranking entre amigos** (quem tem a melhor coleção, mais títulos) | Fase 6. Agrega muito num grupo fechado |

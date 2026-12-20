@@ -82,6 +82,7 @@ export const TRAINER_CLASSES = [
   { id: "careca", name: "Careca", title: "", sprite: null, pokemon: [38, 59, 94, 106, 123, 125, 130, 141, 144, 197, 212, 215, 229, 230] },
   { id: "mureta", name: "Mureta", title: "", sprite: null, pokemon: [34, 59, 94, 130, 141, 144, 149] },
   { id: "borracha", name: "Borracha", title: "", sprite: null, pokemon: [18, 57, 65, 105, 115, 126, 212, 245] },
+  { id: "luquinhas", name: "Luquinhas", title: "", sprite: null, pokemon: [13, 10, 129, 19, 72, 41] },
   { id: "caioshow", name: "Caioshow", title: "", sprite: null, fixed: true, pokemon: [6, 149, 130, 18, 94, 65] } // fixed: sempre estes 6, sem repetir
 ];
 
