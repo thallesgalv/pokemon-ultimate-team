@@ -16,8 +16,8 @@ export const CUPS = [
   { name: 'Copa Esmeralda', tier: 4, maxOvr: 58, cap: 5, target: 55, entry: 1000, win: 500, title: 5000 },
   { name: 'Copa Safira', tier: 5, maxOvr: 68, cap: 6, target: 63, entry: 10000, win: 5000, title: 50000 },
   { name: 'Copa Rubi', tier: 6, maxOvr: 78, cap: 7, target: 70, entry: 100000, win: 50000, title: 500000 },
-  { name: 'Copa Ametista', tier: 7, maxOvr: 88, cap: 99, target: 78, entry: 1000000, win: 500000, title: 5000000 },
-  { name: 'Liga Diamante', tier: 8, maxOvr: 99, cap: 99, target: 88, entry: 10000000, win: 5000000, title: 50000000 }
+  { name: 'Copa Ametista', tier: 7, maxOvr: 88, cap: 99, target: 83, entry: 1000000, win: 500000, title: 5000000 },
+  { name: 'Liga Diamante', tier: 8, maxOvr: 99, cap: 99, target: 93, entry: 10000000, win: 5000000, title: 50000000 }
 ];
 
 export const PHASES = ['Rodada 1', 'Rodada 2', 'Rodada 3', '16 avos', 'Oitavas', 'Quartas', 'Semifinal', 'Final'];
@@ -82,7 +82,7 @@ export const TRAINER_CLASSES = [
   { id: "careca", name: "Careca", title: "", sprite: null, pokemon: [38, 59, 94, 106, 123, 125, 130, 141, 144, 197, 212, 215, 229, 230] },
   { id: "mureta", name: "Mureta", title: "", sprite: null, pokemon: [34, 59, 94, 130, 141, 144, 149] },
   { id: "borracha", name: "Borracha", title: "", sprite: null, pokemon: [18, 57, 65, 105, 115, 126, 212, 245] },
-  { id: "luquinhas", name: "Luquinhas", title: "", sprite: null, pokemon: [13, 10, 129, 19, 72, 41] },
+  { id: "luquinhas", name: "Luquinhas", title: "", sprite: null, pokemon: [65, 143, 131, 149, 248, 212, 250] },
   { id: "caioshow", name: "Caioshow", title: "", sprite: null, fixed: true, pokemon: [6, 149, 130, 18, 94, 65] } // fixed: sempre estes 6, sem repetir
 ];
 

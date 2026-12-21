@@ -186,7 +186,7 @@ A lista completa está em `packages/data/reports/species-report.md`.
 
 A raridade é **sorteada para cada carta** no momento em que o pacote é aberto (seção 6.4) e pode ser **melhorada** depois, com um custo bem alto.
 
-**Uma carta por espécie.** O jogador tem no máximo **uma carta de cada Pokémon**, na maior raridade que já conseguiu. Tirar no pacote uma raridade **maior** que a sua troca a carta (a comum sai da coleção e fica a rara; depois, a lendária substitui a rara), e o pacote mostra "✦ Upgrade ✦". Tirar a **mesma raridade ou uma abaixo** é repetida e vira Essência (4.6). Como o time não repete espécie (seção 7), ter várias raridades do mesmo Pokémon não servia para nada.
+**Uma carta por espécie.** O jogador tem no máximo **uma carta de cada Pokémon**, na maior raridade que já conseguiu. Tirar no pacote uma raridade **maior** que a sua troca a carta (a comum sai da coleção e fica a rara; depois, a lendária substitui a rara), e o pacote mostra "✦ Aprimorada ✦". Tirar a **mesma raridade ou uma abaixo** é repetida e vira Essência (4.6). Como o time não repete espécie (seção 7), ter várias raridades do mesmo Pokémon não servia para nada.
 
 A raridade **soma pontos a cada um dos 4 stats** 🎚️, até o máximo de 99:
 
@@ -401,14 +401,14 @@ O pacote sorteia a **classe** da espécie (o grupo dela nos pacotes, seção 4.2
 
 | Classe | Novato | Desafiante | Líder | Mestre |
 |---|---|---|---|---|
-| Bronze | 85% | 73% | — | — |
-| Prata | 12% | 20% | 45% | — |
-| Ouro | 3% | 5% | 28% | 40% |
-| Esmeralda | — | 2% | 20% | 32,5% |
-| Safira | — | — | 5% | 20% |
-| Rubi | — | — | 2% | 5% |
-| Ametista | — | — | — | 2% |
-| Diamante | — | — | — | 0,5% |
+| Bronze | 88% | 80% | 40% | 20% |
+| Prata | 10% | 16% | 35% | 28,3% |
+| Ouro | 2% | 3% | 15% | 30% |
+| Esmeralda | — | 1% | 7,5% | 12% |
+| Safira | — | — | 2% | 8% |
+| Rubi | — | — | 0,5% | 1% |
+| Ametista | — | — | — | 0,5% |
+| Diamante | — | — | — | 0,2% |
 
 ### 6.4 Probabilidade de raridade 🎚️
 
@@ -599,8 +599,8 @@ Os prêmios seguem a mesma escala da batalha rápida: **2× a recompensa do tier
 | Copa Esmeralda | Vencer a Copa Ouro | Safira | ~55 | 2 mil | 20 mil | Treinadores safira |
 | Copa Safira | Vencer a Copa Esmeralda | Rubi | ~63 | 20 mil | 200 mil | Treinadores rubi |
 | Copa Rubi | Vencer a Copa Safira | Ametista | ~70 | 200 mil | 2 mi | Treinadores ametista |
-| Copa Ametista | Vencer a Copa Rubi | Livre | ~78 | 2 mi | 20 mi | Treinadores diamante |
-| **Liga Diamante** | Vencer a Copa Ametista | Livre | ~88 | 20 mi | 200 mi + Pacote Mestre | — |
+| Copa Ametista | Vencer a Copa Rubi | Livre | ~83 | 2 mi | 20 mi | Treinadores diamante |
+| **Liga Diamante** | Vencer a Copa Ametista | Livre | ~93 | 20 mi | 200 mi + Pacote Mestre | — |
 
 - **Primeira vitória** em cada torneio: prêmio do título em dobro e uma conquista exibida no perfil.
 - Ideia futura: **torneios semanais com regra especial** ("só tipo Água", "só cartas comuns", "OVR do time ≤ 50"), com prêmio maior.
@@ -611,11 +611,14 @@ A aba **Conquistas** lista objetivos calculados a partir do save (coleção, bat
 
 **Nível de treinador:** a porcentagem de conquistas feitas define um nível com as cores das cartas. Bronze até Ametista dividem 0–99% em **7 faixas iguais** (~14,3% cada); **Diamante só com 100%**. O nome do nível aparece com um brilho animado na cor dele, e os 8 símbolos embaixo da barra ficam acesos até o nível atual. Como é uma porcentagem, adicionar conquistas novas ao jogo pode baixar o nível de quem já jogou.
 
+**Recompensa:** cada conquista tem uma dificuldade e paga essência ao ser feita: **Fácil 50, Médio 100, Difícil 150, Muito difícil 200** (134 conquistas, 16.050 no total). Só paga as feitas a partir da v1.11; as que o jogador já tinha não pagam. A tela agrupa por categoria ou por dificuldade.
+
 Grupos principais:
-- **Coleção:** espécies (25, metade, todas), cartas **raras ou lendárias** (10, 50, 100, todas), lendárias (1, 10, 50, 100, todas), carta de nível Ouro … Diamante (ou acima), e grupos de Pokémon em qualquer raridade: Iniciais (os 18 de Kanto e Johto), Eeveelutions (Eevee e as 5 evoluções), Mew e Mewtwo, Colecionador (pássaros lendários e Lugia), Torre Queimada (cães lendários e Ho-Oh) e Verdadeiro Rocket (Ekans, Arbok, Koffing, Weezing e Meowth).
+- **Coleção:** espécies (25, metade, todas), cartas **raras ou lendárias** (10, 50, 100, todas), lendárias (1, 10, 50, 100, todas), carta de nível Ouro … Diamante (ou acima), e grupos de Pokémon em qualquer raridade: Iniciais (os 18 de Kanto e Johto), Eeveelutions (Eevee e as 5 evoluções), Mew e Mewtwo, Colecionador (pássaros lendários e Lugia), Torre Queimada (cães lendários e Ho-Oh), Verdadeiro Rocket (Ekans, Arbok, Koffing, Weezing e Meowth), Pataquada (Farfetch’d, Psyduck e Golduck), Jurassic Park (os fósseis e Aerodactyl), Faixa preta (Tyrogue e os Hitmon), Lendas de Kanto e Johto (os 11 lendários), Time clássico do Ash, Família Nido (as 6 espécies) e Berçário (os 8 bebês de Johto). Também aprimorar cartas com essência (1, 5, 10 e 50).
 - **Pokédex regional:** metade e todas de Kanto e de Johto.
-- **Batalha:** vitórias, sequências, vitória sem perder ninguém, e turmas de treinadores em qualquer copa: **LHPC** (Careca, Borracha, Mureta, Potro, Jake e Garra), **Ilha do Mewtwo** (Neesha, Fergus e Corey) e **CAP** (Careca, Caioshow e Luquinhas).
-- **Um tipo só / Um nível só:** vencer com os 6 do mesmo tipo ou da mesma cor de carta.
+- **Batalha:** vitórias, sequências, vitória sem perder ninguém, e turmas de treinadores em qualquer copa: **LHPC** (Careca, Borracha, Mureta, Potro, Jake e Garra), **Ilha do Mewtwo** (Neesha, Fergus e Corey) e **CAP** (Careca, Caioshow e Luquinhas); **Por um fio** (vencer com 1 de pé), **Davi contra Golias** (vencer um time com OVR 5+ acima), **Carecofobia** (vencer o Careca 10 vezes), **Ash Ketchum** (perder 10 finais) e **Batalha do século** (derrubar um Metapod com um Metapod).
+- **À moda:** vencer com um time fixo de 6 Pokémon ligado a um treinador (Careca, Borracha, Potro, Garra, Jake, Caioshow, Luquinhas, Mureta, Neesha, Fergus e Corey), na Copa Ametista ou acima. Os 6 aparecem na descrição. **Eu escolho você!** é o time clássico do Ash, a partir da Copa Ouro.
+- **Um tipo só / Um nível só:** vencer com os 6 do mesmo tipo (na Copa Rubi ou acima) ou da mesma cor de carta.
 - **Líderes de Ginásio:** cada líder em todas as copas onde aparece, e **Ginásios de Kanto**, **Ginásios de Johto** e **Planalto Indigo** (Lorelei, Bruno, Agatha e Lance): todos vencidos na **maior dificuldade** de cada um, isto é, a copa mais alta em que o treinador pode aparecer (quase sempre a Liga Diamante; a Whitney vai só até a Copa Ametista).
 - **Torneios** e **Loja** (pacotes abertos até 5k, moedas acumuladas até 500kk).
 

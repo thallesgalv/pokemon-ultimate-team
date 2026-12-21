@@ -8,6 +8,21 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v1.11.0 — 2026-12-21
+
+- Conquistas agora dão essência quando você as completa: 50 nas fáceis, 100 nas médias, 150 nas difíceis e 200 nas muito difíceis. Vale para as conquistas feitas a partir desta versão, e o aviso de conquista mostra quanto você ganhou.
+- Na tela Conquistas dá para agrupar por categoria ou por dificuldade, e cada conquista mostra quanta essência paga.
+- Novas conquistas de coleção: Pataquada, Jurassic Park, Faixa preta, Família Nido, Berçário, Time clássico do Ash e Lendas de Kanto e Johto (os 11 lendários).
+- Novas conquistas de batalha: Pegando o jeito (10 vitórias), Caçador de insígnias (100), Estrada Vitória (500), Monte Prateado (1.000), Por um fio (vença com só 1 Pokémon de pé), Davi contra Golias (vença um time com OVR 5 ou mais acima do seu), Carecofobia (vença o Careca 10 vezes), Ash Ketchum (perca 10 finais) e Batalha do século (derrube um Metapod com um Metapod seu). A conquista Primeira vitória saiu.
+- Novas conquistas "À moda": vença com o time de 6 Pokémon da descrição. São as de Careca, Borracha, Potro (À cavalo), Garra, Jake (À moda Porquinho), Caioshow, Luquinhas, Mureta, Neesha, Fergus e Corey, na Copa Ametista ou acima, e Eu escolho você! (o time clássico do Ash), na Copa Ouro ou acima.
+- Novas conquistas de aprimorar cartas com essência: O quê? Está evoluindo! (1), Lapidador (5), Joalheiro (10) e Mestre da essência (50). Contam os aprimoramentos feitos a partir desta versão.
+- Nomes novos: as conquistas de cada Líder de Ginásio agora têm o nome da insígnia (Insígnia da Rocha, Insígnia Zéfiro…), Invicto virou Torre de Batalha e Mar profundo virou Azul é a cor mais quente.
+- As conquistas Especialista de tipo agora pedem a vitória na Copa Rubi ou acima. Vitórias antigas em copas mais baixas não contam mais.
+- Copa Ametista e Liga Diamante ficaram mais difíceis: os adversários estão em média 5 pontos de OVR mais fortes (média de 80 na Ametista e 90 na Diamante). Alguns treinadores que não montam times tão fortes saíram da Liga Diamante.
+- Pacote Mestre: cartas de nível alto ficaram mais raras. Esmeralda 12%, Safira 8%, Rubi 1%, Ametista 0,5% e Diamante 0,2% por carta. Bronze, Prata e Ouro ficaram mais comuns (20%, 28,3% e 30%).
+- Luquinhas trocou de time: agora usa Alakazam, Snorlax, Lapras, Dragonite, Tyranitar, Scizor e Ho-Oh, e aparece da Copa Rubi até a Liga Diamante.
+- No pacote, a carta que sobe de raridade agora aparece com "✦ Aprimorada ✦" no lugar de "✦ Upgrade ✦".
+
 ## v1.10.0 — 2026-12-20
 
 - Novo treinador: Luquinhas, com Weedle, Caterpie, Magikarp, Rattata, Tentacool e Zubat. Ele aparece da Copa Bronze até a Copa Esmeralda.
