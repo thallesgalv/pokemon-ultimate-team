@@ -10,14 +10,15 @@ DATA.forEach((d) => { BY_ID[d[0]] = d; });
 export const CUPS = [
   // maxOvr = OVR do time (média das 6 cartas) permitido: 1 abaixo do topo da classe da copa. cap = nível máximo das cartas dos adversários.
   // entry = inscrição (paga ao entrar, a partir da Prata). Campanha perfeita: 8 vitórias + título = 18× a vitória, inscrição = 2×.
+  // foeUp = pontos a mais no alvo só na montagem do time adversário (compensa não repetir Pokémon); não muda quem aparece na copa.
   { name: 'Copa Bronze', tier: 1, maxOvr: 28, cap: 2, target: 25, entry: 0, win: 1, title: 10 },
   { name: 'Copa Prata', tier: 2, maxOvr: 38, cap: 3, target: 35, entry: 10, win: 5, title: 50 },
   { name: 'Copa Ouro', tier: 3, maxOvr: 48, cap: 4, target: 45, entry: 100, win: 50, title: 500 },
   { name: 'Copa Esmeralda', tier: 4, maxOvr: 58, cap: 5, target: 55, entry: 1000, win: 500, title: 5000 },
   { name: 'Copa Safira', tier: 5, maxOvr: 68, cap: 6, target: 63, entry: 10000, win: 5000, title: 50000 },
   { name: 'Copa Rubi', tier: 6, maxOvr: 78, cap: 7, target: 70, entry: 100000, win: 50000, title: 500000 },
-  { name: 'Copa Ametista', tier: 7, maxOvr: 88, cap: 99, target: 83, entry: 1000000, win: 500000, title: 5000000 },
-  { name: 'Liga Diamante', tier: 8, maxOvr: 99, cap: 99, target: 93, entry: 10000000, win: 5000000, title: 50000000 }
+  { name: 'Copa Ametista', tier: 7, maxOvr: 88, cap: 99, target: 83, foeUp: 1, entry: 1000000, win: 500000, title: 5000000 },
+  { name: 'Liga Diamante', tier: 8, maxOvr: 99, cap: 99, target: 93, foeUp: 2, entry: 10000000, win: 5000000, title: 50000000 }
 ];
 
 export const PHASES = ['Rodada 1', 'Rodada 2', 'Rodada 3', '16 avos', 'Oitavas', 'Quartas', 'Semifinal', 'Final'];
@@ -83,7 +84,7 @@ export const TRAINER_CLASSES = [
   { id: "mureta", name: "Mureta", title: "", sprite: null, pokemon: [34, 59, 94, 130, 141, 144, 149] },
   { id: "borracha", name: "Borracha", title: "", sprite: null, pokemon: [18, 57, 65, 105, 115, 126, 212, 245] },
   { id: "luquinhas", name: "Luquinhas", title: "", sprite: null, pokemon: [65, 143, 131, 149, 248, 212, 250] },
-  { id: "caioshow", name: "Caioshow", title: "", sprite: null, fixed: true, pokemon: [6, 149, 130, 18, 94, 65] } // fixed: sempre estes 6, sem repetir
+  { id: "caioshow", name: "Caioshow", title: "", sprite: null, pokemon: [6, 149, 130, 18, 94, 65, 248, 150, 59, 131, 126, 123, 128] }
 ];
 
 // Cartas que a classe pode usar dentro do nível máximo (cap) da copa.

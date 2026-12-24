@@ -8,6 +8,12 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v1.12.0 — 2026-12-24
+
+- Caioshow tem mais opções de time: além de Charizard, Dragonite, Gyarados, Pidgeot, Gengar e Alakazam, agora pode usar Tyranitar, Mewtwo, Arcanine, Lapras, Magmar, Scyther e Tauros. Ele aparece da Copa Safira até a Liga Diamante.
+- Os adversários não repetem mais Pokémon no time: são sempre 6 diferentes. A força média deles em cada copa continua praticamente a mesma.
+- Novo botão Limpar time na tela Antes da batalha: esvazia as 6 posições de uma vez, e dá para montar o time novo ali mesmo.
+
 ## v1.11.0 — 2026-12-21
 
 - Conquistas agora dão essência quando você as completa: 50 nas fáceis, 100 nas médias, 150 nas difíceis e 200 nas muito difíceis. Vale para as conquistas feitas a partir desta versão, e o aviso de conquista mostra quanto você ganhou.

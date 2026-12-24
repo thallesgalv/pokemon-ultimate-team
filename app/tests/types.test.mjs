@@ -3,10 +3,10 @@
 //
 // Regras do jogo que os testes conferem:
 // - tabela de tipos da 2ª geração, 17 tipos (sem Fada);
-// - imunidade (×0 na tabela) não causa dano, também contra Pokémon de dois tipos;
+// - imunidade (×0 na tabela) vale ×0,15 no dano, e multiplica com o outro tipo do defensor;
 // - defensor com 2 tipos: os multiplicadores se multiplicam;
 // - atacante com 2 tipos: usa o tipo de maior multiplicador contra o defensor; empate fica com o 1º tipo;
-// - impasse (nenhum dos dois causa dano no outro): sai quem tem menos % de HP, sem ninguém ficar preso.
+// - Normal contra Fantasma (imunes um ao outro): a batalha termina normalmente, sem ficar presa.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -32,16 +32,17 @@ function slice(src, start, end) {
 function loadScreen(file) {
   const src = readFileSync(file, 'utf8');
   const chartSrc = slice(src, 'const CHART = {', '\n};');
-  const effSrc = slice(src, 'function eff(', '\n}');
-  const code = chartSrc + '\n' + effSrc + '\nreturn { CHART, eff };';
-  return Object.assign(new Function(code)(), { src });
+  return Object.assign(new Function(chartSrc + '\nreturn { CHART };')(), { src });
 }
 const screens = SCREENS.map((f) => Object.assign(loadScreen(f), { file: f.split('/').pop() }));
-const { CHART, eff } = screens[0];
+const { CHART } = screens[0];
+// o multiplicador usado na batalha (com a imunidade em ×0,15)
+const eff = new Function('CHART', slice(screens[0].src, 'const IMMUNE_MULT', '\n}') + '\nreturn eff;')(CHART);
 
 // multiplicador esperado, pelas regras do jogo, a partir da referência
 const refOne = (atk, def) => { const v = REF.chart[atk][def]; return v === undefined ? 1 : v; };
-const refEff = (atk, defTypes) => defTypes.reduce((m, d) => m * refOne(atk, d), 1);
+const IMMUNE = 0.15;
+const refEff = (atk, defTypes) => defTypes.reduce((m, d) => m * (refOne(atk, d) || IMMUNE), 1);
 const fmt = (x) => String(x).replace('.', ',');
 
 test('as telas usam a mesma tabela de tipos', () => {
@@ -63,14 +64,14 @@ test('cada par atacante × defensor (17 × 17) bate com a PokeAPI', () => {
   assert.deepEqual(wrong, []);
 });
 
-test('imunidade não causa dano', () => {
-  assert.equal(eff('normal', ['ghost']), 0);
-  assert.equal(eff('ground', ['flying']), 0);
-  assert.equal(eff('electric', ['ground']), 0);
-  assert.equal(eff('psychic', ['dark']), 0);
-  assert.equal(eff('ghost', ['normal']), 0);
-  assert.equal(eff('fighting', ['ghost']), 0);
-  assert.equal(eff('poison', ['steel']), 0);
+test('imunidade vale ×0,15', () => {
+  assert.equal(eff('normal', ['ghost']), IMMUNE);
+  assert.equal(eff('ground', ['flying']), IMMUNE);
+  assert.equal(eff('electric', ['ground']), IMMUNE);
+  assert.equal(eff('psychic', ['dark']), IMMUNE);
+  assert.equal(eff('ghost', ['normal']), IMMUNE);
+  assert.equal(eff('fighting', ['ghost']), IMMUNE);
+  assert.equal(eff('poison', ['steel']), IMMUNE);
 });
 
 test('os 251 Pokémon têm os tipos da geração 2, na mesma ordem', () => {
@@ -103,16 +104,16 @@ test('exemplos conhecidos de tipo duplo', () => {
   assert.equal(eff('ice', ['dragon', 'flying']), 4); // Dragonite
   assert.equal(eff('fire', ['bug', 'steel']), 4); // Scizor/Forretress
   assert.equal(eff('ground', ['electric', 'steel']), 4); // Magnemite
-  assert.equal(eff('electric', ['water', 'ground']), 0); // Quagsire: a imunidade da Terra vence a fraqueza da Água
-  assert.equal(eff('ground', ['electric', 'flying']), 0); // Zapdos: a imunidade do Voador vence a fraqueza do Elétrico
+  assert.equal(eff('electric', ['water', 'ground']), 2 * IMMUNE); // Quagsire: fraqueza da Água × imunidade da Terra
+  assert.equal(eff('ground', ['electric', 'flying']), 2 * IMMUNE); // Zapdos: fraqueza do Elétrico × imunidade do Voador
   assert.equal(eff('grass', ['water', 'ground']), 4); // Quagsire
   assert.equal(eff('fire', ['water', 'rock']), 0.25); // Omastar: ×0,5 × ×0,5 (a única forma de ×0,25)
 });
 
 function loadSimulate() {
   const src = screens[0].src;
-  const code = slice(src, 'const CHART = {', '\n};') + '\n' + slice(src, 'function eff(', '\n}') + '\n' +
-    slice(src, 'function fighter(k) {', '\n}') + '\n' + slice(src, 'function bestMult(', '}') + '\n' +
+  const code = slice(src, 'const CHART = {', '\n};') + '\n' + slice(src, 'const IMMUNE_MULT', '\n}') + '\n' +
+    slice(src, 'function fighter(k) {', '\n}') + '\n' +
     slice(src, 'function simulate(mine, theirs, rand) {', '\n}') + '\nreturn simulate;';
   return new Function('BY_ID', code)(BY_ID);
 }
@@ -121,11 +122,7 @@ function rng(seed) { let x = seed >>> 0 || 1; return () => { x ^= x << 13; x >>>
 
 // Motor da batalha: o atacante escolhe o tipo de maior multiplicador (empate: o 1º tipo).
 test('na batalha, o atacante usa o melhor dos seus tipos contra cada defensor (251 × 251)', () => {
-  const src = screens[0].src;
-  const code = slice(src, 'const CHART = {', '\n};') + '\n' + slice(src, 'function eff(', '\n}') + '\n' +
-    slice(src, 'function fighter(k) {', '\n}') + '\n' + slice(src, 'function bestMult(', '}') + '\n' + slice(src, 'function simulate(mine, theirs, rand) {', '\n}') +
-    '\nreturn simulate;';
-  const simulate = new Function('BY_ID', code)(BY_ID);
+  const simulate = loadSimulate();
   const rand = () => 0.5; // nunca erra (erro < 0,05) e o mais rápido ataca primeiro
   const expected = (atkTypes, defTypes) => {
     let type = atkTypes[0], mult = refEff(type, defTypes);
@@ -140,7 +137,7 @@ test('na batalha, o atacante usa o melhor dos seus tipos contra cada defensor (2
       // primeiro ataque de cada lado (se um nocauteia antes do outro atacar, confere só o que atacou)
       const evA = out.events.find((e) => e.side === 0), evB = out.events.find((e) => e.side === 1);
       for (const [ev, x, y] of [[evA, a, b], [evB, b, a]]) {
-        if (!ev || ev.stalemate) continue;
+        if (!ev) continue;
         checked++;
         const want = expected(REF.species[x][1], REF.species[y][1]);
         if (ev.type !== want.type || ev.mult !== want.mult) wrong.push(BY_ID[x][1] + ' → ' + BY_ID[y][1] + ': usou ' + ev.type + ' ×' + fmt(ev.mult) + ', esperado ' + want.type + ' ×' + fmt(want.mult));
@@ -152,33 +149,32 @@ test('na batalha, o atacante usa o melhor dos seus tipos contra cada defensor (2
   assert.ok(checked > 251 * 251, 'poucos ataques conferidos: ' + checked);
 });
 
-test('golpe em Pokémon imune não tira HP, nem com crítico', () => {
+test('golpe em Pokémon imune tira pouco HP (×0,15), mas pelo menos 1', () => {
   const simulate = loadSimulate();
   let immune = 0;
-  for (const [a, b] of [[25, 50], [25, 51], [19, 92], [50, 16], [56, 92], [74, 6]]) { // Pikachu→Diglett, Rattata→Gastly, Diglett→Pidgey, Mankey→Gastly…
+  for (const [a, b] of [[25, 50], [25, 51], [19, 92], [56, 92]]) { // Pikachu→Diglett, Pikachu→Dugtrio, Rattata→Gastly, Mankey→Gastly
+    const atk = BY_ID[a][4][0][1], def = BY_ID[b][4][0][2];
+    const mult = refEff(REF.species[a][1][0], REF.species[b][1]); // Gastly também é Venenoso: Mankey causa ×0,075
+    const max = Math.max(1, Math.round(atk * 50 / (50 + def) * mult * 1.5)); // teto: crítico com o maior sorteio
     for (let seed = 1; seed <= 40; seed++) {
       const out = simulate([{ id: a, rarity: 0 }], [{ id: b, rarity: 0 }], rng(seed));
-      for (const e of out.events) if (e.mult === 0) { immune++; assert.equal(e.dmg, 0, BY_ID[e.side === 0 ? a : b][1] + ' causou dano em imune'); assert.equal(e.hp, e.stalemate ? 0 : e.before); }
+      for (const e of out.events) if (e.side === 0 && !e.miss) {
+        immune++;
+        assert.equal(e.mult, mult);
+        assert.ok(e.dmg >= 1 && e.dmg <= max, BY_ID[a][1] + ' → ' + BY_ID[b][1] + ': dano ' + e.dmg + ', máximo ' + max);
+      }
     }
   }
   assert.ok(immune > 0, 'nenhum golpe em imune foi simulado');
 });
 
-test('impasse: Normal puro contra Misdreavus acaba na hora, sem travar', () => {
+test('Normal puro contra Misdreavus (imunes um ao outro) termina em nocaute, sem travar', () => {
   const simulate = loadSimulate();
-  const misdreavus = 200, normals = [19, 20, 52, 53, 108, 113, 115, 128, 132, 133, 137, 143, 161, 162, 164, 174, 190, 203, 206, 216, 217, 233, 234, 235, 241, 242];
-  const pureNormal = normals.filter((id) => REF.species[id][1].join('/') === 'normal');
-  assert.ok(pureNormal.length > 5);
-  for (const id of pureNormal) {
-    for (let seed = 1; seed <= 10; seed++) {
-      const out = simulate([{ id, rarity: 0 }, { id: 25, rarity: 0 }], [{ id: misdreavus, rarity: 0 }], rng(seed));
-      assert.ok(out.turns < 300, 'travou: ' + BY_ID[id][1]);
-      const st = out.events.filter((e) => e.stalemate);
-      assert.equal(st.length, 1, BY_ID[id][1] + ': deveria haver 1 impasse');
-      assert.equal(out.events.indexOf(st[0]), 0, 'o impasse vem antes de qualquer golpe');
-      // os dois começam com 100% de HP: sai o mais lento
-      const nSpe = BY_ID[id][4][0][3], mSpe = BY_ID[misdreavus][4][0][3];
-      if (nSpe !== mSpe) assert.equal(st[0].side, nSpe > mSpe ? 0 : 1, BY_ID[id][1] + ': deveria sair o mais lento');
-    }
+  const normals = DATA.filter((d) => d[2] === 'normal').map((d) => d[0]);
+  assert.ok(normals.length > 5);
+  for (const id of normals) for (let seed = 1; seed <= 10; seed++) {
+    const out = simulate([{ id, rarity: 0 }], [{ id: 200, rarity: 0 }], rng(seed));
+    assert.ok(out.turns < 300, 'travou: ' + BY_ID[id][1]);
+    assert.ok(out.events[out.events.length - 1].ko, BY_ID[id][1] + ': deveria acabar em nocaute');
   }
 });
