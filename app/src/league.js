@@ -2,9 +2,10 @@
 // Compartilhado entre as telas: Batalhar monta os adversários; Conquistas e os toasts usam as copas
 // e em quais copas cada Líder de Ginásio aparece.
 import { DATA } from './species-data.js';
+import { FOE_ONLY } from './foe-only.js';
 
 const BY_ID = {};
-DATA.forEach((d) => { BY_ID[d[0]] = d; });
+DATA.concat(FOE_ONLY).forEach((d) => { BY_ID[d[0]] = d; });
 
 // Seção 9.3: torneios. cap = nível máximo das cartas (99 = livre); target = OVR médio dos adversários.
 export const CUPS = [
@@ -18,7 +19,7 @@ export const CUPS = [
   { name: 'Copa Safira', tier: 5, maxOvr: 68, cap: 6, target: 63, entry: 10000, win: 5000, title: 50000 },
   { name: 'Copa Rubi', tier: 6, maxOvr: 78, cap: 7, target: 70, entry: 100000, win: 50000, title: 500000 },
   { name: 'Copa Ametista', tier: 7, maxOvr: 88, cap: 99, target: 83, foeUp: 1, entry: 1000000, win: 500000, title: 5000000 },
-  { name: 'Liga Diamante', tier: 8, maxOvr: 99, cap: 99, target: 93, foeUp: 2, entry: 10000000, win: 5000000, title: 50000000 }
+  { name: 'Copa Diamante', tier: 8, maxOvr: 99, cap: 99, target: 93, foeUp: 2, entry: 10000000, win: 5000000, title: 50000000 }
 ];
 
 export const PHASES = ['Rodada 1', 'Rodada 2', 'Rodada 3', '16 avos', 'Oitavas', 'Quartas', 'Semifinal', 'Final'];
@@ -66,7 +67,8 @@ export const TRAINER_CLASSES = [
   { id: "lorelei", name: "Lorelei", title: "Elite 4", sprite: null, pokemon: [80, 87, 91, 124, 131, 134] },
   { id: "bruno", name: "Bruno", title: "Elite 4", sprite: null, pokemon: [57, 67, 68, 76, 95, 106, 107, 112, 208, 237] },
   { id: "agatha", name: "Agatha", title: "Elite 4", sprite: null, pokemon: [24, 42, 45, 65, 93, 94, 105, 110, 200] },
-  { id: "lance", name: "Lance", title: "Elite 4", sprite: null, pokemon: [6, 117, 130, 142, 148, 149, 230, 248] },
+  // 10130 = Gyarados Vermelho (foe-only.js), exclusivo do Lance
+  { id: "lance", name: "Lance", title: "Elite 4", sprite: null, pokemon: [6, 117, 10130, 142, 148, 149, 230, 248] },
   { id: "will", name: "Will", title: "Elite 4", sprite: null, pokemon: [64, 65, 80, 103, 124, 178, 199] },
   { id: "karen", name: "Karen", title: "Elite 4", sprite: null, pokemon: [45, 78, 94, 197, 198, 215, 229, 248] },
   { id: "ash", name: "Ash Ketchum", title: "", sprite: null, pokemon: [1, 4, 5, 6, 7, 10, 11, 12, 17, 18, 25, 56, 57, 89, 99, 128, 131, 143, 152, 153, 155, 158, 164, 214, 231, 246] },
@@ -78,6 +80,14 @@ export const TRAINER_CLASSES = [
   { id: "neesha", name: "Neesha", title: "", sprite: null, pokemon: [9, 38, 40, 45, 78, 87] },
   { id: "fergus", name: "Fergus", title: "", sprite: null, pokemon: [31, 55, 73, 117, 130, 134] },
   { id: "jake", name: "Jake", title: "", sprite: null, pokemon: [65, 68, 94, 97, 103, 110] },
+  { id: "drake", name: "Drake", title: "", sprite: null, pokemon: [3, 94, 95, 125, 132, 149] },
+  { id: "rudy", name: "Rudy", title: "", sprite: null, pokemon: [18, 38, 49, 65, 76, 103, 107, 112, 121, 125] },
+  { id: "richie", name: "Richie", title: "", sprite: null, pokemon: [5, 12, 21, 25, 72, 77, 133, 247] },
+  { id: "vincent", name: "Vincent", title: "", sprite: null, pokemon: [55, 61, 82, 154, 184, 193, 195] },
+  // 257 = Blaziken (foe-only.js), exclusivo do Harrison
+  { id: "harrison", name: "Harrison", title: "", sprite: null, pokemon: [97, 208, 215, 229, 241, 257] },
+  // Eevee e as cinco evoluções
+  { id: "kimono_girl", name: "Kimono Girl", title: "", sprite: null, pokemon: [133, 134, 135, 136, 196, 197] },
   { id: "potro", name: "Potro", title: "", sprite: null, pokemon: [6, 9, 59, 62, 68, 76] },
   { id: "garra", name: "Garra", title: "", sprite: null, pokemon: [6, 55, 95, 123, 126, 135] },
   { id: "careca", name: "Careca", title: "", sprite: null, pokemon: [38, 59, 94, 106, 123, 125, 130, 141, 144, 197, 212, 215, 229, 230] },

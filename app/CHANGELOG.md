@@ -8,6 +8,21 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v1.13.0 — 2026-12-27
+
+- Novo status: Campeão Mundial. Vença a Copa Diamante para conquistar. Enquanto for campeão, cada vitória na Copa Diamante rende 50 de essência além das moedas. Perdeu uma batalha em qualquer copa, perdeu o status: só outro título da Copa Diamante devolve. Quem já venceu a Copa Diamante começa como campeão.
+- Defesa do título: quem é Campeão Mundial pode receber desafiantes, logo abaixo da Copa Diamante. É grátis, não tem limite de batalhas e cada vitória rende 10kk de moedas e 50 de essência. O desafiante é secreto e tem sempre OVR 80 ou mais: você só descobre quem é na batalha. Perdeu, o título vai embora.
+- Quatro conquistas novas de defesa do título: O cinturão fica (1 vez), Aqui não, desafiante (3 seguidas), Dono do trono (5) e Lenda invicta (10).
+- Na Loja, o botão de abrir fica desligado quando faltam moedas para o pacote.
+- Conquistas difíceis agora pagam 300 de essência (eram 150) e as muito difíceis, 400 (eram 200). Vale para as conquistas feitas a partir desta versão.
+- Lance agora usa o Gyarados Vermelho. Só ele tem: não sai em pacotes nem aparece na Pokédex.
+- Cinco treinadores novos: Drake, Rudy, Richie, Vincent e Harrison. Harrison traz o Blaziken, que só ele tem: não sai em pacotes nem aparece na Pokédex.
+- Nova treinadora: Kimono Girl, com Eevee e as cinco evoluções.
+- 34 treinadores agora aparecem com foto na Batalha: todos os líderes de ginásio, Lorelei, Bruno, Agatha, Lance, Ash, Gary, Professor Carvalho, Jessie & James, Raymond, Corey, Neesha, Fergus, Kimono Girl e os outros cinco novos. Os outros treinadores seguem com o ícone do tipo.
+- Sprites dos jogos clássicos para os treinadores em Em andamento e em Antes da batalha. Os líderes de ginásio, Will, Bruno, Karen, Lance, Gary e Ash são animados; os outros aparecem parados.
+- Meu Time: novas Ações rápidas, com Esvaziar time e Maior OVR, que monta o time com as suas 6 cartas mais fortes.
+- A Liga Diamante agora se chama Copa Diamante.
+
 ## v1.12.0 — 2026-12-24
 
 - Caioshow tem mais opções de time: além de Charizard, Dragonite, Gyarados, Pidgeot, Gengar e Alakazam, agora pode usar Tyranitar, Mewtwo, Arcanine, Lapras, Magmar, Scyther e Tauros. Ele aparece da Copa Safira até a Liga Diamante.

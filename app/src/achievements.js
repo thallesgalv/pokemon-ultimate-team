@@ -5,12 +5,12 @@
 import { DATA, KANTO } from './species-data.js';
 import { CUPS, LEADERS, TOP_CUP } from './league.js';
 
-// Dificuldades: Fácil 50, Médio 100, Difícil 150, Muito difícil 200 de essência.
+// Dificuldades: Fácil 50, Médio 100, Difícil 300, Muito difícil 400 de essência.
 export const ACH_LEVELS = [
   { name: 'Fácil', essence: 50 },
   { name: 'Médio', essence: 100 },
-  { name: 'Difícil', essence: 150 },
-  { name: 'Muito difícil', essence: 200 }
+  { name: 'Difícil', essence: 300 },
+  { name: 'Muito difícil', essence: 400 }
 ];
 const E = 0, M = 1, D = 2, X = 3;
 
@@ -37,7 +37,7 @@ export const MONO_MIN_CUP = 5;
 
 const TIER_NAMES = ['Bronze', 'Prata', 'Ouro', 'Esmeralda', 'Safira', 'Rubi', 'Ametista', 'Diamante'];
 const JOHTO = DATA.length - KANTO;
-const shortCup = (c) => c.name.replace(/^(Copa|Liga) /, '');
+const shortCup = (c) => c.name.replace(/^Copa /, '');
 
 /**
  * ctx = { st: estatísticas salvas, own(i, r): tem a carta DATA[i] na raridade r (0/1),
@@ -163,6 +163,9 @@ export function achList(ctx) {
     ['lorelei', 'bruno', 'agatha', 'lance']);
 
   CUPS.forEach((c, i) => add('Torneios', 'Campeão ' + shortCup(c), 'Vença a ' + c.name, won[i] ? 1 : 0, 1, null, [E, E, M, M, M, D, D, X][i]));
+  // Defesa do título de Campeão Mundial: seguidas = sem perder o título (qualquer derrota zera, em qualquer copa)
+  [[1, 'O cinturão fica', M], [3, 'Aqui não, desafiante', D], [5, 'Dono do trono', X], [10, 'Lenda invicta', X]].forEach(([n, name, lvl]) =>
+    add('Torneios', name, n === 1 ? 'Defenda o título de Campeão Mundial 1 vez' : 'Defenda o título de Campeão Mundial ' + n + ' vezes seguidas', st.bestDefenseStreak || 0, n, null, lvl));
 
   [[10, 'Abridor de pacotes', E], [50, 'Freguês', E], [100, 'Viciado em pacotes', M], [500, 'Cliente fiel', D], [1000, 'Mil pacotes', D], [5000, 'Fábrica de cartas', X]].forEach(([n, name, lvl]) =>
     add('Loja', name, 'Abra ' + fmtGold(n) + ' pacotes', packsAll, n, null, lvl));

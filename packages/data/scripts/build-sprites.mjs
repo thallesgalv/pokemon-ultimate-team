@@ -28,19 +28,22 @@ const FACES = [
   ["Joyous", "Happy", "Inspired", "Normal"],
 ];
 
+// Formas fora da Pokédex (app/src/foe-only.js), nas células livres depois das espécies: 0000/0001 = forma normal, shiny.
+const FORMS = [{ name: "Gyarados Vermelho", dir: "0130/0000/0001", cell: 251 }, { name: "Blaziken", dir: "0257", cell: 252 }];
+
 const pad4 = (n) => String(n).padStart(4, "0");
 const argKeep = process.argv.indexOf("--keep");
 const KEEP = argKeep > 0 ? Number(process.argv[argKeep + 1]) : 0;
 
 /** PNG da emoção (do cache ou baixado); null se o SpriteCollab não tem. */
-async function portrait(id, emotion) {
-  const file = join(CACHE, pad4(id), `${emotion}.png`);
+async function portrait(dir, emotion) {
+  const file = join(CACHE, dir, `${emotion}.png`);
   const miss = file + ".missing";
   if (existsSync(file)) return readFile(file);
   if (existsSync(miss)) return null;
   await mkdir(dirname(file), { recursive: true });
   for (let attempt = 1; ; attempt++) {
-    const res = await fetch(`${PMD_RAW}/portrait/${pad4(id)}/${emotion}.png`);
+    const res = await fetch(`${PMD_RAW}/portrait/${dir}/${emotion}.png`);
     if (res.ok) {
       const buf = Buffer.from(await res.arrayBuffer());
       await writeFile(file, buf);
@@ -50,15 +53,16 @@ async function portrait(id, emotion) {
       await writeFile(miss, "");
       return null;
     }
-    if (attempt >= 3) throw new Error(`${res.status} em ${id}/${emotion}`);
+    if (attempt >= 3) throw new Error(`${res.status} em ${dir}/${emotion}`);
     await new Promise((r) => setTimeout(r, 1000 * attempt));
   }
 }
 
 async function main() {
   const { species } = JSON.parse(await readFile(join(ROOT, "species.json"), "utf8"));
+  const entries = species.map((s) => ({ name: s.name, dir: pad4(s.id), cell: s.id - 1 })).concat(FORMS);
   const total = species.length;
-  const rows = Math.ceil(total / COLS);
+  const rows = Math.ceil((Math.max(...entries.map((e) => e.cell)) + 1) / COLS);
   const blockH = rows * CELL;
   const width = COLS * CELL;
 
@@ -74,17 +78,17 @@ async function main() {
 
   const comps = [];
   const fallbacks = [];
-  for (const s of species) {
-    const i = s.id - 1;
+  for (const s of entries) {
+    const i = s.cell;
     const x = (i % COLS) * CELL;
     const y = Math.floor(i / COLS) * CELL;
     for (let f = 0; f < FACES.length; f++) {
       let input;
-      if (s.id <= KEEP) {
+      if (i < KEEP) {
         input = await sharp(old).extract({ left: x, top: f * oldBlockH + y, width: CELL, height: CELL }).png().toBuffer();
       } else {
         for (const emo of FACES[f]) {
-          input = await portrait(s.id, emo);
+          input = await portrait(s.dir, emo);
           if (input) {
             if (emo !== FACES[f][0]) fallbacks.push(`${s.name}: ${FACES[f][0]} → ${emo}`);
             break;

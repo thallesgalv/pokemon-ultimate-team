@@ -600,7 +600,7 @@ Os prêmios seguem a mesma escala da batalha rápida: **2× a recompensa do tier
 | Copa Safira | Vencer a Copa Esmeralda | Rubi | ~63 | 20 mil | 200 mil | Treinadores rubi |
 | Copa Rubi | Vencer a Copa Safira | Ametista | ~70 | 200 mil | 2 mi | Treinadores ametista |
 | Copa Ametista | Vencer a Copa Rubi | Livre | ~83 | 2 mi | 20 mi | Treinadores diamante |
-| **Liga Diamante** | Vencer a Copa Ametista | Livre | ~93 | 20 mi | 200 mi + Pacote Mestre | — |
+| **Copa Diamante** | Vencer a Copa Ametista | Livre | ~93 | 20 mi | 200 mi + Pacote Mestre | — |
 
 - **Primeira vitória** em cada torneio: prêmio do título em dobro e uma conquista exibida no perfil.
 - Ideia futura: **torneios semanais com regra especial** ("só tipo Água", "só cartas comuns", "OVR do time ≤ 50"), com prêmio maior.
@@ -609,9 +609,13 @@ Os prêmios seguem a mesma escala da batalha rápida: **2× a recompensa do tier
 
 A aba **Conquistas** lista objetivos calculados a partir do save (coleção, batalhas, torneios, loja). Um aviso desce do topo quando uma conquista fecha.
 
+**Campeão Mundial:** vencer a Copa Diamante dá o status. Enquanto durar, cada vitória **na Copa Diamante** rende **+50 de essência** 🎚️ além das moedas (a partir da batalha seguinte ao título). Nas outras não rende: um time forte vence 99,9% das batalhas na Copa Rubi, e viraria farm sem risco. Perder qualquer batalha, em qualquer copa, tira o status, e só outro título da Copa Diamante devolve.
+
+**Defesa do título:** só para o Campeão Mundial, abaixo da Copa Diamante. Sem inscrição, sem limite de batalhas (1 de energia cada), **10kk por vitória** 🎚️ mais o bônus normal de vitória e os +50 de essência. O desafiante é sorteado ao confirmar, entre os da Copa Diamante com OVR 80+ 🎚️, e é secreto: a antessala não mostra nome, tipos nem OVR, e o seletor de cartas fica sem filtro e sem aviso de vantagem. Perder tira o título. Não conta para as insígnias, que pedem vitória nas copas.
+
 **Nível de treinador:** a porcentagem de conquistas feitas define um nível com as cores das cartas. Bronze até Ametista dividem 0–99% em **7 faixas iguais** (~14,3% cada); **Diamante só com 100%**. O nome do nível aparece com um brilho animado na cor dele, e os 8 símbolos embaixo da barra ficam acesos até o nível atual. Como é uma porcentagem, adicionar conquistas novas ao jogo pode baixar o nível de quem já jogou.
 
-**Recompensa:** cada conquista tem uma dificuldade e paga essência ao ser feita: **Fácil 50, Médio 100, Difícil 150, Muito difícil 200** (134 conquistas, 16.050 no total). Só paga as feitas a partir da v1.11; as que o jogador já tinha não pagam. A tela agrupa por categoria ou por dificuldade.
+**Recompensa:** cada conquista tem uma dificuldade e paga essência ao ser feita: **Fácil 50, Médio 100, Difícil 300, Muito difícil 400** (138 conquistas, 26.800 no total). Só paga as feitas a partir da v1.11; as que o jogador já tinha não pagam. A tela agrupa por categoria ou por dificuldade.
 
 Grupos principais:
 - **Coleção:** espécies (25, metade, todas), cartas **raras ou lendárias** (10, 50, 100, todas), lendárias (1, 10, 50, 100, todas), carta de nível Ouro … Diamante (ou acima), e grupos de Pokémon em qualquer raridade: Iniciais (os 18 de Kanto e Johto), Eeveelutions (Eevee e as 5 evoluções), Mew e Mewtwo, Colecionador (pássaros lendários e Lugia), Torre Queimada (cães lendários e Ho-Oh), Verdadeiro Rocket (Ekans, Arbok, Koffing, Weezing e Meowth), Pataquada (Farfetch’d, Psyduck e Golduck), Jurassic Park (os fósseis e Aerodactyl), Faixa preta (Tyrogue e os Hitmon), Lendas de Kanto e Johto (os 11 lendários), Time clássico do Ash, Família Nido (as 6 espécies) e Berçário (os 8 bebês de Johto). Também aprimorar cartas com essência (1, 5, 10 e 50).
@@ -619,8 +623,9 @@ Grupos principais:
 - **Batalha:** vitórias, sequências, vitória sem perder ninguém, e turmas de treinadores em qualquer copa: **LHPC** (Careca, Borracha, Mureta, Potro, Jake e Garra), **Ilha do Mewtwo** (Neesha, Fergus e Corey) e **CAP** (Careca, Caioshow e Luquinhas); **Por um fio** (vencer com 1 de pé), **Davi contra Golias** (vencer um time com OVR 5+ acima), **Carecofobia** (vencer o Careca 10 vezes), **Ash Ketchum** (perder 10 finais) e **Batalha do século** (derrubar um Metapod com um Metapod).
 - **À moda:** vencer com um time fixo de 6 Pokémon ligado a um treinador (Careca, Borracha, Potro, Garra, Jake, Caioshow, Luquinhas, Mureta, Neesha, Fergus e Corey), na Copa Ametista ou acima. Os 6 aparecem na descrição. **Eu escolho você!** é o time clássico do Ash, a partir da Copa Ouro.
 - **Um tipo só / Um nível só:** vencer com os 6 do mesmo tipo (na Copa Rubi ou acima) ou da mesma cor de carta.
-- **Líderes de Ginásio:** cada líder em todas as copas onde aparece, e **Ginásios de Kanto**, **Ginásios de Johto** e **Planalto Indigo** (Lorelei, Bruno, Agatha e Lance): todos vencidos na **maior dificuldade** de cada um, isto é, a copa mais alta em que o treinador pode aparecer (quase sempre a Liga Diamante; a Whitney vai só até a Copa Ametista).
-- **Torneios** e **Loja** (pacotes abertos até 5k, moedas acumuladas até 500kk).
+- **Líderes de Ginásio:** cada líder em todas as copas onde aparece, e **Ginásios de Kanto**, **Ginásios de Johto** e **Planalto Indigo** (Lorelei, Bruno, Agatha e Lance): todos vencidos na **maior dificuldade** de cada um, isto é, a copa mais alta em que o treinador pode aparecer (quase sempre a Copa Diamante; a Whitney vai só até a Copa Ametista).
+- **Torneios:** vencer cada copa e defender o título de Campeão Mundial: **O cinturão fica** (1 vez), **Aqui não, desafiante** (3 seguidas), **Dono do trono** (5) e **Lenda invicta** (10). Qualquer derrota zera a sequência.
+- **Loja** (pacotes abertos até 5k, moedas acumuladas até 500kk).
 
 O jogo guarda, por treinador, quantas vezes e em quais copas ele foi vencido (`trainerWins`, `trainerCups`). Isso começou na v1.9; antes só os Líderes de Ginásio eram registrados (`leaderWins`).
 
@@ -766,7 +771,7 @@ pokemon-ultimate-team/
 | 4 | **Repetir espécie no time?** | Não permitir |
 | 5 | **Tabela de tipos**: Gen 1 original ou corrigida | Corrigida |
 | 6 | **Habilidades passivas** por espécie (ex.: "+10% de dano quando o HP está baixo"), para dar personalidade sem voltar aos golpes | Fase 6, se o jogo ficar raso demais |
-| 7 | **Nomes e tema dos torneios** | "Copa <Nível>" e "Liga Diamante" (originais) |
+| 7 | **Nomes e tema dos torneios** | "Copa <Nível>", de Bronze a Diamante (originais) |
 | 8 | **Probabilidades e preços dos pacotes** | Valores 🎚️ deste documento, ajustados pelos logs |
 | 8b | **Quantos pacotes?** Hoje são 4 (cada um cobre 2 tiers de treinador, preço ×100). A alternativa é ter 8 pacotes, um por tier, com preço ×10 | 4 pacotes: menos opções na loja e cada compra pesa mais |
 | 8c | **Pity timer** (lendária garantida a cada 20 pacotes) | Não implementado. As chances de raridade ficaram baixas de propósito (6.4); reavaliar se a lendária ficar rara demais |

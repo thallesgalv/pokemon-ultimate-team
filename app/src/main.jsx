@@ -1,3 +1,4 @@
+import './migrate.js'; // antes das telas: elas leem o save ao carregar
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';

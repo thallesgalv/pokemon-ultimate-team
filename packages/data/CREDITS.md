@@ -5,6 +5,9 @@ licenciados sob [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/):
 uso **não comercial** e com **crédito aos autores**. Esta página precisa ser
 acessível dentro do jogo enquanto esses sprites forem usados.
 
+Os sprites de corpo inteiro dos treinadores são de Pokémon HeartGold/SoulSilver, Diamond/Pearl e FireRed/LeafGreen
+(Nintendo, Creatures, Game Freak), obtidos na [Poképédia](https://www.pokepedia.fr).
+
 Pokémon é marca registrada da Nintendo, Game Freak e The Pokémon Company.
 
 | # | Pokémon | Retrato | Sprite |
@@ -139,6 +142,7 @@ Pokémon é marca registrada da Nintendo, Game Freak e The Pokémon Company.
 | 128 | Tauros | CHUNSOFT, Emmuffin | CHUNSOFT |
 | 129 | Magikarp | CHUNSOFT, JemDragons | CHUNSOFT |
 | 130 | Gyarados | CHUNSOFT, baronessfaron | CHUNSOFT |
+| 130 | Gyarados Vermelho (shiny) | CHUNSOFT, G〜, Magu | — |
 | 131 | Lapras | CHUNSOFT, C_Pariah, silverfox88 | CHUNSOFT |
 | 132 | Ditto | CHUNSOFT, <@!787048769883602956> | CHUNSOFT, Caitemis |
 | 133 | Eevee | CHUNSOFT | CHUNSOFT |
@@ -260,3 +264,4 @@ Pokémon é marca registrada da Nintendo, Game Freak e The Pokémon Company.
 | 249 | Lugia | CHUNSOFT, G〜 | CHUNSOFT |
 | 250 | Ho-Oh | CHUNSOFT, CamusZekeSirius | CHUNSOFT |
 | 251 | Celebi | CHUNSOFT, leafia_barrett | CHUNSOFT, Smalusion, Emmuffin |
+| 257 | Blaziken | CHUNSOFT, Noo | — |
