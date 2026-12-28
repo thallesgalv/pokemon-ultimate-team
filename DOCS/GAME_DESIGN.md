@@ -453,7 +453,7 @@ Lendária só sai como **opção da carta de escolha**, do Líder para cima, e s
 5. Gravar as cartas 1–3, as 3 opções (status `pending`) e a entrada em `pack_openings` (com a seed, para auditoria), junto com a transação.
 6. O jogador escolhe uma opção, e só então a 4ª carta é criada.
 
-**Abertura animada:** o pacote treme e abre. As cartas 1–3 são viradas uma a uma, da pior para a melhor. Depois as 3 opções aparecem lado a lado, viradas para cima, para o jogador escolher. Cartas lendárias **brilham antes de virar**, à moda do *walkout* do FUT.
+**Abertura animada:** o pacote treme e abre. As cartas 1–3 são viradas uma a uma no toque, da pior para a melhor, ou todas com um gesto para o lado; as da melhor classe do pacote só viram no toque. Depois as 3 opções aparecem lado a lado, viradas para cima, para o jogador escolher. Cartas lendárias **brilham antes de virar**, à moda do *walkout* do FUT.
 
 ---
 
@@ -615,7 +615,7 @@ Os prêmios seguem a mesma escala da batalha rápida: **2× a recompensa do tier
 
 ### 9.4 Conquistas e nível de treinador
 
-A tela **Perfil** (`screens/conquistas.jsx`, `#perfil`) tem 3 abas. **Perfil:** nível de treinador, sorte, insígnias, **Favoritos** (os 6 Pokémon com mais batalhas, contadas em `stats.used`) e o botão de resetar. **Estatísticas:** winrate, torneios, pacotes, Pokédex, sequência de defesas como Campeão Mundial (atual e recorde) e shinies resgatados.
+A tela **Perfil** (`screens/conquistas.jsx`, `#perfil`) tem 3 abas. **Perfil:** nível de treinador, sorte, insígnias, **Favoritos** (os 6 Pokémon com mais batalhas, contadas em `stats.used`), o **modo leve** (`app/src/lite.js`, desliga os efeitos contínuos; é do aparelho, fora do save) e o botão de resetar. **Estatísticas:** winrate, torneios, pacotes, Pokédex, sequência de defesas como Campeão Mundial (atual e recorde) e shinies resgatados.
 
 A aba **Conquistas** lista objetivos calculados a partir do save (coleção, batalhas, torneios, loja). Um aviso desce do topo quando uma conquista fecha.
 
@@ -637,7 +637,7 @@ A aba **Conquistas** lista objetivos calculados a partir do save (coleção, bat
 |---|---|---|---|---|---|---|---|
 | ×0,7 | ×0,8 | ×0,9 | ×1 | ×1,25 | ×1,5 | ×2 | ×3 |
 
-**Recompensa:** cada conquista tem uma dificuldade e paga essência ao ser feita: **Fácil 50, Médio 100, Difícil 300, Muito difícil 400** (151 conquistas, 29.750 no total). Só paga as feitas a partir da v1.11; as que o jogador já tinha não pagam. A tela agrupa por categoria ou por dificuldade.
+**Recompensa:** cada conquista tem uma dificuldade e paga essência ao ser feita: **Fácil 50, Médio 100, Difícil 300, Muito difícil 400** (152 conquistas, 30.150 no total). Só paga as feitas a partir da v1.11; as que o jogador já tinha não pagam. A tela agrupa por categoria ou por dificuldade.
 
 Grupos principais:
 - **Coleção:** espécies (25, metade, todas), cartas **raras ou lendárias** (10, 50, 100, todas), lendárias (1, 10, 50, 100, todas), carta de nível Ouro … Diamante (ou acima), e grupos de Pokémon em qualquer raridade: Iniciais (os 18 de Kanto e Johto), Eeveelutions (Eevee e as 5 evoluções), Mew e Mewtwo, Colecionador (pássaros lendários e Lugia), Torre Queimada (cães lendários e Ho-Oh), Verdadeiro Rocket (Ekans, Arbok, Koffing, Weezing e Meowth), Pataquada (Farfetch’d, Psyduck e Golduck), Jurassic Park (os fósseis e Aerodactyl), Faixa preta (Tyrogue e os Hitmon), Lendas de Kanto e Johto (os 11 lendários), Time clássico do Ash, Família Nido (as 6 espécies) e Berçário (os 8 bebês de Johto). Também aprimorar cartas com essência (1, 5, 10 e 50).

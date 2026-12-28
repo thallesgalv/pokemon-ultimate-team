@@ -70,3 +70,8 @@ body { position: fixed; inset: 0; }
 @keyframes sheet-bg{from{background-color:transparent}}
 @keyframes sheet-up{from{transform:translateY(100%)}}
 @media (prefers-reduced-motion:reduce){.sheet-bg,.sheet-bg>section{animation:none}}
+
+/* Modo leve (src/lite.js): sem os efeitos que rodam o tempo todo. As animações curtas, que mostram o que aconteceu, ficam. */
+html.lite :is(.card-shine,.shine,.cardfx-aura,.cardfx-glow,.cardfx-foil,.cardfx-zap){display:none}
+html.lite :is(.frame-tier,.frame-rare,.frame-leg)::before,html.lite :is(.glow,.glow-leg,.tease,.aura-bad,.tier-text,.shiny-new,.bar-fill){animation:none!important}
+html.lite :is(.tier-text,.shiny-new){background-position:0 0;filter:none!important}

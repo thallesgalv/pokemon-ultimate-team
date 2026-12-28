@@ -5,6 +5,7 @@
 // - Rara: + contorno animado na paleta do nível (classe frame-tier no span de moldura).
 // - Lendária: + brilho passando, glow e foil no fundo, aura pulsando e raios na borda.
 import React, { useRef } from 'react';
+import { isLite } from './lite.js';
 
 // Opacidade do fundo por raridade (comum, rara, lendária).
 const BASE_TINT = [0.2, 0.6, 1];
@@ -62,7 +63,7 @@ function Zap({ tier }) {
 // Camadas entre o fundo da carta e o conteúdo. r = raridade (0–2), tier = nível (1–8).
 export function CardFx({ r, tier, owned }) {
   if (r == null) return null;
-  const leg = r === 2 && owned !== false;
+  const leg = r === 2 && owned !== false && !isLite(); // no modo leve, só o vidro
   return (
     <>
       {leg ? <span className={'cardfx-aura ft' + tier} aria-hidden="true"></span> : null}

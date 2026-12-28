@@ -1414,7 +1414,12 @@ class Component extends DCLogic {
           type: TYPE_INFO[type][0], icon: TYPE_ICONS[type], color: TYPE_COLORS[type], close, empty: !list.length, ready: pick != null,
           list: list.map((d) => ({ id: d[0], name: d[1], on: pick === d[0], bx: -((d[0] - 1) % COLS) * 80, by: -Math.floor((d[0] - 1) / COLS) * 80, pick: () => this.setState({ shinyPick: d[0] }) })),
           note: pick != null ? 'O contador de ' + TYPE_INFO[type][0] + ' volta a 0.' : 'Escolha 1 Pokémon para ganhar a versão shiny.',
-          confirm: () => { if (pick != null && claimShiny(type, pick)) close(); }
+          confirm: () => {
+            if (pick == null || !claimShiny(type, pick)) return;
+            // mostra o shiny novo aberto na Pokédex
+            try { sessionStorage.setItem('put.openDex', JSON.stringify({ id: pick, rarity: rarityOf(DATA.find((d) => d[0] === pick)) })); } catch (e) { /* abre a Pokédex sem a carta */ }
+            window.location.hash = '#pokedex';
+          }
         };
       })(),
       battleOpen: !!this.state.battle, battle: this.battleVals(), toggleFast4: () => this.setMult(4)

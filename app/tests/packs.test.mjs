@@ -1,7 +1,7 @@
 // Pacotes: um por copa, preço de 10 vitórias (5 nas pontas), chances somando 100% e melhor classe = a da copa (da Esmeralda para cima).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PACKS } from '../src/packs.js';
+import { PACKS, bestTier, swipeReveals } from '../src/packs.js';
 import { CUPS } from '../src/league.js';
 
 const sum = (l) => Math.round(l.reduce((n, x) => n + x, 0) * 1000) / 1000;
@@ -17,5 +17,14 @@ test('um pacote por copa: 10 vitórias (Novato e Campeão, 5) e teto de classe',
     const best = Math.max(...Object.keys(p.odds));
     if (p.cup >= 4) assert.equal(best, p.cup, p.name);
     else assert.ok(best < 4, p.name + ' não dá Esmeralda');
+  });
+});
+
+test('deslizar revela as 3, menos as da melhor classe do pacote', () => {
+  PACKS.forEach((p) => {
+    const best = bestTier(p);
+    assert.deepEqual(swipeReveals(p, [1, 1, best - 1], [false, false, false]), [0, 1, 2]);
+    assert.deepEqual(swipeReveals(p, [1, 2, best], [true, false, false]), best > 2 ? [1] : []);
+    assert.deepEqual(swipeReveals(p, [best, best, best], [false, false, false]), []);
   });
 });

@@ -23,8 +23,8 @@ test('defesa do título: 1, 3, 5 e 10 seguidas', () => {
 
 test('total de conquistas e de essência igual ao do GAME_DESIGN.md', () => {
   const l = list({});
-  assert.equal(l.length, 151);
-  assert.equal(l.reduce((n, a) => n + ACH_LEVELS[a[6] || 0].essence, 0), 29750);
+  assert.equal(l.length, 152);
+  assert.equal(l.reduce((n, a) => n + ACH_LEVELS[a[6] || 0].essence, 0), 30150);
 });
 
 test('insígnia: basta vencer o líder na maior dificuldade dele, e cada uma tem sprite', () => {

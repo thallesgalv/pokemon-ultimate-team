@@ -3,6 +3,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import './global.css';
+import './lite.js'; // aplica o modo leve antes de desenhar
 import { preloadImages } from './preload.js';
 
 createRoot(document.getElementById('root')).render(<App />);

@@ -8,6 +8,14 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.3.0 — 2026-12-28
+
+- Modo leve, no fim da aba Perfil: desliga os brilhos, raios e contornos animados das cartas. Bom para celulares mais lentos ou para gastar menos bateria.
+- Na abertura de pacotes, deslize para o lado para revelar as 3 cartas de uma vez. Se sair uma carta da melhor classe do pacote, ela fica virada até você tocar nela.
+- Na Loja, os pacotes agora ficam numa fila só, que desliza para o lado.
+- Depois de resgatar um shiny no Líder de Ginásio, ele abre direto na Pokédex.
+- Nova conquista: Magnata dos pacotes, por abrir 10k pacotes.
+
 ## v2.2.0 — 2026-12-28
 
 - Resetar progresso agora abre uma janela de confirmação antes de apagar tudo.

@@ -191,7 +191,7 @@ export function achList(ctx) {
   [[1, 'O cinturão fica', M], [3, 'Aqui não, desafiante', D], [5, 'Dono do trono', X], [10, 'Lenda invicta', X]].forEach(([n, name, lvl]) =>
     add('Torneios', name, n === 1 ? 'Defenda o título de Campeão Mundial 1 vez' : 'Defenda o título de Campeão Mundial ' + n + ' vezes seguidas', st.bestDefenseStreak || 0, n, null, lvl));
 
-  [[10, 'Abridor de pacotes', E], [50, 'Freguês', E], [100, 'Viciado em pacotes', M], [500, 'Cliente fiel', D], [1000, 'Mil pacotes', D], [5000, 'Fábrica de cartas', X]].forEach(([n, name, lvl]) =>
+  [[10, 'Abridor de pacotes', E], [50, 'Freguês', E], [100, 'Viciado em pacotes', M], [500, 'Cliente fiel', D], [1000, 'Mil pacotes', D], [5000, 'Fábrica de cartas', X], [10000, 'Magnata dos pacotes', X]].forEach(([n, name, lvl]) =>
     add('Loja', name, 'Abra ' + fmtGold(n) + ' pacotes', packsAll, n, null, lvl));
   add('Loja', 'Cliente Mestre', 'Abra um pacote Mestre', st.packs[3], 1, null, M);
   [[500, E], [1000, E], [50000, M], [100000, M], [500000, D], [1e6, D], [1e7, D], [1e8, X], [5e8, X]].forEach(([n, lvl]) =>
