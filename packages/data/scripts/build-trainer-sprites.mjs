@@ -1,5 +1,5 @@
 // Sprites de batalha dos treinadores (HeartGold/SoulSilver; alguns, Diamond/Pearl ou FireRed/LeafGreen).
-// Uso: node scripts/build-trainer-sprites.mjs <pasta com <id>.gif ou <id>.png>
+// Uso: node scripts/build-trainer-sprites.mjs <pasta com <id>.gif ou <id>.png> [pasta de saída]
 // Origem: https://www.pokepedia.fr, categorias "Sprite personnage (…)" de cada jogo.
 // Saída: app/public/assets/trainer-sprites/<id>.webp, 88×88, com o desenho centralizado e no tamanho original dos pixels.
 // GIF e APNG saem animados. Para um treinador novo, some o id em app/src/trainer-sprites.js.
@@ -9,8 +9,8 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { crc32 } from "node:zlib";
 
-const OUT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "app", "public", "assets", "trainer-sprites");
-const SIZE = 88;
+const OUT = process.argv[3] || join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "app", "public", "assets", "trainer-sprites");
+const BASE = 88;
 const MIN_DELAY = 20; // ms; abaixo disso o navegador troca por 100
 
 const u32 = (n) => { const b = Buffer.alloc(4); b.writeUInt32BE(n); return b; };
@@ -54,7 +54,7 @@ async function framesOf(file) {
   const H = meta.pageHeight || meta.height, n = meta.pages || 1;
   let img = sharp(buf, { animated: true }).ensureAlpha().toColourspace("srgb");
   let W = meta.width, h = H;
-  if (H > SIZE) { h = SIZE; W = Math.round((meta.width * SIZE) / H); img = img.resize(W, h); } // só o Carvalho, que é maior
+  if (H > BASE + 16) { h = BASE; W = Math.round((meta.width * BASE) / H); img = img.resize(W, h); } // só o Carvalho, que é maior
   const raw = await img.raw().toBuffer();
   return Array.from({ length: n }, (_, i) => ({ px: raw.subarray(i * W * h * 4, (i + 1) * W * h * 4), W, H: h, delay: (meta.delay || [])[i] || 100 }));
 }
@@ -68,6 +68,7 @@ for (const f of (await readdir(src)).sort()) {
   // caixa que vale para todos os quadros: centraliza nos dois sentidos
   let x0 = W, x1 = -1, y0 = H, y1 = -1;
   frames.forEach(({ px }) => { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (px[(y * W + x) * 4 + 3]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } });
+  const SIZE = Math.max(BASE, x1 - x0 + 1, y1 - y0 + 1); // poucos passam de 88 (Elesa, Caitlin…)
   const dx = Math.round((SIZE - (x1 - x0 + 1)) / 2) - x0, dy = Math.round((SIZE - (y1 - y0 + 1)) / 2) - y0;
   const sheet = Buffer.alloc(SIZE * SIZE * 4 * frames.length);
   frames.forEach(({ px }, i) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) px.copy(sheet, ((i * SIZE + y + dy) * SIZE + x + dx) * 4, (y * W + x) * 4, (y * W + x) * 4 + 4); });

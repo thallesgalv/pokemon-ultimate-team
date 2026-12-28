@@ -12,5 +12,8 @@ test('cada sprite é de um treinador que existe, tem arquivo, e os animados têm
     assert.ok(TRAINER_CLASSES.some((c) => c.id === id), id);
     assert.equal(readFileSync(new URL(id + '.webp', dir)).includes('ANMF'), ANIMATED.includes(id), id);
   });
-  assert.equal(trainerSpriteOf('jessie_james'), null);
+  // sem sprite de propósito
+  assert.deepEqual(TRAINER_CLASSES.filter((c) => !trainerSpriteOf(c.id)).map((c) => c.id).sort(),
+    ['drake', 'harrison', 'rudy', 'vincent']);
+  assert.equal(trainerSpriteOf(null), null); // desafiante do Líder de Ginásio
 });

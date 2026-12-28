@@ -6,8 +6,12 @@ import { DATA } from './species-data.js';
 const FORMS = [
   { id: 10130, base: 130, name: 'Gyarados Vermelho', cell: 251 }, // só no time do Lance
   // 3ª geração, só no time do Harrison. Stats pela mesma conta das outras cartas (card-math.mjs), nível mínimo Ametista.
-  { id: 257, name: 'Blaziken', cell: 252, row: ['fire/fighting', 7, [[81, 94, 66, 76, 80, 7, 0], [91, 99, 76, 86, 88, 7, 0], [99, 99, 86, 96, 95, 8, 0]]] }
+  { id: 257, name: 'Blaziken', cell: 252, row: ['fire/fighting', 7, [[81, 94, 66, 76, 80, 7, 0], [91, 99, 76, 86, 88, 7, 0], [99, 99, 86, 96, 95, 8, 0]]] },
+  // só no time do Ash, no lugar do Pikachu comum quando a copa permite. Pikachu ajustado para nível mínimo Rubi (card-math.mjs).
+  { id: 10025, replaces: 25, name: 'Pikachu do Ash', cell: 253, row: ['electric', 6, [[57, 64, 59, 99, 70, 6, 0], [67, 74, 69, 99, 78, 6, 0], [77, 84, 79, 99, 85, 7, 0]]] }
 ];
+// { id da forma: id da espécie que ela substitui no time }
+export const REPLACES = Object.fromEntries(FORMS.filter((f) => f.replaces).map((f) => [f.id, f.replaces]));
 
 // mesma linha do DATA: [id, nome, tipos, classe, cartas, evolvesFrom]
 export const FOE_ONLY = FORMS.map((f) => {

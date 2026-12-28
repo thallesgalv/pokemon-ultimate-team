@@ -2,7 +2,7 @@
 // Compartilhado entre as telas: Batalhar monta os adversários; Conquistas e os toasts usam as copas
 // e em quais copas cada Líder de Ginásio aparece.
 import { DATA } from './species-data.js';
-import { FOE_ONLY } from './foe-only.js';
+import { FOE_ONLY, REPLACES } from './foe-only.js';
 
 const BY_ID = {};
 DATA.concat(FOE_ONLY).forEach((d) => { BY_ID[d[0]] = d; });
@@ -48,7 +48,7 @@ export const TRAINER_CLASSES = [
   { id: "skier", name: "Esquiadora", sprite: null, pokemon: [86, 87, 90, 91, 124, 131, 215, 220, 221, 225, 238] },
   { id: "channeler", name: "Médium", sprite: null, pokemon: [63, 64, 65, 79, 80, 92, 93, 94, 96, 97, 102, 103, 104, 105, 121, 122, 124, 177, 178, 198, 199, 200, 201, 202, 203] },
   { id: "gardener", name: "Jardineira", sprite: null, pokemon: [1, 2, 3, 43, 44, 45, 46, 47, 69, 70, 71, 102, 103, 114, 152, 153, 154, 182, 187, 188, 189, 191, 192] },
-  { id: "beast_tamer", name: "Domador de Feras", title: "", sprite: null, pokemon: [22, 78, 115, 127, 128, 203, 210, 216, 217, 232, 234] },
+  { id: "beast_tamer", name: "Domador", title: "", sprite: null, pokemon: [22, 78, 115, 127, 128, 203, 210, 216, 217, 232, 234] },
   { id: "farmer", name: "Fazendeiro", title: "", sprite: null, pokemon: [13, 14, 15, 43, 44, 45, 69, 70, 71, 77, 78, 83, 84, 85, 127, 128, 179, 180, 181, 182, 191, 192, 242] },
   { id: "brock", name: "Brock", title: "Líder", sprite: null, pokemon: [37, 38, 41, 42, 74, 75, 76, 95, 111, 112, 169, 185, 204, 205, 208] },
   { id: "misty", name: "Misty", title: "Líder", sprite: null, pokemon: [54, 55, 60, 61, 62, 116, 117, 118, 119, 120, 121, 130, 131, 134, 175, 176, 183, 184, 186, 222, 230] },
@@ -71,9 +71,11 @@ export const TRAINER_CLASSES = [
   { id: "lance", name: "Lance", title: "Elite 4", sprite: null, pokemon: [6, 117, 10130, 142, 148, 149, 230, 248] },
   { id: "will", name: "Will", title: "Elite 4", sprite: null, pokemon: [64, 65, 80, 103, 124, 178, 199] },
   { id: "karen", name: "Karen", title: "Elite 4", sprite: null, pokemon: [45, 78, 94, 197, 198, 215, 229, 248] },
-  { id: "ash", name: "Ash Ketchum", title: "", sprite: null, pokemon: [1, 4, 5, 6, 7, 10, 11, 12, 17, 18, 25, 56, 57, 89, 99, 128, 131, 143, 152, 153, 155, 158, 164, 214, 231, 246] },
+  // 10025 = Pikachu do Ash (foe-only.js), exclusivo dele
+  { id: "ash", name: "Ash Ketchum", title: "", sprite: null, pokemon: [1, 4, 5, 6, 7, 10, 11, 12, 17, 18, 25, 56, 57, 89, 99, 128, 131, 143, 152, 153, 155, 158, 164, 214, 231, 246, 10025] },
   { id: "gary", name: "Gary Carvalho", title: "", sprite: null, pokemon: [9, 22, 31, 34, 59, 65, 76, 85, 126, 197, 212, 227, 229] },
   { id: "oak", name: "Professor Carvalho", title: "", sprite: null, pokemon: [1, 4, 7, 16, 19, 25, 133, 152, 155, 158, 161, 163] },
+  { id: "tracey", name: "Tracey", title: "", sprite: null, pokemon: [1, 48, 49, 85, 123, 161, 162, 179, 180, 181, 183, 213, 218, 219, 235] },
   { id: "jessie_james", name: "Jessie & James", title: "", sprite: null, pokemon: [23, 24, 52, 71, 108, 109, 110, 202] },
   { id: "raymond", name: "Raymond", title: "", sprite: null, pokemon: [49, 68, 76, 96, 127, 232] },
   { id: "corey", name: "Corey", title: "", sprite: null, pokemon: [3, 18, 28, 106, 111, 123] },
@@ -101,7 +103,9 @@ export const TRAINER_CLASSES = [
 export function classPool(cls, cap) {
   const pool = [];
   cls.pokemon.forEach((id) => { const d = BY_ID[id]; if (d) d[4].forEach((c, r) => { if (c[5] <= cap) pool.push({ id, rarity: r, ovr: c[4] }); }); });
-  return pool;
+  // forma especial disponível: a espécie normal sai (o Ash não leva dois Pikachu)
+  const out = pool.map((k) => REPLACES[k.id]).filter(Boolean);
+  return out.length ? pool.filter((k) => !out.includes(k.id)) : pool;
 }
 const avgOf = (list) => list.reduce((n, x) => n + x, 0) / list.length;
 

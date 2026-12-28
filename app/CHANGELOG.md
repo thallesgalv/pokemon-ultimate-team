@@ -8,6 +8,34 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.0.0 — 2026-12-28
+
+- A tela Conquistas agora se chama Perfil e tem 3 abas: Perfil (nível de treinador, sorte, insígnias e Favoritos), Conquistas e Estatísticas.
+- Favoritos: os 6 Pokémon que você mais usou em batalha. A contagem começa nesta versão.
+- Estatísticas novas: sequência como Campeão Mundial, com o seu recorde, e quantos shinies você resgatou.
+- Novo modo na Batalha: Líder de Ginásio, logo acima de Campeão Mundial. Libera quando você vence a Copa Diamante. Monte um time com 6 Pokémon que compartilham um tipo e receba desafiantes. Cada desafio sorteia um OVR máximo para o seu time, e o desafiante é secreto, tem OVR um pouco abaixo do limite e traz pelo menos 2 Pokémon com vantagem contra o seu tipo. Na hora de escolher as cartas, aparecem só as que têm OVR até 10 pontos acima ou abaixo do limite (toque em Todas para ver o resto). É grátis, rende 5kk de moedas e 20 de essência por vitória, e perder não tira o título de Campeão Mundial.
+- Pokémon shiny: no Líder de Ginásio, cada vitória soma 1 no círculo em volta do tipo do seu time. Com 100, toque em Resgatar shiny e escolha um Pokémon seu daquele tipo; o contador do tipo volta a 0. Na Pokédex, o botão Usar shiny liga e desliga o visual e o nome shiny dele.
+- As imagens carregam ao abrir o jogo e ficam guardadas no aparelho: as cartas não piscam mais sem foto.
+- Loja com 8 pacotes, um para cada copa. Os novos são Aspirante (50), Veterano (5k), Elite (500k) e Campeão (25kk). Cada pacote custa 10 vitórias da copa dele (5 no Novato e no Campeão) e tem a cor dela.
+- Chances novas nos pacotes: da Copa Esmeralda para cima, a melhor classe que pode sair é a da copa do pacote. Desafiante vai até Ouro, Veterano até Esmeralda, Líder até Safira, Elite até Rubi, Mestre até Ametista e Campeão até Diamante. Diamante agora só sai no Campeão, com 0,1% por carta.
+- Raras e lendárias nos pacotes: Mestre e Campeão têm as melhores chances. Líder e Elite dão lendária com menos frequência, e do Veterano para baixo ela não sai.
+- O nível de treinador agora dá sorte nos pacotes: ele muda a chance da melhor classe de cada pacote, de ×0,7 no Bronze a ×3 no Diamante. No Esmeralda é ×1. A sorte aparece no Perfil e na Loja, onde tem a cor e o brilho do seu nível, e não cai se o seu nível baixar.
+- O nível de treinador Diamante agora pede 95% das conquistas, e não mais 100%. Os outros níveis também ficaram um pouco mais perto.
+- Seu treinador agora tem sprite. Você começa com o Red; toque nele no Perfil para escolher entre 164 sprites da 4ª e da 5ª geração, 80 deles animados.
+- A batalha mostra os sprites dos dois treinadores acima das Pokébolas.
+- O Domador de Feras agora se chama Domador e tem um sprite com chicote. O Careca ganhou um sprite animado. Jessie & James, Jake, Raymond e Richie, que não tinham sprite, agora têm.
+- Novo adversário: Tracey, com 15 Pokémon, como Marill, Scyther, Venomoth e Ampharos. Aparece da Copa Bronze à Ametista.
+- Três conquistas novas: Ilhas Laranja (vencer Tracey, Drake e Rudy), Ash e seus amigos (vencer Ash, Misty, Brock, Tracey e Professor Carvalho) e Equipe Rocket (vencer Jessie & James e Giovanni), cada treinador na maior dificuldade dele.
+- Conquistas do modo Líder de Ginásio: vença 1, 5, 50 e 100 desafios, e obtenha 1 Pokémon shiny.
+- Quatro conquistas novas "À moda": Lorelei, Bruno, Agatha e Lance. Vença com o time de 6 Pokémon da descrição, na Copa Ametista ou acima.
+- Conquista nova Elite 4: Johto: vença Will, Koga, Bruno e Karen, cada um na maior dificuldade dele. A Planalto Indigo agora se chama Elite 4: Kanto; quem já fez continua com ela.
+- Ash Ketchum e o Professor Carvalho têm sprites novos: o Ash deixou de usar o do Red.
+- Mais 15 treinadores com sprite animado, como Lorelei, Agatha, Pescador, Montanhista, Nadador, Cientista e Pivete.
+- Ash Ketchum agora pode usar o Pikachu do Ash, com o boné dele. É uma carta de nível Rubi ou acima que só ele tem: não sai em pacotes nem aparece na Pokédex.
+- Insígnias no Perfil: as 8 de Kanto e as 8 de Johto, em pixel art colorida. As que faltam aparecem como silhueta.
+- As conquistas de insígnia agora pedem vencer o líder só na maior dificuldade dele, e não mais em todas as copas onde ele aparece.
+- As conquistas LHPC, CAP e Ilha do Mewtwo agora pedem vencer cada treinador na maior dificuldade dele: a Copa Diamante, ou a Ametista no caso do Corey e do Raymond. A Ilha do Mewtwo agora inclui o Raymond.
+
 ## v1.13.0 — 2026-12-27
 
 - Novo status: Campeão Mundial. Vença a Copa Diamante para conquistar. Enquanto for campeão, cada vitória na Copa Diamante rende 50 de essência além das moedas. Perdeu uma batalha em qualquer copa, perdeu o status: só outro título da Copa Diamante devolve. Quem já venceu a Copa Diamante começa como campeão.

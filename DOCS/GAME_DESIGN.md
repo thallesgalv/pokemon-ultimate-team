@@ -91,7 +91,7 @@ Uma barra de navegação inferior com 5 abas, que cabem no polegar:
 | 🛒 **Loja** | Pacotes à venda e a tela de abertura animada |
 | 🧩 **Meu Time** | Montar o time (6 posições, arrastar para ordenar) e acessar a **Coleção** (todas as cartas, com filtros de tipo, nível e raridade) |
 | 📖 **Pokédex** | Os 251 Pokémon, uma carta por espécie, com o upgrade de raridade com Essência |
-| 🏆 **Conquistas** | Nível de treinador, estatísticas e a lista de conquistas (9.4) |
+| 👤 **Perfil** | 3 abas: Perfil (nível de treinador, insígnias e favoritos), Conquistas e Estatísticas (9.4) |
 
 Diretrizes de UI:
 - As cartas aparecem em **grade de 3 colunas** no celular e mais colunas no desktop. Tocar abre a carta em tela cheia.
@@ -377,20 +377,24 @@ Regras da carta de escolha:
 
 ### 6.2 Tipos de pacote e preços 🎚️
 
-Os preços crescem **×100 de um pacote para o próximo**, e as recompensas dos treinadores crescem **×10 por tier** (seção 10). Cada pacote corresponde a 2 tiers de treinador:
+São **8 pacotes, um por copa** (`app/src/packs.js`). Cada um custa **10 vitórias** da copa dele, então os preços crescem ×10, como os prêmios. As pontas, Novato e Campeão, custam 5. Uma campanha perfeita (18 vitórias em moedas, menos 2 de inscrição) paga cerca de 1,6 pacote da própria copa. Uma carta de classe Diamante custa em média 8,3b no Campeão, sem contar a carta de escolha.
 
-| Pacote | Preço (gold) | Farm típico |
+| Pacote | Preço (gold) | Copa |
 |---|---|---|
-| Pacote Novato | **5** | 5 vitórias contra treinadores **bronze** |
-| Pacote Desafiante | **500** | 50 vitórias **prata** ou 5 vitórias **ouro** |
-| Pacote Líder | **50.000** | 50 vitórias **esmeralda** ou 5 vitórias **safira** |
-| Pacote Mestre | **5.000.000** | 50 vitórias **rubi** ou 5 vitórias **ametista** |
+| Novato | **5** | Bronze |
+| Aspirante | **50** | Prata |
+| Desafiante | **500** | Ouro |
+| Veterano | **5.000** | Esmeralda |
+| Líder | **50.000** | Safira |
+| Elite | **500.000** | Rubi |
+| Mestre | **5.000.000** | Ametista |
+| Campeão | **25.000.000** | Diamante |
 
 Nenhum pacote tem garantia de classe mínima: um pacote caro pode vir todo de classes baixas.
 
 A escala é exponencial, como num *idle game*:
 - **Dá para farmar em qualquer tier já liberado**, mas subir de tier vale muito a pena: cada tier paga 10× o anterior.
-- O pacote de cima sempre "assusta" no começo (500 parece impossível quando cada vitória vale 1) e fica barato depois que o jogador sobe 2 tiers. Isso dá sensação clara de progressão.
+- O pacote de cima sempre "assusta" no começo (500 parece impossível quando cada vitória vale 1) e fica barato depois que o jogador sobe de copa: custa 1 vitória da copa seguinte. Isso dá sensação clara de progressão.
 - Os pacotes baratos continuam úteis no final do jogo, como fonte de **cópias** (pré-evoluções dos favoritos) **e Essência** para os upgrades de raridade.
 
 Os números ficam grandes. A interface usa a notação curta dos jogos: **k** para mil, **kk** para milhão e **b** para bilhão (1,2k · 5kk · 2,5b), e no banco o gold é um `bigint`.
@@ -399,16 +403,18 @@ Os números ficam grandes. A interface usa a notação curta dos jogos: **k** pa
 
 O pacote sorteia a **classe** da espécie (o grupo dela nos pacotes, seção 4.2). O nível que a carta mostra depende do OVR, e portanto da raridade: um Charmander (classe bronze) comum é bronze (26), e um raro já é prata (36).
 
-| Classe | Novato | Desafiante | Líder | Mestre |
-|---|---|---|---|---|
-| Bronze | 88% | 80% | 40% | 20% |
-| Prata | 10% | 16% | 35% | 28,3% |
-| Ouro | 2% | 3% | 15% | 30% |
-| Esmeralda | — | 1% | 7,5% | 12% |
-| Safira | — | — | 2% | 8% |
-| Rubi | — | — | 0,5% | 1% |
-| Ametista | — | — | — | 0,5% |
-| Diamante | — | — | — | 0,2% |
+Da Copa Esmeralda para cima, a melhor **classe** do pacote é a da copa dele. Uma carta rara ou lendária ainda pode mostrar um nível acima, porque o nível sai do OVR.
+
+| Classe | Novato | Aspirante | Desafiante | Veterano | Líder | Elite | Mestre | Campeão |
+|---|---|---|---|---|---|---|---|---|
+| Bronze | 88% | 84% | 80% | 60% | 40% | 33% | 26% | 15,6% |
+| Prata | 10% | 13,5% | 16% | 26% | 35% | 33% | 31% | 28,3% |
+| Ouro | 2% | 2,5% | 4% | 12% | 16,5% | 19,5% | 25% | 30% |
+| Esmeralda | — | — | — | 2% | 7,5% | 9% | 10,5% | 12% |
+| Safira | — | — | — | — | 1% | 5% | 6,5% | 8% |
+| Rubi | — | — | — | — | — | 0,5% | 0,75% | 3,5% |
+| Ametista | — | — | — | — | — | — | 0,25% | 2,5% |
+| Diamante | — | — | — | — | — | — | — | 0,1% |
 
 ### 6.4 Probabilidade de raridade 🎚️
 
@@ -419,20 +425,22 @@ Chance **por carta** (comum / rara / lendária):
 | Pacote | Cartas 1–3 | Cada opção da carta de escolha |
 |---|---|---|
 | Novato | 100 / 0 / 0 | 100 / 0 / 0 |
-| Desafiante | 100 / 0 / 0 | 98,3 / 1,7 / 0 |
-| Líder | 99 / 1 / 0 | 99,5 / 0,33 / 0,17 |
-| Mestre | 99 / 1 / 0 | 99,5 / 0,33 / 0,17 |
+| Aspirante | 100 / 0 / 0 | 99,2 / 0,8 / 0 |
+| Desafiante e Veterano | 100 / 0 / 0 | 98,3 / 1,7 / 0 |
+| Líder e Elite | 99,5 / 0,5 / 0 | 98,9 / 1 / 0,1 |
+| Mestre e Campeão | 99 / 1 / 0 | 99,5 / 0,33 / 0,17 |
 
 O que isso dá **por pacote** (pelo menos uma em 3 cartas, `1 − (1 − p)³`):
 
 | Pacote | Rara nas cartas 1–3 | Rara entre as opções | Lendária entre as opções |
 |---|---|---|---|
 | Novato | 0% | 0% | 0% |
-| Desafiante | 0% | 5% | 0% |
-| Líder | 3% | 1% | 0,5% |
-| Mestre | 3% | 1% | 0,5% |
+| Aspirante | 0% | 2,4% | 0% |
+| Desafiante e Veterano | 0% | 5% | 0% |
+| Líder e Elite | 1,5% | 3% | 0,3% |
+| Mestre e Campeão | 3% | 1% | 0,5% |
 
-Lendária só sai como **opção da carta de escolha**, nos pacotes Líder e Mestre, e só entra na coleção se o jogador escolher essa opção. Líder e Mestre têm as mesmas chances de raridade: o que muda entre eles é a classe (6.3).
+Lendária só sai como **opção da carta de escolha**, do Líder para cima, e só entra na coleção se o jogador escolher essa opção. As chances de raridade andam em pares de pacotes: dentro do par, o que muda é a classe (6.3).
 
 **Proteção contra azar** (*pity timer*) ❓: **não está no jogo**. Fica como ideia, se a lendária ficar rara demais na prática.
 
@@ -607,23 +615,38 @@ Os prêmios seguem a mesma escala da batalha rápida: **2× a recompensa do tier
 
 ### 9.4 Conquistas e nível de treinador
 
+A tela **Perfil** (`screens/conquistas.jsx`, `#perfil`) tem 3 abas. **Perfil:** nível de treinador, sorte, insígnias, **Favoritos** (os 6 Pokémon com mais batalhas, contadas em `stats.used`) e o botão de resetar. **Estatísticas:** winrate, torneios, pacotes, Pokédex, sequência de defesas como Campeão Mundial (atual e recorde) e shinies resgatados.
+
 A aba **Conquistas** lista objetivos calculados a partir do save (coleção, batalhas, torneios, loja). Um aviso desce do topo quando uma conquista fecha.
 
 **Campeão Mundial:** vencer a Copa Diamante dá o status. Enquanto durar, cada vitória **na Copa Diamante** rende **+50 de essência** 🎚️ além das moedas (a partir da batalha seguinte ao título). Nas outras não rende: um time forte vence 99,9% das batalhas na Copa Rubi, e viraria farm sem risco. Perder qualquer batalha, em qualquer copa, tira o status, e só outro título da Copa Diamante devolve.
 
 **Defesa do título:** só para o Campeão Mundial, abaixo da Copa Diamante. Sem inscrição, sem limite de batalhas (1 de energia cada), **10kk por vitória** 🎚️ mais o bônus normal de vitória e os +50 de essência. O desafiante é sorteado ao confirmar, entre os da Copa Diamante com OVR 80+ 🎚️, e é secreto: a antessala não mostra nome, tipos nem OVR, e o seletor de cartas fica sem filtro e sem aviso de vantagem. Perder tira o título. Não conta para as insígnias, que pedem vitória nas copas.
 
-**Nível de treinador:** a porcentagem de conquistas feitas define um nível com as cores das cartas. Bronze até Ametista dividem 0–99% em **7 faixas iguais** (~14,3% cada); **Diamante só com 100%**. O nome do nível aparece com um brilho animado na cor dele, e os 8 símbolos embaixo da barra ficam acesos até o nível atual. Como é uma porcentagem, adicionar conquistas novas ao jogo pode baixar o nível de quem já jogou.
+**Líder de Ginásio:** entre a Copa Diamante e a defesa do título. Libera ao vencer a Copa Diamante e não fecha mais. Sem inscrição, sem limite de batalhas (1 de energia cada), **5kk e 20 de essência por vitória** 🎚️ mais o bônus normal. Os 6 Pokémon do jogador precisam **compartilhar um tipo**, e cada desafio sorteia um **OVR máximo** (40 a 95 🎚️, dentro do que a coleção do jogador permite montar com um tipo só). O OVR sorteado fica salvo e só muda depois de uma batalha. O seletor de cartas mostra por padrão só as com OVR a até 10 🎚️ do limite. O desafiante é secreto e tem time aleatório com OVR abaixo do sorteado (3 pontos até 69, 5 de 70 a 79, 7 de 80 a 82 e 9 de 83 para cima 🎚️, para o jogador vencer 42% ou mais em cada faixa), com **pelo menos 2 dos 6** com vantagem contra o tipo do ginásio. Perder não tira o título de Campeão Mundial, e vencer não conta para insígnias nem para conquistas que pedem uma copa mínima. Regras em `app/src/gym.js`.
 
-**Recompensa:** cada conquista tem uma dificuldade e paga essência ao ser feita: **Fácil 50, Médio 100, Difícil 300, Muito difícil 400** (138 conquistas, 26.800 no total). Só paga as feitas a partir da v1.11; as que o jogador já tinha não pagam. A tela agrupa por categoria ou por dificuldade.
+**Shiny:** cada vitória no Líder de Ginásio soma 1 no contador do tipo compartilhado pelo time (nos dois, se forem dois tipos), até **100** 🎚️. O contador é o círculo em volta do ícone do tipo na antessala. Com 100, o jogador resgata o shiny de um Pokémon daquele tipo que ele tem, e o contador do tipo volta a 0. É só visual: retrato shiny do Mystery Dungeon e nome "Shiny …" nas cartas do jogador, com liga/desliga na Pokédex. Vale para a espécie em qualquer raridade; os adversários nunca aparecem shiny. Regras em `app/src/shiny.js`; retratos em `sprites-shiny.png` (`build-sprites.mjs --shiny`).
+
+**Nível de treinador:** a porcentagem de conquistas feitas define um nível com as cores das cartas. **Diamante pede 95%** 🎚️, e Bronze até Ametista dividem o resto em **7 faixas iguais** (~13,6% cada). O nome do nível aparece com um brilho animado na cor dele, e os 8 símbolos embaixo da barra ficam acesos até o nível atual. Como é uma porcentagem, adicionar conquistas novas ao jogo pode baixar o nível de quem já jogou.
+
+**Sprite do treinador:** o jogador começa com o Red e troca tocando no sprite, no cartão do nível (164 opções da 4ª e da 5ª geração: protagonistas, rivais, parceiros e classes, só sprites de uma pessoa, sem líderes, Elite 4, campeões nem chefes; `app/src/avatars.js`, geradas por `build-avatars.mjs`). Fica em `avatar` no save. Na batalha, os sprites dos dois treinadores aparecem acima das Pokébolas; os 4 adversários sem sprite e o desafiante do Líder de Ginásio não mostram nada.
+
+**Sorte nos pacotes:** o nível multiplica a chance da **melhor classe** de cada pacote (tabela 6.3), e a diferença sai do Bronze ou volta para ele. A tabela 6.3 é a do nível Esmeralda. Vale o **maior nível já alcançado** (`trainerBest` no save), então conquistas novas não tiram a sorte de ninguém. A Loja mostra as chances já com a sorte. Regras em `app/src/luck.js`.
+
+| Bronze | Prata | Ouro | Esmeralda | Safira | Rubi | Ametista | Diamante |
+|---|---|---|---|---|---|---|---|
+| ×0,7 | ×0,8 | ×0,9 | ×1 | ×1,25 | ×1,5 | ×2 | ×3 |
+
+**Recompensa:** cada conquista tem uma dificuldade e paga essência ao ser feita: **Fácil 50, Médio 100, Difícil 300, Muito difícil 400** (151 conquistas, 29.550 no total). Só paga as feitas a partir da v1.11; as que o jogador já tinha não pagam. A tela agrupa por categoria ou por dificuldade.
 
 Grupos principais:
 - **Coleção:** espécies (25, metade, todas), cartas **raras ou lendárias** (10, 50, 100, todas), lendárias (1, 10, 50, 100, todas), carta de nível Ouro … Diamante (ou acima), e grupos de Pokémon em qualquer raridade: Iniciais (os 18 de Kanto e Johto), Eeveelutions (Eevee e as 5 evoluções), Mew e Mewtwo, Colecionador (pássaros lendários e Lugia), Torre Queimada (cães lendários e Ho-Oh), Verdadeiro Rocket (Ekans, Arbok, Koffing, Weezing e Meowth), Pataquada (Farfetch’d, Psyduck e Golduck), Jurassic Park (os fósseis e Aerodactyl), Faixa preta (Tyrogue e os Hitmon), Lendas de Kanto e Johto (os 11 lendários), Time clássico do Ash, Família Nido (as 6 espécies) e Berçário (os 8 bebês de Johto). Também aprimorar cartas com essência (1, 5, 10 e 50).
 - **Pokédex regional:** metade e todas de Kanto e de Johto.
-- **Batalha:** vitórias, sequências, vitória sem perder ninguém, e turmas de treinadores em qualquer copa: **LHPC** (Careca, Borracha, Mureta, Potro, Jake e Garra), **Ilha do Mewtwo** (Neesha, Fergus e Corey) e **CAP** (Careca, Caioshow e Luquinhas); **Por um fio** (vencer com 1 de pé), **Davi contra Golias** (vencer um time com OVR 5+ acima), **Carecofobia** (vencer o Careca 10 vezes), **Ash Ketchum** (perder 10 finais) e **Batalha do século** (derrubar um Metapod com um Metapod).
-- **À moda:** vencer com um time fixo de 6 Pokémon ligado a um treinador (Careca, Borracha, Potro, Garra, Jake, Caioshow, Luquinhas, Mureta, Neesha, Fergus e Corey), na Copa Ametista ou acima. Os 6 aparecem na descrição. **Eu escolho você!** é o time clássico do Ash, a partir da Copa Ouro.
+- **Batalha:** vitórias, sequências, vitória sem perder ninguém, e turmas de treinadores: **LHPC** (Careca, Borracha, Mureta, Potro, Jake e Garra), **CAP** (Careca, Caioshow e Luquinhas), **Ilha do Mewtwo** (Neesha, Fergus, Corey e Raymond), **Ilhas Laranja** (Tracey, Drake e Rudy), **Ash e seus amigos** (Ash, Misty, Brock, Tracey e Professor Carvalho) e **Equipe Rocket** (Jessie & James e Giovanni), cada um na maior dificuldade dele; **Por um fio** (vencer com 1 de pé), **Davi contra Golias** (vencer um time com OVR 5+ acima), **Carecofobia** (vencer o Careca 10 vezes), **Ash Ketchum** (perder 10 finais) e **Batalha do século** (derrubar um Metapod com um Metapod).
+- **À moda:** vencer com um time fixo de 6 Pokémon ligado a um treinador (Careca, Borracha, Potro, Garra, Jake, Caioshow, Luquinhas, Mureta, Neesha, Fergus, Corey, Lorelei, Bruno, Agatha e Lance), na Copa Ametista ou acima. Os 6 aparecem na descrição. **Eu escolho você!** é o time clássico do Ash, a partir da Copa Ouro.
 - **Um tipo só / Um nível só:** vencer com os 6 do mesmo tipo (na Copa Rubi ou acima) ou da mesma cor de carta.
-- **Líderes de Ginásio:** cada líder em todas as copas onde aparece, e **Ginásios de Kanto**, **Ginásios de Johto** e **Planalto Indigo** (Lorelei, Bruno, Agatha e Lance): todos vencidos na **maior dificuldade** de cada um, isto é, a copa mais alta em que o treinador pode aparecer (quase sempre a Copa Diamante; a Whitney vai só até a Copa Ametista).
+- **Seu ginásio:** 1, 5, 50 e 100 desafios vencidos no modo Líder de Ginásio (`stats.gymWins`), e obter 1 shiny.
+- **Líderes de Ginásio:** a insígnia de cada líder, vencendo-o na maior dificuldade dele (as 16 aparecem no resumo da tela, em silhueta até serem ganhas), e **Ginásios de Kanto**, **Ginásios de Johto**, **Elite 4: Kanto** (Lorelei, Bruno, Agatha e Lance) e **Elite 4: Johto** (Will, Koga, Bruno e Karen): todos vencidos na **maior dificuldade** de cada um, isto é, a copa mais alta em que o treinador pode aparecer (quase sempre a Copa Diamante; a Whitney vai só até a Copa Ametista).
 - **Torneios:** vencer cada copa e defender o título de Campeão Mundial: **O cinturão fica** (1 vez), **Aqui não, desafiante** (3 seguidas), **Dono do trono** (5) e **Lenda invicta** (10). Qualquer derrota zera a sequência.
 - **Loja** (pacotes abertos até 5k, moedas acumuladas até 500kk).
 
@@ -635,7 +658,7 @@ O jogo guarda, por treinador, quantas vezes e em quais copas ele foi vencido (`t
 
 ### 10.1 Escala de recompensas 🎚️
 
-A economia é **exponencial**: as recompensas crescem ×10 por tier de treinador e os pacotes crescem ×100 (ver 6.2).
+A economia é **exponencial**: as recompensas crescem ×10 por tier de treinador e os pacotes também (ver 6.2).
 
 | Tier do treinador | Vitória na batalha rápida | Derrota |
 |---|---|---|
@@ -773,7 +796,7 @@ pokemon-ultimate-team/
 | 6 | **Habilidades passivas** por espécie (ex.: "+10% de dano quando o HP está baixo"), para dar personalidade sem voltar aos golpes | Fase 6, se o jogo ficar raso demais |
 | 7 | **Nomes e tema dos torneios** | "Copa <Nível>", de Bronze a Diamante (originais) |
 | 8 | **Probabilidades e preços dos pacotes** | Valores 🎚️ deste documento, ajustados pelos logs |
-| 8b | **Quantos pacotes?** Hoje são 4 (cada um cobre 2 tiers de treinador, preço ×100). A alternativa é ter 8 pacotes, um por tier, com preço ×10 | 4 pacotes: menos opções na loja e cada compra pesa mais |
+| 8b | ~~Quantos pacotes?~~ | **Decidido:** 8, um por copa, preço ×10 (6.2) |
 | 8c | **Pity timer** (lendária garantida a cada 20 pacotes) | Não implementado. As chances de raridade ficaram baixas de propósito (6.4); reavaliar se a lendária ficar rara demais |
 | 9 | **Arte das cartas**: sprites oficiais (PokéAPI) ou arte própria | Sprites oficiais, aceitáveis **só porque o jogo é privado entre amigos**. Não publicar abertamente nem monetizar, porque Pokémon é marca registrada da Nintendo/Game Freak/The Pokémon Company |
 | 10 | **Limite diário de batalhas ou energia?** | Não no MVP. Avaliar se a economia inflar |

@@ -48,3 +48,12 @@ test('Gyarados Vermelho: só no time do Lance e fora da coleção', () => {
   assert.deepEqual(users, ['lance']);
   assert.ok(!DATA.some((d) => d[0] === 10130)); // pacotes, Pokédex e conquistas só usam o DATA
 });
+
+test('Pikachu do Ash: só no time do Ash, nível mínimo Rubi, fora da coleção e nunca junto do Pikachu comum', () => {
+  assert.deepEqual(league.TRAINER_CLASSES.filter((c) => c.pokemon.includes(10025)).map((c) => c.id), ['ash']);
+  assert.ok(!DATA.some((d) => d[0] === 10025 || d[1] === 'Pikachu do Ash'));
+  assert.equal(BY_ID[10025][4][0][5], 6);
+  const ash = league.TRAINER_CLASSES.find((c) => c.id === 'ash');
+  const has = (cap, id) => league.classPool(ash, cap).some((k) => k.id === id);
+  assert.deepEqual([has(5, 25), has(5, 10025), has(6, 25), has(6, 10025)], [true, false, false, true]);
+});

@@ -8,6 +8,17 @@ acessível dentro do jogo enquanto esses sprites forem usados.
 Os sprites de corpo inteiro dos treinadores são de Pokémon HeartGold/SoulSilver, Diamond/Pearl e FireRed/LeafGreen
 (Nintendo, Creatures, Game Freak), obtidos na [Poképédia](https://www.pokepedia.fr).
 
+As insígnias de Kanto e Johto vêm do criador de cartões de treinador do
+[PokéCharms](https://www.pokecharms.com/trainercards/legacy).
+
+Os sprites de treinadores (os dos adversários e os que o jogador escolhe em Conquistas) são dos jogos originais (Nintendo, Creatures Inc., GAME FREAK) e vieram da
+[Poképédia](https://www.pokepedia.fr). A lista com o endereço de cada um está em `scripts/avatar-list.json`.
+
+O sprite de Jessie & James é arte de fã de **@Pixelheim** (DeviantArt e Instagram). O do Richie é de
+**[saef1234](https://www.deviantart.com/saef1234/art/Pokemon-Ritchie-sprite-sheet-184762698)** (DeviantArt). Os da Agatha e da Lorelei (animados, DeviantArt, ids `dakjwdn` e `dmp00lh`) e o do
+Ash também são artes de fã, de autores ainda não identificados. Ash:
+(https://pbs.twimg.com/media/FaIjJ0zXEAgenEX?format=png). O do Tracey (DeviantArt, id `d3flze6`) também é arte de fã sem autor identificado. O do Professor Carvalho veio do [Pokémon Showdown](https://play.pokemonshowdown.com/sprites/trainers/).
+
 Pokémon é marca registrada da Nintendo, Game Freak e The Pokémon Company.
 
 | # | Pokémon | Retrato | Sprite |
@@ -37,6 +48,7 @@ Pokémon é marca registrada da Nintendo, Game Freak e The Pokémon Company.
 | 23 | Ekans | CHUNSOFT, Fearless-Quit, TawnySoup | CHUNSOFT, Emmuffin |
 | 24 | Arbok | CHUNSOFT, Emmuffin | CHUNSOFT |
 | 25 | Pikachu | CHUNSOFT | CHUNSOFT |
+| 25 | Pikachu do Ash (boné original) | Emmuffin | — |
 | 26 | Raichu | CHUNSOFT, G〜 | CHUNSOFT, Grimlin, Top_Kec |
 | 27 | Sandshrew | CHUNSOFT, Vex, ShyStarryRain | CHUNSOFT, Emboarger, 3P1C |
 | 28 | Sandslash | CHUNSOFT, XModxGodX, Okami | CHUNSOFT, Emmuffin |

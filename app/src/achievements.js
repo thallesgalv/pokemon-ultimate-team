@@ -1,9 +1,10 @@
 // Lista de conquistas: uma só fonte para a tela Conquistas e para os toasts de todas as telas.
 // Cada conquista: [grupo, nome, descrição, valor atual, meta, tipo (ícone opcional), dificuldade (0–3)].
 // A dificuldade define a essência que a conquista paga ao ser feita (ACH_LEVELS).
-// O nome é a chave salva em save.achSeen: renomear uma conquista faz o toast dela aparecer de novo.
+// O nome é a chave salva em save.achSeen: ao renomear uma conquista, troque o nome também em RENAMED (migrate.js).
 import { DATA, KANTO } from './species-data.js';
 import { CUPS, LEADERS, TOP_CUP } from './league.js';
+import { shinyCount } from './shiny.js';
 
 // Dificuldades: Fácil 50, Médio 100, Difícil 300, Muito difícil 400 de essência.
 export const ACH_LEVELS = [
@@ -29,6 +30,10 @@ export const STYLE_TEAMS = [
   ['neesha', 'À moda Neesha', [9, 38, 40, 45, 78, 87]],
   ['fergus', 'À moda Fergus', [31, 55, 73, 117, 130, 134]],
   ['corey', 'À moda Corey', [3, 18, 28, 106, 111, 123]],
+  ['lorelei', 'À moda Lorelei', [80, 87, 91, 124, 131, 134]],
+  ['bruno', 'À moda Bruno', [68, 95, 106, 107, 208, 237]],
+  ['agatha', 'À moda Agatha', [24, 42, 93, 94, 105, 110]],
+  ['lance', 'À moda Lance', [6, 130, 142, 148, 149, 230]],
   ['ash_classic', 'Eu escolho você!', [25, 12, 17, 4, 1, 7], 2] // time clássico do Ash, da Copa Ouro para cima
 ];
 export const styleMinCup = (t) => (t[3] ?? STYLE_MIN_CUP);
@@ -38,6 +43,21 @@ export const MONO_MIN_CUP = 5;
 const TIER_NAMES = ['Bronze', 'Prata', 'Ouro', 'Esmeralda', 'Safira', 'Rubi', 'Ametista', 'Diamante'];
 const JOHTO = DATA.length - KANTO;
 const shortCup = (c) => c.name.replace(/^Copa /, '');
+
+// Insígnias: líder → nome (também é o nome da conquista). Sprites em app/public/assets/badges/<líder>.png.
+export const BADGES = {
+  brock: 'Insígnia da Rocha', misty: 'Insígnia da Cascata', lt_surge: 'Insígnia do Trovão', erika: 'Insígnia do Arco-Íris',
+  koga: 'Insígnia da Alma', sabrina: 'Insígnia do Pântano', blaine: 'Insígnia do Vulcão', giovanni: 'Insígnia da Terra',
+  falkner: 'Insígnia Zéfiro', bugsy: 'Insígnia da Colmeia', whitney: 'Insígnia Planície', morty: 'Insígnia da Névoa',
+  chuck: 'Insígnia da Tempestade', jasmine: 'Insígnia Mineral', pryce: 'Insígnia Glacial', clair: 'Insígnia Ascendente'
+};
+// os 8 ginásios de cada região, na ordem dos jogos
+export const GYMS = {
+  Kanto: ['brock', 'misty', 'lt_surge', 'erika', 'koga', 'sabrina', 'blaine', 'giovanni'],
+  Johto: ['falkner', 'bugsy', 'whitney', 'morty', 'chuck', 'jasmine', 'pryce', 'clair']
+};
+// treinador vencido na maior dificuldade dele (a copa mais alta em que aparece)
+export const beatTop = (st, id) => [(st.trainerCups || {})[id], (st.leaderWins || {})[id]].some((l) => Array.isArray(l) && l.includes(TOP_CUP[id]));
 
 /**
  * ctx = { st: estatísticas salvas, own(i, r): tem a carta DATA[i] na raridade r (0/1),
@@ -121,30 +141,28 @@ export function achList(ctx) {
   TIER_NAMES.forEach((name, i) =>
     add('Um nível só', 'Time ' + name, 'Vença com as 6 cartas de nível ' + name, (st.tierWins || {})[i + 1] || 0, 1, null, [E, E, M, M, M, D, D, X][i]));
 
-  // nome da conquista de cada líder: a insígnia do ginásio dele
-  const BADGES = {
-    brock: 'Insígnia da Rocha', misty: 'Insígnia da Cascata', lt_surge: 'Insígnia do Trovão', erika: 'Insígnia do Arco-Íris',
-    koga: 'Insígnia da Alma', sabrina: 'Insígnia do Pântano', blaine: 'Insígnia do Vulcão', giovanni: 'Insígnia da Terra',
-    falkner: 'Insígnia Zéfiro', bugsy: 'Insígnia da Colmeia', whitney: 'Insígnia Planície', morty: 'Insígnia da Névoa',
-    chuck: 'Insígnia da Tempestade', jasmine: 'Insígnia Mineral', pryce: 'Insígnia Glacial', clair: 'Insígnia Ascendente'
-  };
-  // Líder de Ginásio vencido em todas as copas em que ele pode aparecer
-  LEADERS.forEach((ld) => {
-    const beaten = ((st.leaderWins || {})[ld.id] || []).filter((ci) => ld.cups.includes(ci)).length;
-    add('Líderes de Ginásio', BADGES[ld.id] || 'Ginásio de ' + ld.name, 'Vença ' + ld.name + ' em todas as copas onde aparece: ' + ld.cups.map((ci) => shortCup(CUPS[ci])).join(', '), beaten, ld.cups.length, null, D);
-  });
+  // Líder de Ginásio vencido na maior dificuldade dele (a copa mais alta em que aparece): vale a insígnia
+  LEADERS.forEach((ld) => add('Líderes de Ginásio', BADGES[ld.id] || 'Ginásio de ' + ld.name,
+    'Vença ' + ld.name + ' na maior dificuldade: ' + CUPS[TOP_CUP[ld.id]].name, beatTop(st, ld.id) ? 1 : 0, 1, null, D));
 
-  // LHPC: a turma toda vencida, em qualquer copa
+  // LHPC, Ilha do Mewtwo, Ilhas Laranja, Ash e seus amigos, Equipe Rocket e CAP: a turma toda vencida, cada um na maior dificuldade dele
   const LHPC = ['careca', 'borracha', 'mureta', 'potro', 'jake', 'garra'];
-  add('Batalha', 'LHPC', 'Vença Careca, Borracha, Mureta, Potro, Jake e Garra, em qualquer copa', LHPC.filter(won1).length, LHPC.length, null, D);
+  add('Batalha', 'LHPC', 'Vença Careca, Borracha, Mureta, Potro, Jake e Garra na maior dificuldade de cada um', LHPC.filter((id) => beatTop(st, id)).length, LHPC.length, null, D);
 
-  // Ilha do Mewtwo: Neesha, Fergus e Corey, em qualquer copa
-  const MEWTWO = ['neesha', 'fergus', 'corey'];
-  add('Batalha', 'Ilha do Mewtwo', 'Vença Neesha, Fergus e Corey, em qualquer copa', MEWTWO.filter(won1).length, MEWTWO.length, null, M);
+  const MEWTWO = ['neesha', 'fergus', 'corey', 'raymond'];
+  add('Batalha', 'Ilha do Mewtwo', 'Vença Neesha, Fergus, Corey e Raymond na maior dificuldade de cada um', MEWTWO.filter((id) => beatTop(st, id)).length, MEWTWO.length, null, M);
 
-  // CAP: Careca, Caioshow e Luquinhas, em qualquer copa
+  const ORANGE = ['tracey', 'drake', 'rudy'];
+  add('Batalha', 'Ilhas Laranja', 'Vença Tracey, Drake e Rudy na maior dificuldade de cada um', ORANGE.filter((id) => beatTop(st, id)).length, ORANGE.length, null, D);
+
+  const ASH = ['ash', 'misty', 'brock', 'tracey', 'oak'];
+  add('Batalha', 'Ash e seus amigos', 'Vença Ash, Misty, Brock, Tracey e Professor Carvalho na maior dificuldade de cada um', ASH.filter((id) => beatTop(st, id)).length, ASH.length, null, D);
+
+  const ROCKET = ['jessie_james', 'giovanni'];
+  add('Batalha', 'Equipe Rocket', 'Vença Jessie & James e Giovanni na maior dificuldade de cada um', ROCKET.filter((id) => beatTop(st, id)).length, ROCKET.length, null, M);
+
   const CAP = ['careca', 'caioshow', 'luquinhas'];
-  add('Batalha', 'CAP', 'Vença Careca, Caioshow e Luquinhas, em qualquer copa', CAP.filter(won1).length, CAP.length, null, D);
+  add('Batalha', 'CAP', 'Vença Careca, Caioshow e Luquinhas na maior dificuldade de cada um', CAP.filter((id) => beatTop(st, id)).length, CAP.length, null, D);
 
   // "à moda" de um treinador: vencer com 6 Pokémon que ele usa
   const nameOf = (n) => DATA.find((d) => d[0] === n)[1];
@@ -152,15 +170,20 @@ export function achList(ctx) {
     'Vença na ' + CUPS[styleMinCup(t)].name + ' ou acima com ' + ids.slice(0, -1).map(nameOf).join(', ') + ' e ' + nameOf(ids[5]),
     (st.styleWins || {})[id] || 0, 1, null, M); });
 
-  // vencido na maior dificuldade dele (a copa mais alta em que aparece)
-  const beatTop = (id) => [(st.trainerCups || {})[id], (st.leaderWins || {})[id]].some((l) => Array.isArray(l) && l.includes(TOP_CUP[id]));
-  const topGroup = (name, desc, ids) => add('Líderes de Ginásio', name, desc, ids.filter(beatTop).length, ids.length, null, X);
+  const topGroup = (name, desc, ids) => add('Líderes de Ginásio', name, desc, ids.filter((id) => beatTop(st, id)).length, ids.length, null, X);
   topGroup('Ginásios de Kanto', 'Vença os 8 líderes de Kanto na maior dificuldade de cada um',
-    ['brock', 'misty', 'lt_surge', 'erika', 'koga', 'sabrina', 'blaine', 'giovanni']);
+    GYMS.Kanto);
   topGroup('Ginásios de Johto', 'Vença os 8 líderes de Johto na maior dificuldade de cada um',
-    ['falkner', 'bugsy', 'whitney', 'morty', 'chuck', 'jasmine', 'pryce', 'clair']);
-  topGroup('Planalto Indigo', 'Vença Lorelei, Bruno, Agatha e Lance na maior dificuldade de cada um',
+    GYMS.Johto);
+  topGroup('Elite 4: Kanto', 'Vença Lorelei, Bruno, Agatha e Lance na maior dificuldade de cada um',
     ['lorelei', 'bruno', 'agatha', 'lance']);
+  topGroup('Elite 4: Johto', 'Vença Will, Koga, Bruno e Karen na maior dificuldade de cada um',
+    ['will', 'koga', 'bruno', 'karen']);
+
+  // modo Líder de Ginásio: o jogador defende o próprio ginásio (gymWins); o shiny é o prêmio de 100 vitórias com um tipo
+  [[1, 'Líder estreante', E], [5, 'Ginásio respeitado', M], [50, 'Fortaleza', D], [100, 'Ginásio lendário', X]].forEach(([n, name, lvl]) =>
+    add('Seu ginásio', name, 'Vença ' + n + (n === 1 ? ' desafio' : ' desafios') + ' como Líder de Ginásio', st.gymWins || 0, n, null, lvl));
+  add('Seu ginásio', 'Que brilho é esse?', 'Obtenha 1 Pokémon shiny', shinyCount(), 1, null, X);
 
   CUPS.forEach((c, i) => add('Torneios', 'Campeão ' + shortCup(c), 'Vença a ' + c.name, won[i] ? 1 : 0, 1, null, [E, E, M, M, M, D, D, X][i]));
   // Defesa do título de Campeão Mundial: seguidas = sem perder o título (qualquer derrota zera, em qualquer copa)

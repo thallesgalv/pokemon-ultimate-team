@@ -3,12 +3,12 @@ import Time from './screens/time.jsx';
 import Batalhar from './screens/batalhar.jsx';
 import Pacote from './screens/pacote.jsx';
 import Pokedex from './screens/pokedex.jsx';
-import Conquistas from './screens/conquistas.jsx';
+import Perfil from './screens/conquistas.jsx'; // abas Perfil, Conquistas e Estatísticas
 import TopBar from './TopBar.jsx';
 
-const SCREENS = { time: Time, batalhar: Batalhar, pacote: Pacote, pokedex: Pokedex, conquistas: Conquistas };
+const SCREENS = { time: Time, batalhar: Batalhar, pacote: Pacote, pokedex: Pokedex, perfil: Perfil };
 const route = () => {
-  const r = (window.location.hash || '').replace(/^#\/?/, '');
+  const r = (window.location.hash || '').replace(/^#\/?/, '').replace(/^conquistas$/, 'perfil'); // endereço antigo da tela
   return SCREENS[r] ? r : 'time';
 };
 

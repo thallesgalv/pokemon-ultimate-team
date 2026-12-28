@@ -1,7 +1,10 @@
 // Conquistas: nomes únicos (o nome é a chave no save) e as defesas de título.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { achList, ACH_LEVELS } from '../src/achievements.js';
+import { readdirSync } from 'node:fs';
+import { achList, ACH_LEVELS, BADGES, GYMS } from '../src/achievements.js';
+import { LEADERS, TOP_CUP } from '../src/league.js';
+import { migrateSave } from '../src/migrate.js';
 import { DATA } from '../src/species-data.js';
 
 const TYPES = Object.fromEntries([...new Set(DATA.flatMap((d) => d[2].split('/')))].map((ty) => [ty, ty]));
@@ -20,6 +23,39 @@ test('defesa do título: 1, 3, 5 e 10 seguidas', () => {
 
 test('total de conquistas e de essência igual ao do GAME_DESIGN.md', () => {
   const l = list({});
-  assert.equal(l.length, 138);
-  assert.equal(l.reduce((n, a) => n + ACH_LEVELS[a[6] || 0].essence, 0), 26800);
+  assert.equal(l.length, 151);
+  assert.equal(l.reduce((n, a) => n + ACH_LEVELS[a[6] || 0].essence, 0), 29550);
+});
+
+test('insígnia: basta vencer o líder na maior dificuldade dele, e cada uma tem sprite', () => {
+  const done = (st, id) => { const a = list(st).find((x) => x[1] === BADGES[id]); return a[3] >= a[4]; };
+  LEADERS.forEach(({ id, cups }) => {
+    assert.ok(done({ leaderWins: { [id]: [TOP_CUP[id]] } }, id), id);
+    assert.ok(!done({ leaderWins: { [id]: cups.filter((c) => c !== TOP_CUP[id]) } }, id), id);
+  });
+  const ids = Object.values(GYMS).flat().sort();
+  assert.deepEqual(LEADERS.map((l) => l.id).sort(), ids);
+  assert.deepEqual(readdirSync(new URL('../public/assets/badges/', import.meta.url)).sort(), ids.map((id) => id + '.png').sort());
+});
+
+test('turmas de treinadores (LHPC, CAP, ilhas e amigos do Ash): só contam vitórias na maior dificuldade de cada treinador', () => {
+  const teams = { LHPC: ['careca', 'borracha', 'mureta', 'potro', 'jake', 'garra'], CAP: ['careca', 'caioshow', 'luquinhas'], 'Ilha do Mewtwo': ['neesha', 'fergus', 'corey', 'raymond'],
+    'Ilhas Laranja': ['tracey', 'drake', 'rudy'], 'Ash e seus amigos': ['ash', 'misty', 'brock', 'tracey', 'oak'],
+    'Equipe Rocket': ['jessie_james', 'giovanni'], 'Elite 4: Kanto': ['lorelei', 'bruno', 'agatha', 'lance'], 'Elite 4: Johto': ['will', 'koga', 'bruno', 'karen'] };
+  for (const [name, ids] of Object.entries(teams)) {
+    const got = (cup) => list({ trainerWins: Object.fromEntries(ids.map((id) => [id, 9])), trainerCups: Object.fromEntries(ids.map((id) => [id, [cup(id)]])) }).find((a) => a[1] === name);
+    assert.deepEqual(got((id) => TOP_CUP[id]).slice(3, 5), [ids.length, ids.length]);
+    assert.equal(got((id) => TOP_CUP[id] - 1)[3], 0);
+  }
+});
+
+test('conquista renomeada continua feita no save antigo', () => {
+  const s = migrateSave({ worldChampion: false, achSeen: ['Veterano', 'Planalto Indigo'] });
+  assert.deepEqual(s.achSeen, ['Veterano', 'Elite 4: Kanto']);
+  assert.equal(migrateSave(s), s);
+});
+
+test('Seu ginásio: 1, 5, 50 e 100 vitórias como Líder de Ginásio', () => {
+  const done = (gymWins) => list({ gymWins }).filter((a) => a[0] === 'Seu ginásio' && a[3] >= a[4]).length;
+  assert.deepEqual([0, 1, 5, 49, 50, 100].map(done), [0, 1, 2, 2, 3, 4]);
 });

@@ -44,6 +44,7 @@ const CROPS = {
   richie: ["Ritchie.webp", 62, 0, 120],
   vincent: ["EE02_Vincent.webp", 108, 0, 215],
   harrison: ["Harrison_Hoenn.webp", 70, 0, 185],
+  tracey: ["Tracey_EP.png", 60, 0, 104],
   kimono_girl: ["Satsuki_in_her_kimono.webp", 118, 20, 130],
 };
 
@@ -56,6 +57,6 @@ for (const [id, [file, x, y, side]] of Object.entries(CROPS)) {
   const k = Math.max(width, height) / 400;
   const s = Math.min(Math.round(side * k), width, height);
   const left = Math.min(Math.round(x * k), width - s), top = Math.min(Math.round(y * k), height - s);
-  await img.extract({ left, top, width: s, height: s }).resize(SIZE, SIZE).webp({ quality: 86 }).toFile(join(OUT, id + ".webp"));
+  await img.extract({ left, top, width: s, height: s }).flatten({ background: "#7DB9E0" }).resize(SIZE, SIZE).webp({ quality: 86 }).toFile(join(OUT, id + ".webp"));
 }
 console.log(Object.keys(CROPS).length + " mugshots em " + OUT);

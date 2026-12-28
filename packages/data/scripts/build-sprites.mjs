@@ -6,6 +6,7 @@
 // Uso: node scripts/build-sprites.mjs [--keep N]
 //   --keep N: copia da sheet atual as N primeiras espécies (para a arte já usada não mudar) e só
 //             baixa as outras. Sem --keep, baixa tudo.
+// Com --shiny, monta sprites-shiny.png: as mesmas células, com as versões shiny (sem FORMS).
 // Os PNGs baixados ficam em .cache/pmd/portrait/.
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -16,7 +17,8 @@ import sharp from "sharp";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CACHE = join(ROOT, ".cache", "pmd", "portrait");
-const SHEET = join(ROOT, "..", "..", "app", "public", "assets", "sprites.png");
+const SHINY = process.argv.includes("--shiny");
+const SHEET = join(ROOT, "..", "..", "app", "public", "assets", SHINY ? "sprites-shiny.png" : "sprites.png");
 const PMD_RAW = "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master";
 const COLS = 13;
 const CELL = 40;
@@ -29,7 +31,8 @@ const FACES = [
 ];
 
 // Formas fora da Pokédex (app/src/foe-only.js), nas células livres depois das espécies: 0000/0001 = forma normal, shiny.
-const FORMS = [{ name: "Gyarados Vermelho", dir: "0130/0000/0001", cell: 251 }, { name: "Blaziken", dir: "0257", cell: 252 }];
+const FORMS = [{ name: "Gyarados Vermelho", dir: "0130/0000/0001", cell: 251 }, { name: "Blaziken", dir: "0257", cell: 252 },
+  { name: "Pikachu do Ash", dir: "0025/0008", cell: 253 }]; // boné do Ash; só tem a cara Normal;
 
 const pad4 = (n) => String(n).padStart(4, "0");
 const argKeep = process.argv.indexOf("--keep");
@@ -58,9 +61,17 @@ async function portrait(dir, emotion) {
   }
 }
 
+/** Baixa tudo antes de montar, poucos por vez. */
+async function prefetch(entries) {
+  const queue = entries.slice();
+  await Promise.all(Array.from({ length: 12 }, async () => {
+    for (let e = queue.shift(); e; e = queue.shift()) for (const face of FACES) for (const emo of face) if (await portrait(e.dir, emo)) break;
+  }));
+}
+
 async function main() {
   const { species } = JSON.parse(await readFile(join(ROOT, "species.json"), "utf8"));
-  const entries = species.map((s) => ({ name: s.name, dir: pad4(s.id), cell: s.id - 1 })).concat(FORMS);
+  const entries = species.map((s) => ({ name: s.name, dir: pad4(s.id) + (SHINY ? "/0000/0001" : ""), cell: s.id - 1 })).concat(SHINY ? [] : FORMS);
   const total = species.length;
   const rows = Math.ceil((Math.max(...entries.map((e) => e.cell)) + 1) / COLS);
   const blockH = rows * CELL;
@@ -76,6 +87,7 @@ async function main() {
     old = await old.ensureAlpha().png().toBuffer();
   }
 
+  if (!KEEP) await prefetch(entries);
   const comps = [];
   const fallbacks = [];
   for (const s of entries) {
@@ -104,7 +116,7 @@ async function main() {
     .composite(comps)
     .png({ compressionLevel: 9 })
     .toFile(SHEET);
-  console.log(`OK: sprites.png ${width}×${blockH * FACES.length} (${total} espécies, ${rows} linhas por cara).`);
+  console.log(`OK: ${SHINY ? "sprites-shiny.png" : "sprites.png"} ${width}×${blockH * FACES.length} (${total} espécies, ${rows} linhas por cara).`);
   if (fallbacks.length) console.log("Emoções substituídas:\n  " + fallbacks.join("\n  "));
 }
 
