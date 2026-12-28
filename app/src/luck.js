@@ -11,8 +11,6 @@ export function trainerLevel(done, total) {
   while (level < 8 && done >= achievementsFor(level + 1, total)) level++;
   return level;
 }
-// a sorte usa o maior nível já alcançado (save.trainerBest): conquistas novas no jogo não tiram a sorte de ninguém
-export const luckLevel = (save, current) => Math.max(1, Math.min(8, (save && save.trainerBest) || 1), current);
 export const luckLabel = (level) => '×' + String(LUCK[level]).replace('.', ',');
 
 // Chances de classe com a sorte aplicada: a melhor classe multiplica e a diferença sai do Bronze (ou volta para ele).

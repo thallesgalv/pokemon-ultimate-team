@@ -8,6 +8,11 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.1.0 — 2026-12-28
+
+- A sorte nos pacotes agora segue o seu nível de treinador atual, e não mais o maior que você já alcançou. A cor da sorte na Loja é sempre a do nível que aparece no Perfil.
+- A conquista Ilha do Mewtwo agora é Difícil e paga 300 de essência (eram 100), para quem fizer a partir desta versão.
+
 ## v2.0.0 — 2026-12-28
 
 - A tela Conquistas agora se chama Perfil e tem 3 abas: Perfil (nível de treinador, sorte, insígnias e Favoritos), Conquistas e Estatísticas.

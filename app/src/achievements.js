@@ -150,7 +150,7 @@ export function achList(ctx) {
   add('Batalha', 'LHPC', 'Vença Careca, Borracha, Mureta, Potro, Jake e Garra na maior dificuldade de cada um', LHPC.filter((id) => beatTop(st, id)).length, LHPC.length, null, D);
 
   const MEWTWO = ['neesha', 'fergus', 'corey', 'raymond'];
-  add('Batalha', 'Ilha do Mewtwo', 'Vença Neesha, Fergus, Corey e Raymond na maior dificuldade de cada um', MEWTWO.filter((id) => beatTop(st, id)).length, MEWTWO.length, null, M);
+  add('Batalha', 'Ilha do Mewtwo', 'Vença Neesha, Fergus, Corey e Raymond na maior dificuldade de cada um', MEWTWO.filter((id) => beatTop(st, id)).length, MEWTWO.length, null, D);
 
   const ORANGE = ['tracey', 'drake', 'rudy'];
   add('Batalha', 'Ilhas Laranja', 'Vença Tracey, Drake e Rudy na maior dificuldade de cada um', ORANGE.filter((id) => beatTop(st, id)).length, ORANGE.length, null, D);

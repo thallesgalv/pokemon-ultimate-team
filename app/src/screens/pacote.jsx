@@ -4,7 +4,7 @@ import React from 'react';
 import { DCLogic, S } from '../dc.js';
 import { DATA } from '../species-data.js';
 import { PACKS as PACK_LIST } from '../packs.js';
-import { luckLabel, luckLevel, luckyOdds, tierGlow, tierGrad, TIER_TEXT_CSS, trainerLevel } from '../luck.js';
+import { luckLabel, luckyOdds, tierGlow, tierGrad, TIER_TEXT_CSS, trainerLevel } from '../luck.js';
 import { CardFx, tintFor } from '../cardfx.jsx';
 import { achList, ACH_LEVELS } from '../achievements.js';
 
@@ -258,12 +258,10 @@ function achDefs() {
   return achList({ st: savedStats(), own: (i, r) => ownedNow(s, i, r), won, gold: savedGold(), fmtGold, typeNames: TYPE_NAMES })
     .map((a) => [a[1], a[2], a[3], a[4], a[6]]);
 }
-// maior nível de treinador já alcançado (define a sorte nos pacotes); guarda no save quando sobe
-function bestTrainerLevel() {
-  const list = achDefs(), s = loadSave();
-  const level = luckLevel(s, trainerLevel(list.filter((a) => a[2] >= a[3]).length, list.length));
-  if (level > (s.trainerBest || 0)) writeSave({ trainerBest: level });
-  return level;
+// nível de treinador atual: define a sorte nos pacotes
+function currentTrainerLevel() {
+  const list = achDefs();
+  return trainerLevel(list.filter((a) => a[2] >= a[3]).length, list.length);
 }
 // Conquistas que fecharam desde a última olhada. Na primeira vez (ou depois de zerar) só registra, sem avisar.
 function newAchievements() {
@@ -346,7 +344,7 @@ class Component extends DCLogic {
   open() {
     const pack = PACKS[this.state.pack];
     if (this.state.stage !== 'closed' || this.state.gold < pack.price) return;
-    const lucky = Object.assign({}, pack, { odds: luckyOdds(pack.odds, bestTrainerLevel()) }); // sorte do nível de treinador
+    const lucky = Object.assign({}, pack, { odds: luckyOdds(pack.odds, currentTrainerLevel()) }); // sorte do nível de treinador
     const drawn = [0, 1, 2].map(() => draw(lucky, pack.rarity, [], 0));
     const options = [];
     for (let i = 0; i < 3; i++) options.push(draw(lucky, pack.choice, options.map((o) => o.id), 0));
@@ -388,7 +386,7 @@ class Component extends DCLogic {
 
   renderVals() {
     const { stage, revealed, picked } = this.state;
-    const base = PACKS[this.state.pack], luck = bestTrainerLevel();
+    const base = PACKS[this.state.pack], luck = currentTrainerLevel();
     const pack = Object.assign({}, base, { odds: luckyOdds(base.odds, luck) }); // a tela mostra as chances já com a sorte
     const packTabs = PACKS.map((p, i) => ({
       name: p.name, price: p.priceLabel, color: p.color,

@@ -631,13 +631,13 @@ A aba **Conquistas** lista objetivos calculados a partir do save (coleção, bat
 
 **Sprite do treinador:** o jogador começa com o Red e troca tocando no sprite, no cartão do nível (164 opções da 4ª e da 5ª geração: protagonistas, rivais, parceiros e classes, só sprites de uma pessoa, sem líderes, Elite 4, campeões nem chefes; `app/src/avatars.js`, geradas por `build-avatars.mjs`). Fica em `avatar` no save. Na batalha, os sprites dos dois treinadores aparecem acima das Pokébolas; os 4 adversários sem sprite e o desafiante do Líder de Ginásio não mostram nada.
 
-**Sorte nos pacotes:** o nível multiplica a chance da **melhor classe** de cada pacote (tabela 6.3), e a diferença sai do Bronze ou volta para ele. A tabela 6.3 é a do nível Esmeralda. Vale o **maior nível já alcançado** (`trainerBest` no save), então conquistas novas não tiram a sorte de ninguém. A Loja mostra as chances já com a sorte. Regras em `app/src/luck.js`.
+**Sorte nos pacotes:** o nível multiplica a chance da **melhor classe** de cada pacote (tabela 6.3), e a diferença sai do Bronze ou volta para ele. A tabela 6.3 é a do nível Esmeralda. Vale o **nível atual**: se ele baixar (por exemplo, com conquistas novas no jogo), a sorte baixa junto. A Loja mostra as chances já com a sorte. Regras em `app/src/luck.js`.
 
 | Bronze | Prata | Ouro | Esmeralda | Safira | Rubi | Ametista | Diamante |
 |---|---|---|---|---|---|---|---|
 | ×0,7 | ×0,8 | ×0,9 | ×1 | ×1,25 | ×1,5 | ×2 | ×3 |
 
-**Recompensa:** cada conquista tem uma dificuldade e paga essência ao ser feita: **Fácil 50, Médio 100, Difícil 300, Muito difícil 400** (151 conquistas, 29.550 no total). Só paga as feitas a partir da v1.11; as que o jogador já tinha não pagam. A tela agrupa por categoria ou por dificuldade.
+**Recompensa:** cada conquista tem uma dificuldade e paga essência ao ser feita: **Fácil 50, Médio 100, Difícil 300, Muito difícil 400** (151 conquistas, 29.750 no total). Só paga as feitas a partir da v1.11; as que o jogador já tinha não pagam. A tela agrupa por categoria ou por dificuldade.
 
 Grupos principais:
 - **Coleção:** espécies (25, metade, todas), cartas **raras ou lendárias** (10, 50, 100, todas), lendárias (1, 10, 50, 100, todas), carta de nível Ouro … Diamante (ou acima), e grupos de Pokémon em qualquer raridade: Iniciais (os 18 de Kanto e Johto), Eeveelutions (Eevee e as 5 evoluções), Mew e Mewtwo, Colecionador (pássaros lendários e Lugia), Torre Queimada (cães lendários e Ho-Oh), Verdadeiro Rocket (Ekans, Arbok, Koffing, Weezing e Meowth), Pataquada (Farfetch’d, Psyduck e Golduck), Jurassic Park (os fósseis e Aerodactyl), Faixa preta (Tyrogue e os Hitmon), Lendas de Kanto e Johto (os 11 lendários), Time clássico do Ash, Família Nido (as 6 espécies) e Berçário (os 8 bebês de Johto). Também aprimorar cartas com essência (1, 5, 10 e 50).

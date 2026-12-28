@@ -6,7 +6,7 @@ import { DATA } from '../species-data.js';
 import { CardFx, tintFor } from '../cardfx.jsx';
 import { CUPS } from '../league.js';
 import { AVATARS, avatarOf, avatarSrc } from '../avatars.js';
-import { achievementsFor, luckLabel, luckLevel, tierGlow, tierGrad, TIER_TEXT_CSS, trainerLevel } from '../luck.js';
+import { achievementsFor, luckLabel, tierGlow, tierGrad, TIER_TEXT_CSS, trainerLevel } from '../luck.js';
 import { SHINY_CSS, shinyCls, shinyCount, shinyName } from '../shiny.js';
 import { achList, ACH_LEVELS, BADGES, GYMS, beatTop } from '../achievements.js';
 
@@ -286,13 +286,6 @@ function achDefs() {
   return achList({ st: savedStats(), own: (i, r) => ownedNow(s, i, r), won, gold: savedGold(), fmtGold, typeNames: TYPE_NAMES })
     .map((a) => [a[1], a[2], a[3], a[4], a[6]]);
 }
-// maior nível de treinador já alcançado (define a sorte nos pacotes); guarda no save quando sobe
-function bestTrainerLevel() {
-  const list = achDefs(), s = loadSave();
-  const level = luckLevel(s, trainerLevel(list.filter((a) => a[2] >= a[3]).length, list.length));
-  if (level > (s.trainerBest || 0)) writeSave({ trainerBest: level });
-  return level;
-}
 // Conquistas que fecharam desde a última olhada. Na primeira vez (ou depois de zerar) só registra, sem avisar.
 function newAchievements() {
   const done = achDefs().filter((a) => a[2] >= a[3]);
@@ -348,7 +341,6 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
-    bestTrainerLevel();
     this.stopSync = onSaveChange(() => this.setState({ rev: this.state.rev + 1 }));
   }
 
@@ -412,7 +404,7 @@ class Component extends DCLogic {
 
     // Nível de treinador (1 bronze … 8 diamante) pela % de conquistas, e a sorte que ele dá nos pacotes (src/luck.js)
     const trainerLvl = trainerLevel(doneCount, list.length);
-    const luck = luckLevel(loadSave(), trainerLvl);
+    const luck = trainerLvl;
 
     return {
       goldLabel: fmtGold(gold), goldAria: 'Moedas: ' + fmtGold(gold),

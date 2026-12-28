@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { LUCK, achievementsFor, luckLevel, luckyOdds, trainerLevel } from '../src/luck.js';
+import { LUCK, achievementsFor, luckyOdds, trainerLevel } from '../src/luck.js';
 import { PACKS } from '../src/packs.js';
 
 test('escada: Diamante com 95% das conquistas, níveis em faixas iguais', () => {
@@ -13,10 +13,9 @@ test('escada: Diamante com 95% das conquistas, níveis em faixas iguais', () => 
     }
   }
 });
-test('sorte: ×1 no Esmeralda, só cresce com o nível e não cai se o nível cair', () => {
+test('sorte: ×1 no Esmeralda, só cresce com o nível', () => {
   assert.equal(LUCK[4], 1);
   for (let l = 2; l <= 8; l++) assert.ok(LUCK[l] > LUCK[l - 1]);
-  assert.deepEqual([luckLevel({ trainerBest: 6 }, 5), luckLevel({}, 3), luckLevel(null, 1)], [6, 3, 1]);
 });
 test('chances com sorte somam 100% em todo pacote e nível, sem classe nova', () => {
   PACKS.forEach((p) => {
