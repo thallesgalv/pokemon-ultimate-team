@@ -8,6 +8,12 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.2.0 — 2026-12-28
+
+- Resetar progresso agora abre uma janela de confirmação antes de apagar tudo.
+- Todas as janelas do jogo agora abrem do mesmo jeito, subindo de baixo da tela, com uma borda em cima na cor do que está aberto: o nível da carta, a copa, o tipo ou o resultado da batalha.
+- As conquistas "Um tipo só" agora valem a partir da Copa Ametista (era Rubi), e as "À moda", só na Copa Diamante (era Ametista). Quem já fez continua com elas. Eu escolho você! continua na Copa Ouro ou acima.
+
 ## v2.1.0 — 2026-12-28
 
 - A sorte nos pacotes agora segue o seu nível de treinador atual, e não mais o maior que você já alcançou. A cor da sorte na Loja é sempre a do nível que aparece no Perfil.

@@ -121,7 +121,7 @@ export default function TopBar() {
       ) : null}
 
       {open ? (
-        <div onClick={() => setOpen(false)} style={{ position: 'absolute', zIndex: 300, inset: 0, background: 'rgba(5, 6, 9, 0.8)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
+        <div className="sheet-bg" onClick={() => setOpen(false)} style={{ position: 'absolute', zIndex: 300, inset: 0, background: 'rgba(5, 6, 9, 0.8)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
           <section role="dialog" aria-modal="true" aria-label="Novidades" onClick={(e) => e.stopPropagation()}
             style={{ maxHeight: '80%', background: '#1C1F27', borderRadius: '20px 20px 0 0', padding: '20px 16px 16px', paddingBottom: 'calc(16px + env(safe-area-inset-bottom))', display: 'flex', flexDirection: 'column', gap: 14, boxSizing: 'border-box' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>

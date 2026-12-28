@@ -61,3 +61,12 @@ body { position: fixed; inset: 0; }
 .cardfx-zap{position:absolute;left:-16px;top:-16px;width:calc(100% + 32px);height:calc(100% + 32px);z-index:7;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 2px var(--fh)) drop-shadow(0 0 5px var(--fb))}
 .cardfx-zap path{fill:none;stroke:var(--fh);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:0;animation:cardfx-zap 2.6s linear infinite}
 @keyframes cardfx-zap{0%{opacity:0}3%{opacity:1}6%{opacity:.3}9%{opacity:1}14%{opacity:.5}17%{opacity:1}24%{opacity:0}100%{opacity:0}}
+
+/* Modais: todos presos embaixo e subindo. O fundo leva sheet-bg e o painel é o <section> direto dentro dele.
+   A borda de cima segue a cor do que está aberto (nível, copa, tipo…), definida em cada tela; sem cor própria, amarela. */
+.sheet-bg{animation:sheet-bg .2s ease-out}
+.sheet-bg>section{border-top:3px solid #FFD45C;animation:sheet-up .3s cubic-bezier(.2,.8,.2,1)}
+.sheet-bg>section[role=alertdialog]{border-top-color:#FF6B6B} /* confirmação de algo que não dá para desfazer */
+@keyframes sheet-bg{from{background-color:transparent}}
+@keyframes sheet-up{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.sheet-bg,.sheet-bg>section{animation:none}}

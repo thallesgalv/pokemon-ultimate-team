@@ -17,7 +17,7 @@ const E = 0, M = 1, D = 2, X = 3;
 
 // "À moda": vencer com estes 6 Pokémon (nº da Pokédex), a partir de uma copa (índice em CUPS: 2 = Ouro, 6 = Ametista).
 // O 4º campo é a copa mínima; sem ele vale STYLE_MIN_CUP.
-export const STYLE_MIN_CUP = 6;
+export const STYLE_MIN_CUP = 7;
 export const STYLE_TEAMS = [
   ['careca', 'À moda Careca', [38, 59, 130, 144, 123, 141]],
   ['borracha', 'À moda Borracha', [65, 115, 105, 57, 212, 245]],
@@ -37,11 +37,12 @@ export const STYLE_TEAMS = [
   ['ash_classic', 'Eu escolho você!', [25, 12, 17, 4, 1, 7], 2] // time clássico do Ash, da Copa Ouro para cima
 ];
 export const styleMinCup = (t) => (t[3] ?? STYLE_MIN_CUP);
-// Especialista de tipo: só conta vitória a partir desta copa (5 = Rubi)
-export const MONO_MIN_CUP = 5;
+// Especialista de tipo: só conta vitória a partir desta copa (6 = Ametista)
+export const MONO_MIN_CUP = 6;
 
 const TIER_NAMES = ['Bronze', 'Prata', 'Ouro', 'Esmeralda', 'Safira', 'Rubi', 'Ametista', 'Diamante'];
 const JOHTO = DATA.length - KANTO;
+const cupOrUp = (i) => CUPS[i].name + (i < CUPS.length - 1 ? ' ou acima' : '');
 const shortCup = (c) => c.name.replace(/^Copa /, '');
 
 // Insígnias: líder → nome (também é o nome da conquista). Sprites em app/public/assets/badges/<líder>.png.
@@ -135,7 +136,7 @@ export function achList(ctx) {
 
   // só tipos com pelo menos 6 espécies (Fantasma e Dragão, com 4, não fecham um time)
   Object.keys(typeNames).filter((ty) => DATA.filter((d) => d[2].split('/').includes(ty)).length >= 6).forEach((ty) =>
-    add('Um tipo só', 'Especialista ' + typeNames[ty], 'Vença com os 6 Pokémon do tipo ' + typeNames[ty] + ', na ' + CUPS[MONO_MIN_CUP].name + ' ou acima', (st.monoTopWins || {})[ty] || 0, 1, ty, M));
+    add('Um tipo só', 'Especialista ' + typeNames[ty], 'Vença com os 6 Pokémon do tipo ' + typeNames[ty] + ', na ' + cupOrUp(MONO_MIN_CUP), (st.monoTopWins || {})[ty] || 0, 1, ty, M));
 
   // vitória com as 6 cartas do mesmo nível (a cor da carta, que sai do OVR)
   TIER_NAMES.forEach((name, i) =>
@@ -167,7 +168,7 @@ export function achList(ctx) {
   // "à moda" de um treinador: vencer com 6 Pokémon que ele usa
   const nameOf = (n) => DATA.find((d) => d[0] === n)[1];
   STYLE_TEAMS.forEach((t) => { const [id, name, ids] = t; add('À moda', name,
-    'Vença na ' + CUPS[styleMinCup(t)].name + ' ou acima com ' + ids.slice(0, -1).map(nameOf).join(', ') + ' e ' + nameOf(ids[5]),
+    'Vença na ' + cupOrUp(styleMinCup(t)) + ' com ' + ids.slice(0, -1).map(nameOf).join(', ') + ' e ' + nameOf(ids[5]),
     (st.styleWins || {})[id] || 0, 1, null, M); });
 
   const topGroup = (name, desc, ids) => add('Líderes de Ginásio', name, desc, ids.filter((id) => beatTop(st, id)).length, ids.length, null, X);
