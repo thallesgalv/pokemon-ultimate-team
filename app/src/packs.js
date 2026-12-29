@@ -16,6 +16,8 @@ export const PACKS = [
   { id: 7, name: 'Campeão', cup: 8, price: 25000000, odds: { 1: 15.6, 2: 28.3, 3: 30, 4: 12, 5: 8, 6: 3.5, 7: 2.5, 8: 0.1 }, rarity: [99, 1, 0], choice: [99.5, 0.33, 0.17] }
 ];
 
+// pacote da copa (nível 1 a 8): vencer o torneio dá um de graça. Os que esperam ser abertos ficam em save.gifts (ids).
+export const packOfCup = (tier) => PACKS.find((p) => p.cup === tier);
 // melhor classe que o pacote pode dar
 export const bestTier = (pack) => Math.max(...Object.keys(pack.odds).map(Number));
 // Deslizar revela de uma vez as cartas ainda viradas, menos as da melhor classe do pacote: essas só com toque.

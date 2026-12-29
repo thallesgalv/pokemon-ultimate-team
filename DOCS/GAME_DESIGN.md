@@ -610,6 +610,7 @@ Os prêmios seguem a mesma escala da batalha rápida: **2× a recompensa do tier
 | Copa Ametista | Vencer a Copa Rubi | Livre | ~83 | 2 mi | 20 mi | Treinadores diamante |
 | **Copa Diamante** | Vencer a Copa Ametista | Livre | ~93 | 20 mi | 200 mi + Pacote Mestre | — |
 
+- **Pacote grátis:** todo título de torneio dá 1 pacote da própria copa (Bronze = Novato … Diamante = Campeão), aberto sozinho na Loja.
 - **Primeira vitória** em cada torneio: prêmio do título em dobro e uma conquista exibida no perfil.
 - Ideia futura: **torneios semanais com regra especial** ("só tipo Água", "só cartas comuns", "OVR do time ≤ 50"), com prêmio maior.
 

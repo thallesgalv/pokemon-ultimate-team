@@ -8,6 +8,12 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.11.0 — 2026-12-29
+
+- Insígnias que passaram a pedir a Copa Diamante (Lt. Surge, Erika, Falkner, Bugsy, Whitney e Pryce) agora mostram o aviso e pagam a essência ao serem conquistadas de novo por quem já as tinha antes da mudança.
+- O aviso de conquista não se perde mais quando a janela Novidades está aberta, quando a tela apaga ou quando você sai do jogo na hora: ele espera você voltar.
+- Vencer um torneio agora dá um pacote grátis da copa: o botão final leva para a Loja e ele abre sozinho. Se você fechar o jogo antes, o pacote espera por você na Loja.
+
 ## v2.10.0 — 2026-12-29
 
 - Na Loja, ligue Pacote duplo para abrir 2 pacotes de uma vez: as cartas dos dois aparecem juntas na tela, e as duas cartas de escolha também.
