@@ -70,8 +70,10 @@ Object.keys(TYPE_DEFS).forEach((k) => {
   TYPE_COLORS[k] = color;
   TYPE_ICONS[k] = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='11.5' fill='" + color + "'/>" + glyph + "</svg>");
 });
-// Ícones de tipo: os enviados pelo usuário (conjunto de símbolos de tipo)
-Object.assign(TYPE_ICONS, { normal: 'assets/type-normal.png', fire: 'assets/type-fire.png', water: 'assets/type-water.png', grass: 'assets/type-grass.png', electric: 'assets/type-electric.png', ice: 'assets/type-ice.png', fighting: 'assets/type-fighting.png', poison: 'assets/type-poison.png', ground: 'assets/type-ground.png', flying: 'assets/type-flying.png', psychic: 'assets/type-psychic.png', bug: 'assets/type-bug.png', rock: 'assets/type-rock.png', ghost: 'assets/type-ghost.png', dragon: 'assets/type-dragon.png', dark: 'assets/type-dark.png', steel: 'assets/type-steel.png' });
+// Ícones de tipo: os enviados pelo usuário (src/type-icons/<tipo>.png). Vão embutidos no código (assetsInlineLimit, em vite.config.js): como arquivos à
+// parte, o navegador os pedia de novo ao abrir uma janela, e eles piscavam vazios nos primeiros quadros.
+const ICON_FILES = import.meta.glob('./type-icons/*.png', { eager: true, query: '?url', import: 'default' });
+Object.keys(ICON_FILES).forEach((f) => { TYPE_ICONS[f.slice('./type-icons/'.length, -'.png'.length)] = ICON_FILES[f]; });
 // Campos que a carta compartilhada lê. d = linha de DATA, r = raridade (0–2).
 // opts: label, owned (false = apagada) e plain (sem o shiny: cartas do adversário e da Loja).
 export function cardVals(d, r, opts) {

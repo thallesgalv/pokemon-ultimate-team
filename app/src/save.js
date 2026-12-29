@@ -67,8 +67,10 @@ export function addCards(list) {
 }
 // Estatísticas para a aba Conquistas: cada tela soma o que acontece nela.
 export function savedStats() {
-  return Object.assign({ packs: [0, 0, 0, 0], goldSpent: 0, goldWon: 0, pulled: [0, 0, 0], battles: 0, wins: 0, losses: 0,
-    titles: 0, streak: 0, bestStreak: 0, kos: 0, fainted: 0, crits: 0, supers: 0, flawless: 0, bestHit: 0, peakGold: 0, monoWins: {}, tierWins: {}, leaderWins: {}, trainerWins: {}, trainerCups: {}, styleWins: {}, monoTopWins: {}, finalsLost: 0, metapodDuels: 0, closeWins: 0, giantWins: 0 }, loadSave().stats);
+  const s = loadSave();
+  // energyZeroed: quem já recebeu o prêmio de consolação zerou a energia antes de este contador existir
+  return Object.assign({ energyZeroed: s.consolation ? 1 : 0, packs: [0, 0, 0, 0], goldSpent: 0, goldWon: 0, pulled: [0, 0, 0], battles: 0, wins: 0, losses: 0,
+    titles: 0, streak: 0, bestStreak: 0, kos: 0, fainted: 0, crits: 0, supers: 0, flawless: 0, bestHit: 0, peakGold: 0, monoWins: {}, tierWins: {}, leaderWins: {}, trainerWins: {}, trainerCups: {}, styleWins: {}, monoTopWins: {}, finalsLost: 0, metapodDuels: 0, closeWins: 0, giantWins: 0 }, s.stats);
 }
 export function bumpStats(fn) {
   const s = savedStats();

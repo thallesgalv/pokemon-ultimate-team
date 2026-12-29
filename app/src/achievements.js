@@ -134,6 +134,7 @@ export function achList(ctx) {
   add('Batalha', 'Davi contra Golias', 'Vença um time com OVR 5 ou mais acima do seu', st.giantWins || 0, 1, null, D);
   add('Batalha', 'Ash Ketchum', 'Perca 10 finais de torneio', st.finalsLost || 0, 10, null, M);
   add('Batalha', 'Batalha do século', 'Derrube um Metapod adversário com um Metapod seu', st.metapodDuels || 0, 1, null, D);
+  add('Batalha', 'Dá um tempo, viciado!', 'Zere a energia uma vez', Math.min(1, st.energyZeroed || 0), 1, null, M);
   add('Batalha', 'Carecofobia', 'Vença o Careca 10 vezes, em qualquer copa', won1('careca'), 10, null, D);
 
   // só tipos com pelo menos 6 espécies (Fantasma e Dragão, com 4, não fecham um time)

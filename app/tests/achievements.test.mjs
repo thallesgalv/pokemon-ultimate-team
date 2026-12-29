@@ -23,8 +23,8 @@ test('defesa do título: 1, 3, 5 e 10 seguidas', () => {
 
 test('total de conquistas e de essência igual ao do GAME_DESIGN.md', () => {
   const l = list({});
-  assert.equal(l.length, 154);
-  assert.equal(l.reduce((n, a) => n + ACH_LEVELS[a[6] || 0].essence, 0), 30650);
+  assert.equal(l.length, 155);
+  assert.equal(l.reduce((n, a) => n + ACH_LEVELS[a[6] || 0].essence, 0), 30750);
 });
 
 test('ginásios, Elite 4, LHPC e CAP: a descrição diz a Copa Diamante', () => {
@@ -83,4 +83,9 @@ test('conquista renomeada continua feita no save antigo', () => {
 test('Seu ginásio: 1, 5, 50, 100 e 300 vitórias como Líder de Ginásio', () => {
   const done = (gymWins) => list({ gymWins }).filter((a) => a[0] === 'Seu ginásio' && a[3] >= a[4]).length;
   assert.deepEqual([0, 1, 5, 49, 50, 100, 299, 300].map(done), [0, 1, 2, 2, 3, 4, 4, 5]);
+});
+
+test('Dá um tempo, viciado!: fecha ao zerar a energia uma vez e não passa de 1/1', () => {
+  const at = (n) => list({ energyZeroed: n }).find((a) => a[1] === 'Dá um tempo, viciado!').slice(3, 5);
+  assert.deepEqual([at(undefined), at(1), at(7)], [[0, 1], [1, 1], [1, 1]]);
 });

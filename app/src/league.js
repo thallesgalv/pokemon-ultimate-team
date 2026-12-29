@@ -12,14 +12,16 @@ export const CUPS = [
   // maxOvr = OVR do time (média das 6 cartas) permitido: 1 abaixo do topo da classe da copa. cap = nível máximo das cartas dos adversários.
   // entry = inscrição (paga ao entrar, a partir da Prata). Campanha perfeita: 8 vitórias + título = 18× a vitória, inscrição = 2×.
   // foeUp = pontos a mais no alvo só na montagem do time adversário (compensa não repetir Pokémon); não muda quem aparece na copa.
+  // essence = essência por vitória (só nas duas copas do topo; o Campeão Mundial ganha mais na Diamante).
+  // spotlight[fase] = chance de a vaga ir para um treinador com nome que não alcança as fases seguintes (spotlightFor).
   { name: 'Copa Bronze', tier: 1, maxOvr: 28, cap: 2, target: 25, entry: 0, win: 1, title: 10 },
   { name: 'Copa Prata', tier: 2, maxOvr: 38, cap: 3, target: 35, entry: 10, win: 5, title: 50 },
   { name: 'Copa Ouro', tier: 3, maxOvr: 48, cap: 4, target: 45, entry: 100, win: 50, title: 500 },
   { name: 'Copa Esmeralda', tier: 4, maxOvr: 58, cap: 5, target: 55, entry: 1000, win: 500, title: 5000 },
   { name: 'Copa Safira', tier: 5, maxOvr: 68, cap: 6, target: 63, entry: 10000, win: 5000, title: 50000 },
   { name: 'Copa Rubi', tier: 6, maxOvr: 78, cap: 7, target: 70, entry: 100000, win: 50000, title: 500000 },
-  { name: 'Copa Ametista', tier: 7, maxOvr: 88, cap: 99, target: 83, foeUp: 1, entry: 1000000, win: 500000, title: 5000000 },
-  { name: 'Copa Diamante', tier: 8, maxOvr: 99, cap: 99, target: 93, foeUp: 2, entry: 10000000, win: 5000000, title: 50000000 }
+  { name: 'Copa Ametista', tier: 7, maxOvr: 88, cap: 99, target: 83, foeUp: 1, entry: 1000000, win: 500000, title: 5000000, essence: 100 },
+  { name: 'Copa Diamante', tier: 8, maxOvr: 99, cap: 99, target: 93, foeUp: 2, entry: 10000000, win: 5000000, title: 50000000, essence: 150, spotlight: [0.8, 0.5, 0.12] }
 ];
 
 export const PHASES = ['Rodada 1', 'Rodada 2', 'Rodada 3', '16 avos', 'Oitavas', 'Quartas', 'Semifinal', 'Final'];
@@ -120,6 +122,21 @@ export function classGap(cls, cap, target) {
   const bottom = Object.values(lo).sort((x, y) => x - y).slice(0, 6);
   if (top.length < 6) return 999;
   return Math.max(0, target - 3 - avgOf(top), avgOf(bottom) - (target + 1));
+}
+
+// Treinadores sem nome próprio (Pescador, Nadador…).
+export const GENERIC = ['fisherman', 'sailor', 'hiker', 'ruin_maniac', 'black_belt', 'swimmer', 'breeder', 'scientist', 'beauty', 'rocket',
+  'youngster', 'guitarist', 'fire_breather', 'skier', 'channeler', 'gardener', 'beast_tamer', 'farmer'];
+const SPOTLIGHT = {};
+/**
+ * Treinadores com nome que têm nesta fase a última chance de aparecer na copa: o time deles não alcança o alvo das
+ * fases seguintes. Sem a prioridade (cup.spotlight), Lt. Surge e outros viriam em só 2% das campanhas da Copa Diamante.
+ */
+export function spotlightFor(cup, phase) {
+  const key = cup.tier + ':' + phase;
+  const reaches = (c, p) => classGap(c, cup.cap, cup.target + PHASE_OFFSET[p]) === 0;
+  return SPOTLIGHT[key] || (SPOTLIGHT[key] = TRAINER_CLASSES.filter((c) => !GENERIC.includes(c.id) && reaches(c, phase)
+    && !PHASES.some((n, p) => p > phase && reaches(c, p))));
 }
 
 // Líderes de Ginásio e as "dificuldades" de cada um: as copas (índices em CUPS) em que ele pode

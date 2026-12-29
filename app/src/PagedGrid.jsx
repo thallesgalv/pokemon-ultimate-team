@@ -1,7 +1,7 @@
 // Grade de cartas dos seletores de troca e da Pokédex. Montar a coleção inteira de uma vez (centenas de cartas, cada uma com os seus
 // efeitos) travava a tela; aqui entram só as primeiras, e o resto conforme a rolagem se aproxima do fim.
 // Ao mudar o filtro, troque a `key` para recomeçar do topo.
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { S } from './dc.js';
 
 const STEP = 12; // 4 fileiras: mais do que cabe na janela
@@ -13,11 +13,12 @@ export function PagedGrid({ items, children }) {
   const grid = useRef(null);
   const end = useRef(null);
   const more = n < items.length;
-  useEffect(() => {
+  useLayoutEffect(() => {
     let live = true;
-    const sheet = grid.current.closest('.sheet-bg>section');
+    const sheet = grid.current.closest('.sheet-bg:not(.sheet-swap)>section');
+    if (!sheet) { setSettled(true); return undefined; } // nada sobe: os efeitos já entram no primeiro quadro
     const done = () => { if (live) setSettled(true); };
-    Promise.all(sheet ? sheet.getAnimations().map((a) => a.finished) : []).then(done, done);
+    Promise.all(sheet.getAnimations().map((a) => a.finished)).then(done, done);
     return () => { live = false; };
   }, []);
   useEffect(() => {

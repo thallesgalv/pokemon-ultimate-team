@@ -13,4 +13,6 @@ const versionFile = () => ({
 
 // base './': funciona em qualquer subpasta ou hospedagem estática
 // __APP_VERSION__: versão do package.json, mostrada no cabeçalho do jogo
-export default defineConfig({ plugins: [react(), versionFile()], base: './', define: { __APP_VERSION__: JSON.stringify(version) } });
+// assetsInlineLimit: os ícones de tipo sempre embutidos no código (veja cards.js); o resto segue o padrão do Vite
+const assetsInlineLimit = (file) => (/[\\/]type-icons[\\/]/.test(file) ? true : undefined);
+export default defineConfig({ plugins: [react(), versionFile()], base: './', build: { assetsInlineLimit }, define: { __APP_VERSION__: JSON.stringify(version) } });

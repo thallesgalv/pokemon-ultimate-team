@@ -95,6 +95,9 @@ body { position: fixed; inset: 0; }
 .sheet-bg:has(~.sheet-bg) .frame-tier::before{animation-play-state:paused!important}
 @keyframes sheet-bg{from{background-color:transparent}}
 @keyframes sheet-up{from{transform:translateY(100%)}}
+/* a troca de carta toma o lugar da antessala no mesmo quadro (a de baixo fica visibility:hidden): nunca há duas janelas
+   desenhadas uma sobre a outra, o que piscava no celular. Por isso ela não sobe nem escurece o fundo de novo */
+.sheet-swap,.sheet-swap>section{animation:none}
 @media (prefers-reduced-motion:reduce){.sheet-bg,.sheet-bg>section{animation:none}}
 
 /* Modo leve (src/lite.js): sem os efeitos que rodam o tempo todo. As animações curtas, que mostram o que aconteceu, ficam. */

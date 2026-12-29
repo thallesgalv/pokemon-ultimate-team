@@ -8,6 +8,15 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.9.0 — 2026-12-29
+
+- Em Antes da batalha, a lista de troca agora abre no lugar da janela, e não por cima dela, para a tela não piscar.
+- Cada vitória na Copa Ametista agora rende 100 de essência, e na Copa Diamante, 150, mesmo sem ser Campeão Mundial.
+- Vencer como Líder de Ginásio rende 200 de essência (eram 20), e como Campeão Mundial, na Copa Diamante e na defesa do título, 250 (eram 50).
+- Quando várias conquistas saem juntas, o aviso de todas aparece, mesmo se você trocar de tela no meio.
+- Na Copa Diamante, Lt. Surge, Bugsy, Falkner, Whitney, Pryce, Jasmine e outros treinadores que quase nunca vinham agora aparecem bem mais nas primeiras rodadas.
+- Nova conquista: Dá um tempo, viciado! Zere a energia uma vez. Quem já zerou antes também ganha.
+
 ## v2.8.0 — 2026-12-29
 
 - A tela do celular não apaga mais enquanto o jogo está aberto, em qualquer tela (antes, só na batalha). Depois de 5 minutos sem tocar, volta ao normal. Dá para desligar em Perfil, na opção Manter tela ligada.
