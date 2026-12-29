@@ -8,6 +8,11 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.10.0 — 2026-12-29
+
+- Na Loja, ligue Pacote duplo para abrir 2 pacotes de uma vez: as cartas dos dois aparecem juntas na tela, e as duas cartas de escolha também.
+- Fechar o jogo ou trocar de tela no meio de um pacote não perde mais as cartas: ao voltar para a Loja, a abertura continua de onde parou.
+
 ## v2.9.0 — 2026-12-29
 
 - Em Antes da batalha, a lista de troca agora abre no lugar da janela, e não por cima dela, para a tela não piscar.
