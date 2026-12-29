@@ -8,6 +8,30 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.4.0 — 2026-12-29
+
+- Em celulares com a tela baixa, as janelas não cortam mais o conteúdo: elas se ajustam à altura da tela e rolam por dentro.
+- No resultado da batalha, o selo Defensor agora se chama Tanque.
+- Brock ganhou o Tyranitar.
+- Lt. Surge ganhou reforços: Raticate, Spearow, Lanturn, Mareep, Flaaffy, Ampharos e Machamp. Agora ele também aparece nas Copas Prata e Diamante.
+- Erika ganhou reforços: Venusaur, Cleffa, Clefairy, Clefable, Hoppip, Skiploom e Jumpluff. Agora ela também aparece na Copa Diamante, e a Insígnia do Arco-Íris passa a pedir a vitória lá.
+- Koga mudou de time: entraram Beedrill, Arbok, Voltorb, Scyther e Forretress, e saíram os dois Nidoran. Ele não aparece mais na Copa Bronze.
+- Sabrina ganhou reforços: Golduck, Slowking e Wobbuffet. Agora ela também aparece na Copa Ouro.
+- Blaine ganhou reforços: Typhlosion, Doduo, Dodrio, Slugma e Magcargo. Agora ele também aparece na Copa Prata.
+- Giovanni ganhou reforços: Dugtrio e Machoke.
+- Falkner trocou o Zubat pelo Xatu e ganhou o Aerodactyl. Agora ele também aparece na Copa Diamante.
+- Bugsy ganhou reforços: Victreebel e Crobat. Agora ele também aparece na Copa Diamante.
+- Whitney ganhou reforços: Nidorina, Nidoqueen, Girafarig, Teddiursa, Ursaring e Kangaskhan. Agora ela também aparece na Copa Diamante.
+- Pryce ganhou reforços: Seel, Swinub e Slowking. Agora ele também aparece nas Copas Ouro e Diamante.
+- Clair ganhou o Dratini.
+- Todos os Líderes de Ginásio agora chegam à Copa Diamante. As insígnias de Lt. Surge, Falkner, Bugsy, Whitney e Pryce passam a pedir a vitória lá.
+- Nova conquista À moda, Ash em Johto: vença na Copa Ouro ou acima com Pikachu, Cyndaquil, Totodile, Bayleef, Noctowl e Heracross.
+- A energia máxima subiu de 234 para 250, e agora volta 1 ponto a cada 10 minutos (antes, cerca de 3).
+- Nova conquista de Seu ginásio, Ginásio invencível: vença 300 desafios como Líder de Ginásio.
+- Garra tem sprite novo: o Poké Maniac fantasiado.
+- Nova aba Incompletas em Conquistas: mostra só as que ainda faltam.
+- Rival, na aba Perfil: mostra o treinador que mais venceu você. A contagem começa nesta versão.
+
 ## v2.3.0 — 2026-12-28
 
 - Modo leve, no fim da aba Perfil: desliga os brilhos, raios e contornos animados das cartas. Bom para celulares mais lentos ou para gastar menos bateria.

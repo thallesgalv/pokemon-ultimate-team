@@ -57,3 +57,10 @@ test('Pikachu do Ash: só no time do Ash, nível mínimo Rubi, fora da coleção
   const has = (cap, id) => league.classPool(ash, cap).some((k) => k.id === id);
   assert.deepEqual([has(5, 25), has(5, 10025), has(6, 25), has(6, 10025)], [true, false, false, true]);
 });
+
+test('rival: quem mais venceu o jogador; no empate, o mais recente', () => {
+  assert.equal(league.rivalOf(undefined), null);
+  assert.equal(league.rivalOf({ nao_existe: 9 }), null);
+  assert.deepEqual(league.rivalOf({ misty: 3, brock: 1 }), { id: 'misty', name: 'Misty', losses: 3 });
+  assert.equal(league.rivalOf({ misty: 2, brock: 2 }).id, 'brock');
+});

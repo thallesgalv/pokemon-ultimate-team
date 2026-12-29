@@ -23,8 +23,15 @@ test('defesa do título: 1, 3, 5 e 10 seguidas', () => {
 
 test('total de conquistas e de essência igual ao do GAME_DESIGN.md', () => {
   const l = list({});
-  assert.equal(l.length, 152);
-  assert.equal(l.reduce((n, a) => n + ACH_LEVELS[a[6] || 0].essence, 0), 30150);
+  assert.equal(l.length, 154);
+  assert.equal(l.reduce((n, a) => n + ACH_LEVELS[a[6] || 0].essence, 0), 30650);
+});
+
+test('Ash em Johto: a partir da Copa Ouro, feita com uma vitória', () => {
+  const a = (st) => list(st).find((x) => x[1] === 'Ash em Johto');
+  assert.equal(a({})[2], 'Vença na Copa Ouro ou acima com Pikachu, Cyndaquil, Totodile, Bayleef, Noctowl e Heracross');
+  assert.ok(a({})[3] < a({})[4]);
+  assert.ok(a({ styleWins: { ash_johto: 1 } })[3] >= 1);
 });
 
 test('insígnia: basta vencer o líder na maior dificuldade dele, e cada uma tem sprite', () => {
@@ -55,7 +62,7 @@ test('conquista renomeada continua feita no save antigo', () => {
   assert.equal(migrateSave(s), s);
 });
 
-test('Seu ginásio: 1, 5, 50 e 100 vitórias como Líder de Ginásio', () => {
+test('Seu ginásio: 1, 5, 50, 100 e 300 vitórias como Líder de Ginásio', () => {
   const done = (gymWins) => list({ gymWins }).filter((a) => a[0] === 'Seu ginásio' && a[3] >= a[4]).length;
-  assert.deepEqual([0, 1, 5, 49, 50, 100].map(done), [0, 1, 2, 2, 3, 4]);
+  assert.deepEqual([0, 1, 5, 49, 50, 100, 299, 300].map(done), [0, 1, 2, 2, 3, 4, 4, 5]);
 });

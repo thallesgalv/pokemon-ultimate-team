@@ -113,10 +113,9 @@ function upgradeCard(d, r) {
   bumpStats((st) => { st.upgrades = (st.upgrades || 0) + 1; }); // conquistas de aprimorar
   return true;
 }
-// Energia: cada batalha gasta 1; volta 1 a cada ~3 min de tempo real, até 234 (0 a 234 em 12 h).
-// 234 = sessão de 2h30 no ritmo observado (~1,9 batalha por minuto), contando o que recarrega durante a sessão.
-const ENERGY_MAX = 234;
-const ENERGY_MS = Math.round((12 * 60 * 60 * 1000) / ENERGY_MAX); // 0 ao máximo em 12 h
+// Energia: cada batalha gasta 1; volta 1 a cada 10 min de tempo real, até 250 (0 a 250 em ~41h40).
+const ENERGY_MAX = 250;
+const ENERGY_MS = 10 * 60 * 1000; // 0 ao máximo em ~41h40
 function energyNow() {
   const e = loadSave().energy;
   const now = Date.now();

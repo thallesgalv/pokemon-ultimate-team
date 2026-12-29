@@ -30,10 +30,10 @@ export const PHASE_OFFSET = [-10, -8, -6, -4, -2, 0, 2, 4];
 // Classes de treinador: cada uma com a lista de Pokémon que pode usar (números da Pokédex).
 // sprite: reservado para o sprite de treinador da 4ª geração (ainda sem imagem).
 export const TRAINER_CLASSES = [
-  { id: "bugsy", name: "Bugsy", title: "Líder", sprite: null, pokemon: [10, 11, 12, 13, 14, 15, 46, 47, 48, 49, 123, 127, 165, 166, 167, 168, 193, 204, 205, 212, 213, 214] },
+  { id: "bugsy", name: "Bugsy", title: "Líder", sprite: null, pokemon: [10, 11, 12, 13, 14, 15, 46, 47, 48, 49, 71, 123, 127, 165, 166, 167, 168, 169, 193, 204, 205, 212, 213, 214] },
   { id: "fisherman", name: "Pescador", sprite: null, pokemon: [72, 73, 90, 91, 98, 99, 116, 117, 118, 119, 120, 121, 129, 130, 170, 171, 211, 223, 224] },
   { id: "sailor", name: "Marinheiro", sprite: null, pokemon: [7, 8, 9, 16, 17, 18, 54, 55, 60, 61, 62, 66, 67, 68, 79, 80, 86, 87, 90, 91, 102, 103, 116, 117, 134, 170, 171, 194, 195, 199, 211, 222, 223, 224, 226, 230] },
-  { id: "falkner", name: "Falkner", title: "Líder", sprite: null, pokemon: [16, 17, 18, 21, 22, 41, 42, 83, 84, 85, 163, 164, 169, 225, 227] },
+  { id: "falkner", name: "Falkner", title: "Líder", sprite: null, pokemon: [16, 17, 18, 21, 22, 42, 83, 84, 85, 142, 163, 164, 169, 178, 225, 227] },
   { id: "hiker", name: "Montanhista", sprite: null, pokemon: [27, 28, 31, 34, 41, 42, 50, 51, 56, 57, 66, 67, 68, 74, 75, 76, 95, 104, 105, 111, 112, 138, 139, 140, 141, 142, 185, 208, 218, 219, 246, 247, 248] },
   { id: "ruin_maniac", name: "Maníaco por Ruínas", sprite: null, pokemon: [41, 42, 74, 75, 76, 95, 111, 112, 138, 139, 140, 141, 142, 169, 185, 201, 218, 219] },
   { id: "black_belt", name: "Faixa Preta", sprite: null, pokemon: [56, 57, 62, 66, 67, 68, 106, 107, 236, 237] },
@@ -50,18 +50,18 @@ export const TRAINER_CLASSES = [
   { id: "gardener", name: "Jardineira", sprite: null, pokemon: [1, 2, 3, 43, 44, 45, 46, 47, 69, 70, 71, 102, 103, 114, 152, 153, 154, 182, 187, 188, 189, 191, 192] },
   { id: "beast_tamer", name: "Domador", title: "", sprite: null, pokemon: [22, 78, 115, 127, 128, 203, 210, 216, 217, 232, 234] },
   { id: "farmer", name: "Fazendeiro", title: "", sprite: null, pokemon: [13, 14, 15, 43, 44, 45, 69, 70, 71, 77, 78, 83, 84, 85, 127, 128, 179, 180, 181, 182, 191, 192, 242] },
-  { id: "brock", name: "Brock", title: "Líder", sprite: null, pokemon: [37, 38, 41, 42, 74, 75, 76, 95, 111, 112, 169, 185, 204, 205, 208] },
+  { id: "brock", name: "Brock", title: "Líder", sprite: null, pokemon: [37, 38, 41, 42, 74, 75, 76, 95, 111, 112, 169, 185, 204, 205, 208, 248] },
   { id: "misty", name: "Misty", title: "Líder", sprite: null, pokemon: [54, 55, 60, 61, 62, 116, 117, 118, 119, 120, 121, 130, 131, 134, 175, 176, 183, 184, 186, 222, 230] },
-  { id: "lt_surge", name: "Lt. Surge", title: "Líder", sprite: null, pokemon: [22, 26, 81, 82, 100, 101, 125, 135] },
-  { id: "erika", name: "Erika", title: "Líder", sprite: null, pokemon: [1, 2, 43, 44, 45, 46, 47, 69, 70, 71, 102, 103, 114, 182, 191, 192] },
-  { id: "koga", name: "Koga", title: "Líder", sprite: null, pokemon: [29, 30, 31, 32, 33, 34, 41, 42, 48, 49, 73, 88, 89, 109, 110, 168, 169] },
-  { id: "sabrina", name: "Sabrina", title: "Líder", sprite: null, pokemon: [49, 63, 64, 65, 80, 93, 96, 97, 122, 124, 196] },
-  { id: "blaine", name: "Blaine", title: "Líder", sprite: null, pokemon: [37, 38, 58, 59, 77, 78, 111, 112, 126, 136] },
-  { id: "giovanni", name: "Giovanni", title: "Líder", sprite: null, pokemon: [31, 33, 34, 53, 68, 76, 91, 99, 111, 112, 115, 128, 150] },
-  { id: "whitney", name: "Whitney", title: "Líder", sprite: null, pokemon: [35, 36, 39, 40, 53, 108, 113, 122, 161, 162, 173, 174, 175, 176, 183, 184, 209, 210, 241, 242] },
+  { id: "lt_surge", name: "Lt. Surge", title: "Líder", sprite: null, pokemon: [20, 21, 22, 26, 68, 81, 82, 100, 101, 125, 135, 171, 179, 180, 181] },
+  { id: "erika", name: "Erika", title: "Líder", sprite: null, pokemon: [1, 2, 3, 35, 36, 43, 44, 45, 46, 47, 69, 70, 71, 102, 103, 114, 173, 182, 187, 188, 189, 191, 192] },
+  { id: "koga", name: "Koga", title: "Líder", sprite: null, pokemon: [15, 24, 30, 31, 33, 34, 41, 42, 48, 49, 73, 88, 89, 100, 109, 110, 123, 168, 169, 205] },
+  { id: "sabrina", name: "Sabrina", title: "Líder", sprite: null, pokemon: [49, 55, 63, 64, 65, 80, 93, 96, 97, 122, 124, 196, 199, 202] },
+  { id: "blaine", name: "Blaine", title: "Líder", sprite: null, pokemon: [37, 38, 58, 59, 77, 78, 84, 85, 111, 112, 126, 136, 157, 218, 219] },
+  { id: "giovanni", name: "Giovanni", title: "Líder", sprite: null, pokemon: [31, 33, 34, 51, 53, 67, 68, 76, 91, 99, 111, 112, 115, 128, 150] },
+  { id: "whitney", name: "Whitney", title: "Líder", sprite: null, pokemon: [30, 31, 35, 36, 39, 40, 53, 108, 113, 115, 122, 161, 162, 173, 174, 175, 176, 183, 184, 203, 209, 210, 216, 217, 241, 242] },
   { id: "jasmine", name: "Jasmine", title: "Líder", sprite: null, pokemon: [81, 82, 181, 205, 208, 212, 227] },
-  { id: "pryce", name: "Pryce", title: "Líder", sprite: null, pokemon: [87, 91, 124, 131, 215, 221, 225] },
-  { id: "clair", name: "Clair", title: "Líder", sprite: null, pokemon: [9, 117, 124, 130, 148, 149, 226, 230] },
+  { id: "pryce", name: "Pryce", title: "Líder", sprite: null, pokemon: [86, 87, 91, 124, 131, 199, 215, 220, 221, 225] },
+  { id: "clair", name: "Clair", title: "Líder", sprite: null, pokemon: [9, 117, 124, 130, 147, 148, 149, 226, 230] },
   { id: "chuck", name: "Chuck", title: "Líder", sprite: null, pokemon: [57, 62, 67, 68, 106, 107, 112, 128, 210, 232, 237] },
   { id: "morty", name: "Morty", title: "Líder", sprite: null, pokemon: [37, 38, 92, 93, 94, 96, 97, 104, 105, 163, 164, 198, 200] },
   { id: "lorelei", name: "Lorelei", title: "Elite 4", sprite: null, pokemon: [80, 87, 91, 124, 131, 134] },
@@ -131,3 +131,14 @@ export const LEADERS = TRAINER_CLASSES.filter((c) => c.title === 'Líder').map((
 // Maior dificuldade de cada treinador: a copa mais alta em que ele aparece (índice em CUPS).
 export const TOP_CUP = {};
 TRAINER_CLASSES.forEach((c) => { const cups = cupsOf(c); if (cups.length) TOP_CUP[c.id] = cups[cups.length - 1]; });
+
+// Rival: o treinador que mais venceu o jogador. losses = stats.trainerLosses ({ id: derrotas }), com quem venceu
+// por último no fim da lista; no empate, fica o mais recente.
+export function rivalOf(losses) {
+  let best = null;
+  Object.entries(losses || {}).forEach(([id, n]) => {
+    const c = TRAINER_CLASSES.find((x) => x.id === id);
+    if (c && n > 0 && (!best || n >= best.losses)) best = { id, name: c.name, losses: n };
+  });
+  return best;
+}

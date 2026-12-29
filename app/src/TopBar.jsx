@@ -8,8 +8,8 @@ import { heldWallet } from './walletHold.js';
 
 const SAVE_KEY = 'put-prototipo-v1';
 const START_GOLD = 20;
-const ENERGY_MAX = 234;
-const ENERGY_MS = Math.round((12 * 60 * 60 * 1000) / ENERGY_MAX); // 0 ao máximo em 12 h
+const ENERGY_MAX = 250;
+const ENERGY_MS = 10 * 60 * 1000; // 0 ao máximo em ~41h40
 
 function loadSave() {
   try { return JSON.parse(window.localStorage.getItem(SAVE_KEY) || '{}') || {}; } catch (e) { return {}; }

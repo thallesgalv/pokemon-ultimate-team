@@ -34,7 +34,8 @@ export const STYLE_TEAMS = [
   ['bruno', 'À moda Bruno', [68, 95, 106, 107, 208, 237]],
   ['agatha', 'À moda Agatha', [24, 42, 93, 94, 105, 110]],
   ['lance', 'À moda Lance', [6, 130, 142, 148, 149, 230]],
-  ['ash_classic', 'Eu escolho você!', [25, 12, 17, 4, 1, 7], 2] // time clássico do Ash, da Copa Ouro para cima
+  ['ash_classic', 'Eu escolho você!', [25, 12, 17, 4, 1, 7], 2], // time clássico do Ash, da Copa Ouro para cima
+  ['ash_johto', 'Ash em Johto', [25, 155, 158, 153, 164, 214], 2]
 ];
 export const styleMinCup = (t) => (t[3] ?? STYLE_MIN_CUP);
 // Especialista de tipo: só conta vitória a partir desta copa (6 = Ametista)
@@ -182,7 +183,7 @@ export function achList(ctx) {
     ['will', 'koga', 'bruno', 'karen']);
 
   // modo Líder de Ginásio: o jogador defende o próprio ginásio (gymWins); o shiny é o prêmio de 100 vitórias com um tipo
-  [[1, 'Líder estreante', E], [5, 'Ginásio respeitado', M], [50, 'Fortaleza', D], [100, 'Ginásio lendário', X]].forEach(([n, name, lvl]) =>
+  [[1, 'Líder estreante', E], [5, 'Ginásio respeitado', M], [50, 'Fortaleza', D], [100, 'Ginásio lendário', X], [300, 'Ginásio invencível', X]].forEach(([n, name, lvl]) =>
     add('Seu ginásio', name, 'Vença ' + n + (n === 1 ? ' desafio' : ' desafios') + ' como Líder de Ginásio', st.gymWins || 0, n, null, lvl));
   add('Seu ginásio', 'Que brilho é esse?', 'Obtenha 1 Pokémon shiny', shinyCount(), 1, null, X);
 

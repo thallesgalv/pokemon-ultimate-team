@@ -178,10 +178,9 @@ function upgradeCard(d, r) {
   bumpStats((st) => { st.upgrades = (st.upgrades || 0) + 1; }); // conquistas de aprimorar
   return true;
 }
-// Energia: cada batalha gasta 1; volta 1 a cada ~3 min de tempo real, até 234 (0 a 234 em 12 h).
-// 234 = sessão de 2h30 no ritmo observado (~1,9 batalha por minuto), contando o que recarrega durante a sessão.
-const ENERGY_MAX = 234;
-const ENERGY_MS = Math.round((12 * 60 * 60 * 1000) / ENERGY_MAX); // 0 ao máximo em 12 h
+// Energia: cada batalha gasta 1; volta 1 a cada 10 min de tempo real, até 250 (0 a 250 em ~41h40).
+const ENERGY_MAX = 250;
+const ENERGY_MS = 10 * 60 * 1000; // 0 ao máximo em ~41h40
 function energyNow() {
   const e = loadSave().energy;
   const now = Date.now();
@@ -705,6 +704,13 @@ class Component extends DCLogic {
       if (gym) { /* o título não está em jogo */ }
       else if (!out.won) s.defenseStreak = 0;
       else if (defense) { s.defenseStreak = (s.defenseStreak || 0) + 1; s.bestDefenseStreak = Math.max(s.bestDefenseStreak || 0, s.defenseStreak); }
+      // derrotas para cada treinador: o Rival do Perfil. Sai e volta para o fim da lista, que fica em ordem de quem venceu por último
+      if (!out.won && !gym) {
+        const n = ((s.trainerLosses || {})[foe.cls] || 0) + 1;
+        s.trainerLosses = Object.assign({}, s.trainerLosses);
+        delete s.trainerLosses[foe.cls];
+        s.trainerLosses[foe.cls] = n;
+      }
       if (!out.won && run.phase === LAST) s.finalsLost++; // final perdida (conquista Ash Ketchum)
       if (gym && out.won) s.gymWins = (s.gymWins || 0) + 1; // desafios vencidos como Líder de Ginásio
       if (champion) s.titles++;
@@ -993,7 +999,7 @@ class Component extends DCLogic {
     this.setState({ lobbyDrag: { from: o.p, dx, dy, over: over === o.p ? null : over } });
   }
 
-  lobbyUp() {
+  lobbyUp(e) {
     window.removeEventListener('pointermove', this.onLobbyMove);
     window.removeEventListener('pointerup', this.onLobbyUp);
     window.removeEventListener('pointercancel', this.onLobbyUp);
@@ -1003,7 +1009,8 @@ class Component extends DCLogic {
     this.lobbyJustDragged = true;
     setTimeout(() => { this.lobbyJustDragged = false; }, 0);
     const drag = this.state.lobbyDrag;
-    if (drag && drag.over !== null && drag.over !== undefined) {
+    const cancelled = e && e.type === 'pointercancel'; // o dedo passou a rolar a janela: não troca nada
+    if (!cancelled && drag && drag.over !== null && drag.over !== undefined) {
       const slots = savedTeam();
       const x = slots[drag.from]; slots[drag.from] = slots[drag.over]; slots[drag.over] = x;
       this.setLobbyTeam(slots, { lobbyDrag: null }); // a ordem vale para Meu Time também
@@ -1281,7 +1288,7 @@ class Component extends DCLogic {
       // HP final de cada carta, refazendo os eventos
       const left = [result.mine, result.theirs].map((team) => team.map((k) => BY_ID[k.id][4][k.rarity][0]));
       o.events.forEach((e) => { left[1 - e.side][e.di] = e.hp; });
-      // Destaques do seu time: MVP (mais nocautes), atacante (mais dano causado) e defensor (mais dano aguentado) — um selo por Pokémon
+      // Destaques do seu time: MVP (mais nocautes), atacante (mais dano causado) e tanque (mais dano aguentado) — um selo por Pokémon
       const withBadges = (vals, events) => {
         const st = vals.map(() => ({ kos: 0, dmg: 0, took: 0 }));
         (events || []).forEach((e) => {
@@ -1301,7 +1308,7 @@ class Component extends DCLogic {
         const tags = {};
         if (mvp >= 0 && st[mvp].kos > 0) tags[mvp] = ['MVP', '#FFD45C', '#12141A', st[mvp].kos + (st[mvp].kos === 1 ? ' nocaute' : ' nocautes')];
         if (dano >= 0 && !tags[dano]) tags[dano] = ['ATACANTE', '#7EE2A8', '#12141A', 'Mais dano causado: ' + st[dano].dmg];
-        if (tank >= 0 && !tags[tank]) tags[tank] = ['DEFENSOR', '#8AB4FF', '#12141A', 'Mais dano aguentado: ' + st[tank].took];
+        if (tank >= 0 && !tags[tank]) tags[tank] = ['TANQUE', '#8AB4FF', '#12141A', 'Mais dano aguentado: ' + st[tank].took];
         return vals.map((v, i) => {
           const t = tags[i];
           return Object.assign(v, t

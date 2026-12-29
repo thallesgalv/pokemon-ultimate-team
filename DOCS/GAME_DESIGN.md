@@ -615,7 +615,7 @@ Os prêmios seguem a mesma escala da batalha rápida: **2× a recompensa do tier
 
 ### 9.4 Conquistas e nível de treinador
 
-A tela **Perfil** (`screens/conquistas.jsx`, `#perfil`) tem 3 abas. **Perfil:** nível de treinador, sorte, insígnias, **Favoritos** (os 6 Pokémon com mais batalhas, contadas em `stats.used`), o **modo leve** (`app/src/lite.js`, desliga os efeitos contínuos; é do aparelho, fora do save) e o botão de resetar. **Estatísticas:** winrate, torneios, pacotes, Pokédex, sequência de defesas como Campeão Mundial (atual e recorde) e shinies resgatados.
+A tela **Perfil** (`screens/conquistas.jsx`, `#perfil`) tem 3 abas. **Perfil:** nível de treinador, sorte, insígnias, **Favoritos** (os 6 Pokémon com mais batalhas, contadas em `stats.used`), o **Rival** (o treinador com mais vitórias contra o jogador, em `stats.trainerLosses`; empate fica com o mais recente; os desafiantes do Líder de Ginásio não contam), o **modo leve** (`app/src/lite.js`, desliga os efeitos contínuos; é do aparelho, fora do save) e o botão de resetar. **Estatísticas:** winrate, torneios, pacotes, Pokédex, sequência de defesas como Campeão Mundial (atual e recorde) e shinies resgatados.
 
 A aba **Conquistas** lista objetivos calculados a partir do save (coleção, batalhas, torneios, loja). Um aviso desce do topo quando uma conquista fecha.
 
@@ -637,15 +637,15 @@ A aba **Conquistas** lista objetivos calculados a partir do save (coleção, bat
 |---|---|---|---|---|---|---|---|
 | ×0,7 | ×0,8 | ×0,9 | ×1 | ×1,25 | ×1,5 | ×2 | ×3 |
 
-**Recompensa:** cada conquista tem uma dificuldade e paga essência ao ser feita: **Fácil 50, Médio 100, Difícil 300, Muito difícil 400** (152 conquistas, 30.150 no total). Só paga as feitas a partir da v1.11; as que o jogador já tinha não pagam. A tela agrupa por categoria ou por dificuldade.
+**Recompensa:** cada conquista tem uma dificuldade e paga essência ao ser feita: **Fácil 50, Médio 100, Difícil 300, Muito difícil 400** (154 conquistas, 30.650 no total). Só paga as feitas a partir da v1.11; as que o jogador já tinha não pagam. A tela agrupa por categoria ou por dificuldade, e a aba Incompletas mostra só as pendentes, por categoria.
 
 Grupos principais:
 - **Coleção:** espécies (25, metade, todas), cartas **raras ou lendárias** (10, 50, 100, todas), lendárias (1, 10, 50, 100, todas), carta de nível Ouro … Diamante (ou acima), e grupos de Pokémon em qualquer raridade: Iniciais (os 18 de Kanto e Johto), Eeveelutions (Eevee e as 5 evoluções), Mew e Mewtwo, Colecionador (pássaros lendários e Lugia), Torre Queimada (cães lendários e Ho-Oh), Verdadeiro Rocket (Ekans, Arbok, Koffing, Weezing e Meowth), Pataquada (Farfetch’d, Psyduck e Golduck), Jurassic Park (os fósseis e Aerodactyl), Faixa preta (Tyrogue e os Hitmon), Lendas de Kanto e Johto (os 11 lendários), Time clássico do Ash, Família Nido (as 6 espécies) e Berçário (os 8 bebês de Johto). Também aprimorar cartas com essência (1, 5, 10 e 50).
 - **Pokédex regional:** metade e todas de Kanto e de Johto.
 - **Batalha:** vitórias, sequências, vitória sem perder ninguém, e turmas de treinadores: **LHPC** (Careca, Borracha, Mureta, Potro, Jake e Garra), **CAP** (Careca, Caioshow e Luquinhas), **Ilha do Mewtwo** (Neesha, Fergus, Corey e Raymond), **Ilhas Laranja** (Tracey, Drake e Rudy), **Ash e seus amigos** (Ash, Misty, Brock, Tracey e Professor Carvalho) e **Equipe Rocket** (Jessie & James e Giovanni), cada um na maior dificuldade dele; **Por um fio** (vencer com 1 de pé), **Davi contra Golias** (vencer um time com OVR 5+ acima), **Carecofobia** (vencer o Careca 10 vezes), **Ash Ketchum** (perder 10 finais) e **Batalha do século** (derrubar um Metapod com um Metapod).
-- **À moda:** vencer com um time fixo de 6 Pokémon ligado a um treinador (Careca, Borracha, Potro, Garra, Jake, Caioshow, Luquinhas, Mureta, Neesha, Fergus, Corey, Lorelei, Bruno, Agatha e Lance), na Copa Diamante. Os 6 aparecem na descrição. **Eu escolho você!** é o time clássico do Ash, a partir da Copa Ouro.
+- **À moda:** vencer com um time fixo de 6 Pokémon ligado a um treinador (Careca, Borracha, Potro, Garra, Jake, Caioshow, Luquinhas, Mureta, Neesha, Fergus, Corey, Lorelei, Bruno, Agatha e Lance), na Copa Diamante. Os 6 aparecem na descrição. **Eu escolho você!** é o time clássico do Ash, a partir da Copa Ouro. **Ash em Johto** (Pikachu, Cyndaquil, Totodile, Bayleef, Noctowl e Heracross) também vale a partir da Ouro.
 - **Um tipo só / Um nível só:** vencer com os 6 do mesmo tipo (na Copa Ametista ou acima) ou da mesma cor de carta.
-- **Seu ginásio:** 1, 5, 50 e 100 desafios vencidos no modo Líder de Ginásio (`stats.gymWins`), e obter 1 shiny.
+- **Seu ginásio:** 1, 5, 50, 100 e 300 desafios vencidos no modo Líder de Ginásio (`stats.gymWins`), e obter 1 shiny.
 - **Líderes de Ginásio:** a insígnia de cada líder, vencendo-o na maior dificuldade dele (as 16 aparecem no resumo da tela, em silhueta até serem ganhas), e **Ginásios de Kanto**, **Ginásios de Johto**, **Elite 4: Kanto** (Lorelei, Bruno, Agatha e Lance) e **Elite 4: Johto** (Will, Koga, Bruno e Karen): todos vencidos na **maior dificuldade** de cada um, isto é, a copa mais alta em que o treinador pode aparecer (quase sempre a Copa Diamante; a Whitney vai só até a Copa Ametista).
 - **Torneios:** vencer cada copa e defender o título de Campeão Mundial: **O cinturão fica** (1 vez), **Aqui não, desafiante** (3 seguidas), **Dono do trono** (5) e **Lenda invicta** (10). Qualquer derrota zera a sequência.
 - **Loja** (pacotes abertos até 5k, moedas acumuladas até 500kk).

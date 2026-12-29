@@ -17,7 +17,7 @@ Os sprites de treinadores (os dos adversários e os que o jogador escolhe em Con
 O sprite de Jessie & James é arte de fã de **@Pixelheim** (DeviantArt e Instagram). O do Richie é de
 **[saef1234](https://www.deviantart.com/saef1234/art/Pokemon-Ritchie-sprite-sheet-184762698)** (DeviantArt). Os da Agatha e da Lorelei (animados, DeviantArt, ids `dakjwdn` e `dmp00lh`) e o do
 Ash também são artes de fã, de autores ainda não identificados. Ash:
-(https://pbs.twimg.com/media/FaIjJ0zXEAgenEX?format=png). O do Tracey (DeviantArt, id `d3flze6`) também é arte de fã sem autor identificado. O do Professor Carvalho veio do [Pokémon Showdown](https://play.pokemonshowdown.com/sprites/trainers/).
+(https://pbs.twimg.com/media/FaIjJ0zXEAgenEX?format=png). O do Tracey (DeviantArt, id `d3flze6`) também é arte de fã sem autor identificado. Os do Professor Carvalho e do Garra (Poké Maniac, HeartGold/SoulSilver) vieram do [Pokémon Showdown](https://play.pokemonshowdown.com/sprites/trainers/).
 
 Pokémon é marca registrada da Nintendo, Game Freak e The Pokémon Company.
 
