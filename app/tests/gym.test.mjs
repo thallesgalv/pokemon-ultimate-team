@@ -1,13 +1,10 @@
 // Líder de Ginásio: OVR sorteado sempre possível e desafiante com 2 Pokémon de vantagem.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { DATA } from '../src/species-data.js';
 import { sharedTypes, gymRange, drawGymCap, buildChallenger, foeOvrFor, isCounter, GYM_MIN_OVR, GYM_MAX_OVR } from '../src/gym.js';
+import { eff } from '../src/types.js';
 
-const src = readFileSync(new URL('../src/screens/batalhar.jsx', import.meta.url), 'utf8');
-const a = src.indexOf('const CHART = {'), b = src.indexOf('const COLS', a);
-const eff = new Function(src.slice(a, b) + '\nreturn eff;')();
 const typesOf = (id) => DATA.find((d) => d[0] === id)[2].split('/');
 
 test('tipos em comum', () => {

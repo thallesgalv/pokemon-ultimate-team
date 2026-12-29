@@ -8,6 +8,13 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.7.0 — 2026-12-29
+
+- A janela de trocar carta, em Antes da batalha e em Meu Time, abre bem mais rápido, mesmo com a coleção cheia.
+- A Pokédex abre mais rápido.
+- Ao ganhar uma insígnia, o aviso de conquista mostra a imagem dela no lugar do troféu.
+- A janela de consolação agora mostra o máximo certo de energia: 250.
+
 ## v2.6.0 — 2026-12-29
 
 - A janela Antes da batalha ficou mais baixa: cabe inteira em mais celulares, sem precisar rolar.

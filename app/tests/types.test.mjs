@@ -9,19 +9,20 @@
 // - Normal contra Fantasma (imunes um ao outro): a batalha termina normalmente, sem ficar presa.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DATA } from '../src/species-data.js';
+import { CHART, eff } from '../src/types.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REF = JSON.parse(readFileSync(join(HERE, 'fixtures', 'pokeapi-gen2.json'), 'utf8'));
 const TYPES = Object.keys(REF.chart);
-const SCREENS = ['batalhar', 'time', 'conquistas'].map((n) => join(HERE, '..', 'src', 'screens', n + '.jsx'));
+const SCREENS_DIR = join(HERE, '..', 'src', 'screens');
 const BY_ID = {};
 DATA.forEach((d) => { BY_ID[d[0]] = d; });
 
-// Recorta um trecho de código de uma tela (a tabela e as funções ficam no próprio .jsx).
+// Recorta um trecho de código de uma tela (o motor da batalha fica no próprio .jsx).
 function slice(src, start, end) {
   const i = src.indexOf(start);
   assert.ok(i >= 0, 'não achei "' + start + '"');
@@ -29,15 +30,6 @@ function slice(src, start, end) {
   assert.ok(j >= 0, 'não achei o fim de "' + start + '"');
   return src.slice(i, j + end.length);
 }
-function loadScreen(file) {
-  const src = readFileSync(file, 'utf8');
-  const chartSrc = slice(src, 'const CHART = {', '\n};');
-  return Object.assign(new Function(chartSrc + '\nreturn { CHART };')(), { src });
-}
-const screens = SCREENS.map((f) => Object.assign(loadScreen(f), { file: f.split('/').pop() }));
-const { CHART } = screens[0];
-// o multiplicador usado na batalha (com a imunidade em ×0,15)
-const eff = new Function('CHART', slice(screens[0].src, 'const IMMUNE_MULT', '\n}') + '\nreturn eff;')(CHART);
 
 // multiplicador esperado, pelas regras do jogo, a partir da referência
 const refOne = (atk, def) => { const v = REF.chart[atk][def]; return v === undefined ? 1 : v; };
@@ -45,8 +37,8 @@ const IMMUNE = 0.15;
 const refEff = (atk, defTypes) => defTypes.reduce((m, d) => m * (refOne(atk, d) || IMMUNE), 1);
 const fmt = (x) => String(x).replace('.', ',');
 
-test('as telas usam a mesma tabela de tipos', () => {
-  for (const s of screens.slice(1)) assert.deepEqual(s.CHART, CHART, s.file + ' tem uma tabela diferente da de batalhar.jsx');
+test('nenhuma tela tem cópia própria da tabela de tipos', () => {
+  for (const f of readdirSync(SCREENS_DIR)) assert.doesNotMatch(readFileSync(join(SCREENS_DIR, f), 'utf8'), /const CHART\b|function eff\(/, f + ': use src/types.js');
 });
 
 test('a tabela tem exatamente os 17 tipos da geração 2', () => {
@@ -111,11 +103,10 @@ test('exemplos conhecidos de tipo duplo', () => {
 });
 
 function loadSimulate() {
-  const src = screens[0].src;
-  const code = slice(src, 'const CHART = {', '\n};') + '\n' + slice(src, 'const IMMUNE_MULT', '\n}') + '\n' +
-    slice(src, 'function fighter(k) {', '\n}') + '\n' +
+  const src = readFileSync(join(SCREENS_DIR, 'batalhar.jsx'), 'utf8');
+  const code = slice(src, 'function fighter(k) {', '\n}') + '\n' +
     slice(src, 'function simulate(mine, theirs, rand) {', '\n}') + '\nreturn simulate;';
-  return new Function('BY_ID', code)(BY_ID);
+  return new Function('BY_ID', 'eff', code)(BY_ID, eff);
 }
 // gerador aleatório com semente, para os testes serem repetíveis
 function rng(seed) { let x = seed >>> 0 || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
