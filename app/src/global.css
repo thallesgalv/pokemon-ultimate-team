@@ -1,5 +1,6 @@
 /* A página nunca rola nem "estica" (elástico do iOS/Android): fica presa na tela.
    Só o miolo de cada tela (o <main> com rolagem) se move; cabeçalho e menu ficam parados. */
+html { -webkit-tap-highlight-color: transparent; } /* sem o clarão do navegador ao tocar */
 html, body { margin: 0; height: 100%; overflow: hidden; background: #0B0D12; color: #F2F3F5; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; overscroll-behavior: none; }
 body { position: fixed; inset: 0; }
 #root { height: 100%; display: flex; justify-content: center; }
@@ -68,7 +69,7 @@ body { position: fixed; inset: 0; }
 .sheet-bg>section{border-top:3px solid #FFD45C;animation:sheet-up .3s cubic-bezier(.2,.8,.2,1)}
 .sheet-bg>section[role=alertdialog]{border-top-color:#FF6B6B} /* confirmação de algo que não dá para desfazer */
 /* Tela baixa: a janela encolhe até caber (a faixa em cima, que fecha no toque, continua) e rola por dentro, com uma
-   barra fina que só existe quando há o que rolar. O título e o botão principal ficam sempre à vista. */
+   barra fina que só aparece enquanto se rola. O título e o botão principal ficam sempre à vista. */
 .sheet-bg>button{min-height:12px!important}
 .sheet-bg>section{min-height:0;overflow:hidden auto;overscroll-behavior:contain}
 .sheet-bg>section>:not([style*="overflow-y: auto"]){flex-shrink:0}
@@ -82,7 +83,16 @@ body { position: fixed; inset: 0; }
   .sheet-bg>section>[style*="overflow-y: auto"]{flex:none!important;max-height:none!important;overflow:visible!important}
 }
 .sheet-bg>section::-webkit-scrollbar{width:4px}
-.sheet-bg>section::-webkit-scrollbar-thumb{border-radius:2px;background:#4A5060}
+/* o espaço da barra é fixo, então o conteúdo não se mexe quando ela aparece; data-scrolling vem de scrollbars.js */
+.sheet-bg>section::-webkit-scrollbar-thumb{border-radius:2px;background:transparent}
+.sheet-bg>section[data-scrolling]::-webkit-scrollbar-thumb,.sheet-bg>section::-webkit-scrollbar-thumb:hover{background:#4A5060}
+/* efeitos das cartas: desligados enquanto a janela sobe (.settling, PagedGrid.jsx), entram com um fade quando ela para; e
+   parados na janela coberta por outra. Cada um é uma camada a mais para o aparelho compor, e a subida piscava com cartas por pintar */
+.card-shine,.cardfx-aura,.cardfx-glow,.cardfx-foil,.cardfx-zap{transition:opacity .25s}
+.settling :is(.card-shine,.cardfx-aura,.cardfx-glow,.cardfx-foil,.cardfx-zap){opacity:0;animation:none!important}
+.settling .cardfx-zap path,.settling .frame-tier::before{animation:none!important}
+.sheet-bg:has(~.sheet-bg) :is(.card-shine,.cardfx-aura,.cardfx-glow,.cardfx-foil,.cardfx-zap path){animation-play-state:paused!important}
+.sheet-bg:has(~.sheet-bg) .frame-tier::before{animation-play-state:paused!important}
 @keyframes sheet-bg{from{background-color:transparent}}
 @keyframes sheet-up{from{transform:translateY(100%)}}
 @media (prefers-reduced-motion:reduce){.sheet-bg,.sheet-bg>section{animation:none}}

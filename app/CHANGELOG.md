@@ -8,6 +8,12 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.8.0 — 2026-12-29
+
+- A tela do celular não apaga mais enquanto o jogo está aberto, em qualquer tela (antes, só na batalha). Depois de 5 minutos sem tocar, volta ao normal. Dá para desligar em Perfil, na opção Manter tela ligada.
+- Nas janelas, a barra de rolagem só aparece enquanto você rola.
+- Tocar numa carta para trocar, em Antes da batalha, não faz mais a tela piscar.
+
 ## v2.7.0 — 2026-12-29
 
 - A janela de trocar carta, em Antes da batalha e em Meu Time, abre bem mais rápido, mesmo com a coleção cheia.

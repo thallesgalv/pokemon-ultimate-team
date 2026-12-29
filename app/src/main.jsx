@@ -4,6 +4,8 @@ import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import './global.css';
 import './lite.js'; // aplica o modo leve antes de desenhar
+import './scrollbars.js';
+import './awake.js'; // tela sempre ligada
 import { preloadImages } from './preload.js';
 
 createRoot(document.getElementById('root')).render(<App />);
