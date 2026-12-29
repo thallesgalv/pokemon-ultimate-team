@@ -69,12 +69,13 @@ body { position: fixed; inset: 0; }
 .sheet-bg>section[role=alertdialog]{border-top-color:#FF6B6B} /* confirmação de algo que não dá para desfazer */
 /* Tela baixa: a janela encolhe até caber (a faixa em cima, que fecha no toque, continua) e rola por dentro, com uma
    barra fina que só existe quando há o que rolar. O título e o botão principal ficam sempre à vista. */
-.sheet-bg>button{min-height:24px!important}
+.sheet-bg>button{min-height:12px!important}
 .sheet-bg>section{min-height:0;overflow:hidden auto;overscroll-behavior:contain}
 .sheet-bg>section>:not([style*="overflow-y: auto"]){flex-shrink:0}
 .sheet-bg>section>button:last-child{position:sticky;bottom:0;z-index:8;box-shadow:0 16px 0 16px #1C1F27}
-.sheet-bg>section>div:first-child:has(button[aria-label^=Fechar]){position:sticky;top:0;z-index:9;background:#1C1F27;box-shadow:0 -4px 0 16px #1C1F27}
-/* na antessala que rola, o dedo na vertical rola a janela mesmo em cima das cartas; de lado, arrasta a carta */
+.sheet-bg>section>div:first-child:has(button[aria-label^=Fechar]){position:sticky;top:0;z-index:9;background:#1C1F27;box-shadow:0 -12px 0 12px #1C1F27}
+/* na antessala que rola, o dedo na vertical rola a janela mesmo em cima das cartas; segurar ou puxar de lado pega a carta (batalhar.jsx) */
+[data-lslot]{-webkit-touch-callout:none}
 @media (max-height:900px){.sheet-bg>section [data-lslot]{touch-action:pan-y!important}}
 @media (max-height:780px){
   /* a lista rola junto com a janela, em vez de ter uma rolagem própria espremida */

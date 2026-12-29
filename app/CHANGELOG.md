@@ -8,6 +8,11 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.6.0 — 2026-12-29
+
+- A janela Antes da batalha ficou mais baixa: cabe inteira em mais celulares, sem precisar rolar.
+- Antes da batalha, em telas que rolam: segure a carta um instante (ou puxe de lado) para mudar a ordem do time, sem a janela rolar junto. Deslizar na vertical continua rolando, e perto da borda a janela rola sozinha até a outra fileira.
+
 ## v2.5.0 — 2026-12-29
 
 - Lorelei ganhou reforços: Starmie, Slowking e Piloswine. Agora ela também aparece nas Copas Esmeralda e Diamante, e a conquista Elite 4 de Kanto passa a pedir a vitória sobre ela na Diamante.
