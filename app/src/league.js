@@ -64,7 +64,7 @@ export const TRAINER_CLASSES = [
   { id: "clair", name: "Clair", title: "Líder", sprite: null, pokemon: [9, 117, 124, 130, 147, 148, 149, 226, 230] },
   { id: "chuck", name: "Chuck", title: "Líder", sprite: null, pokemon: [57, 62, 67, 68, 106, 107, 112, 128, 210, 232, 237] },
   { id: "morty", name: "Morty", title: "Líder", sprite: null, pokemon: [37, 38, 92, 93, 94, 96, 97, 104, 105, 163, 164, 198, 200] },
-  { id: "lorelei", name: "Lorelei", title: "Elite 4", sprite: null, pokemon: [80, 87, 91, 124, 131, 134] },
+  { id: "lorelei", name: "Lorelei", title: "Elite 4", sprite: null, pokemon: [80, 87, 91, 121, 124, 131, 134, 199, 221] },
   { id: "bruno", name: "Bruno", title: "Elite 4", sprite: null, pokemon: [57, 67, 68, 76, 95, 106, 107, 112, 208, 237] },
   { id: "agatha", name: "Agatha", title: "Elite 4", sprite: null, pokemon: [24, 42, 45, 65, 93, 94, 105, 110, 200] },
   // 10130 = Gyarados Vermelho (foe-only.js), exclusivo do Lance

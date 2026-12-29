@@ -8,6 +8,13 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.5.0 — 2026-12-29
+
+- Lorelei ganhou reforços: Starmie, Slowking e Piloswine. Agora ela também aparece nas Copas Esmeralda e Diamante, e a conquista Elite 4 de Kanto passa a pedir a vitória sobre ela na Diamante.
+- As conquistas dos Ginásios e da Elite 4 (Kanto e Johto), LHPC e CAP agora dizem na descrição que a vitória é na Copa Diamante.
+- A conquista Ash e seus amigos agora também pede vencer o Gary.
+- Nas conquistas Ilha do Mewtwo, Ilhas Laranja, Ash e seus amigos e Equipe Rocket, cada treinador tem ao lado o ícone da copa em que é preciso vencê-lo.
+
 ## v2.4.0 — 2026-12-29
 
 - Em celulares com a tela baixa, as janelas não cortam mais o conteúdo: elas se ajustam à altura da tela e rolam por dentro.

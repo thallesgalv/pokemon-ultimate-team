@@ -27,6 +27,24 @@ test('total de conquistas e de essência igual ao do GAME_DESIGN.md', () => {
   assert.equal(l.reduce((n, a) => n + ACH_LEVELS[a[6] || 0].essence, 0), 30650);
 });
 
+test('ginásios, Elite 4, LHPC e CAP: a descrição diz a Copa Diamante', () => {
+  const desc = (n) => list({}).find((x) => x[1] === n)[2];
+  assert.equal(desc('Ginásios de Kanto'), 'Vença os 8 líderes de Kanto na Copa Diamante');
+  assert.equal(desc('Ginásios de Johto'), 'Vença os 8 líderes de Johto na Copa Diamante');
+  assert.equal(desc('Elite 4: Kanto'), 'Vença Lorelei, Bruno, Agatha e Lance na Copa Diamante');
+  assert.equal(desc('LHPC'), 'Vença Careca, Borracha, Mureta, Potro, Jake e Garra na Copa Diamante');
+  assert.equal(desc('CAP'), 'Vença Careca, Caioshow e Luquinhas na Copa Diamante');
+  assert.equal(desc('Elite 4: Johto'), 'Vença Will, Koga, Bruno e Karen na Copa Diamante');
+});
+
+test('Ilha do Mewtwo, Ilhas Laranja, Ash e seus amigos e Equipe Rocket: a copa mais alta de cada treinador', () => {
+  ['Ilha do Mewtwo', 'Ilhas Laranja', 'Ash e seus amigos', 'Equipe Rocket'].forEach((n) => {
+    const a = list({}).find((x) => x[1] === n);
+    assert.equal(a[7].length, a[4], n);
+    a[7].forEach(([label, cup]) => { assert.ok(a[2].includes(label), label); assert.ok(cup >= 0 && cup <= 7, label); });
+  });
+});
+
 test('Ash em Johto: a partir da Copa Ouro, feita com uma vitória', () => {
   const a = (st) => list(st).find((x) => x[1] === 'Ash em Johto');
   assert.equal(a({})[2], 'Vença na Copa Ouro ou acima com Pikachu, Cyndaquil, Totodile, Bayleef, Noctowl e Heracross');
@@ -47,7 +65,7 @@ test('insígnia: basta vencer o líder na maior dificuldade dele, e cada uma tem
 
 test('turmas de treinadores (LHPC, CAP, ilhas e amigos do Ash): só contam vitórias na maior dificuldade de cada treinador', () => {
   const teams = { LHPC: ['careca', 'borracha', 'mureta', 'potro', 'jake', 'garra'], CAP: ['careca', 'caioshow', 'luquinhas'], 'Ilha do Mewtwo': ['neesha', 'fergus', 'corey', 'raymond'],
-    'Ilhas Laranja': ['tracey', 'drake', 'rudy'], 'Ash e seus amigos': ['ash', 'misty', 'brock', 'tracey', 'oak'],
+    'Ilhas Laranja': ['tracey', 'drake', 'rudy'], 'Ash e seus amigos': ['ash', 'misty', 'brock', 'gary', 'tracey', 'oak'],
     'Equipe Rocket': ['jessie_james', 'giovanni'], 'Elite 4: Kanto': ['lorelei', 'bruno', 'agatha', 'lance'], 'Elite 4: Johto': ['will', 'koga', 'bruno', 'karen'] };
   for (const [name, ids] of Object.entries(teams)) {
     const got = (cup) => list({ trainerWins: Object.fromEntries(ids.map((id) => [id, 9])), trainerCups: Object.fromEntries(ids.map((id) => [id, [cup(id)]])) }).find((a) => a[1] === name);

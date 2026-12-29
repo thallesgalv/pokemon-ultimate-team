@@ -82,7 +82,8 @@ export function achList(ctx) {
   const packsAll = st.packs.reduce((n, x) => n + x, 0);
   const peak = Math.max(st.peakGold || 0, gold);
   const L = [];
-  const add = (group, name, desc, cur, goal, icon, lvl) => L.push([group, name, desc, cur, goal, icon, lvl]);
+  // who (opcional): [[nome como está na descrição, id do treinador]]; a tela põe o ícone da copa mais alta de cada um ao lado do nome
+  const add = (group, name, desc, cur, goal, icon, lvl, who) => L.push([group, name, desc, cur, goal, icon, lvl, (who || []).map(([n, id]) => [n, TOP_CUP[id]])]);
   const won1 = (id) => ((st.trainerWins || {})[id] || 0);
 
   add('Coleção', 'Primeiros passos', 'Tenha 25 espécies na coleção', col.species, 25, null, E);
@@ -148,23 +149,29 @@ export function achList(ctx) {
     'Vença ' + ld.name + ' na maior dificuldade: ' + CUPS[TOP_CUP[ld.id]].name, beatTop(st, ld.id) ? 1 : 0, 1, null, D));
 
   // LHPC, Ilha do Mewtwo, Ilhas Laranja, Ash e seus amigos, Equipe Rocket e CAP: a turma toda vencida, cada um na maior dificuldade dele
+  // todos com a mesma copa mais alta: diz o nome dela
+  const topWhere = (ids) => (ids.every((id) => TOP_CUP[id] === TOP_CUP[ids[0]]) ? 'na ' + CUPS[TOP_CUP[ids[0]]].name : 'na maior dificuldade de cada um');
   const LHPC = ['careca', 'borracha', 'mureta', 'potro', 'jake', 'garra'];
-  add('Batalha', 'LHPC', 'Vença Careca, Borracha, Mureta, Potro, Jake e Garra na maior dificuldade de cada um', LHPC.filter((id) => beatTop(st, id)).length, LHPC.length, null, D);
+  add('Batalha', 'LHPC', 'Vença Careca, Borracha, Mureta, Potro, Jake e Garra ' + topWhere(LHPC), LHPC.filter((id) => beatTop(st, id)).length, LHPC.length, null, D);
 
   const MEWTWO = ['neesha', 'fergus', 'corey', 'raymond'];
-  add('Batalha', 'Ilha do Mewtwo', 'Vença Neesha, Fergus, Corey e Raymond na maior dificuldade de cada um', MEWTWO.filter((id) => beatTop(st, id)).length, MEWTWO.length, null, D);
+  add('Batalha', 'Ilha do Mewtwo', 'Vença Neesha, Fergus, Corey e Raymond na maior dificuldade de cada um', MEWTWO.filter((id) => beatTop(st, id)).length, MEWTWO.length, null, D,
+    [['Neesha', 'neesha'], ['Fergus', 'fergus'], ['Corey', 'corey'], ['Raymond', 'raymond']]);
 
   const ORANGE = ['tracey', 'drake', 'rudy'];
-  add('Batalha', 'Ilhas Laranja', 'Vença Tracey, Drake e Rudy na maior dificuldade de cada um', ORANGE.filter((id) => beatTop(st, id)).length, ORANGE.length, null, D);
+  add('Batalha', 'Ilhas Laranja', 'Vença Tracey, Drake e Rudy na maior dificuldade de cada um', ORANGE.filter((id) => beatTop(st, id)).length, ORANGE.length, null, D,
+    [['Tracey', 'tracey'], ['Drake', 'drake'], ['Rudy', 'rudy']]);
 
-  const ASH = ['ash', 'misty', 'brock', 'tracey', 'oak'];
-  add('Batalha', 'Ash e seus amigos', 'Vença Ash, Misty, Brock, Tracey e Professor Carvalho na maior dificuldade de cada um', ASH.filter((id) => beatTop(st, id)).length, ASH.length, null, D);
+  const ASH = ['ash', 'misty', 'brock', 'gary', 'tracey', 'oak'];
+  add('Batalha', 'Ash e seus amigos', 'Vença Ash, Misty, Brock, Gary, Tracey e Professor Carvalho na maior dificuldade de cada um', ASH.filter((id) => beatTop(st, id)).length, ASH.length, null, D,
+    [['Ash', 'ash'], ['Misty', 'misty'], ['Brock', 'brock'], ['Gary', 'gary'], ['Tracey', 'tracey'], ['Professor Carvalho', 'oak']]);
 
   const ROCKET = ['jessie_james', 'giovanni'];
-  add('Batalha', 'Equipe Rocket', 'Vença Jessie & James e Giovanni na maior dificuldade de cada um', ROCKET.filter((id) => beatTop(st, id)).length, ROCKET.length, null, M);
+  add('Batalha', 'Equipe Rocket', 'Vença Jessie & James e Giovanni na maior dificuldade de cada um', ROCKET.filter((id) => beatTop(st, id)).length, ROCKET.length, null, M,
+    [['Jessie & James', 'jessie_james'], ['Giovanni', 'giovanni']]);
 
   const CAP = ['careca', 'caioshow', 'luquinhas'];
-  add('Batalha', 'CAP', 'Vença Careca, Caioshow e Luquinhas na maior dificuldade de cada um', CAP.filter((id) => beatTop(st, id)).length, CAP.length, null, D);
+  add('Batalha', 'CAP', 'Vença Careca, Caioshow e Luquinhas ' + topWhere(CAP), CAP.filter((id) => beatTop(st, id)).length, CAP.length, null, D);
 
   // "à moda" de um treinador: vencer com 6 Pokémon que ele usa
   const nameOf = (n) => DATA.find((d) => d[0] === n)[1];
@@ -172,14 +179,14 @@ export function achList(ctx) {
     'Vença na ' + cupOrUp(styleMinCup(t)) + ' com ' + ids.slice(0, -1).map(nameOf).join(', ') + ' e ' + nameOf(ids[5]),
     (st.styleWins || {})[id] || 0, 1, null, M); });
 
-  const topGroup = (name, desc, ids) => add('Líderes de Ginásio', name, desc, ids.filter((id) => beatTop(st, id)).length, ids.length, null, X);
-  topGroup('Ginásios de Kanto', 'Vença os 8 líderes de Kanto na maior dificuldade de cada um',
+  const topGroup = (name, who, ids) => add('Líderes de Ginásio', name, 'Vença ' + who + ' ' + topWhere(ids), ids.filter((id) => beatTop(st, id)).length, ids.length, null, X);
+  topGroup('Ginásios de Kanto', 'os 8 líderes de Kanto',
     GYMS.Kanto);
-  topGroup('Ginásios de Johto', 'Vença os 8 líderes de Johto na maior dificuldade de cada um',
+  topGroup('Ginásios de Johto', 'os 8 líderes de Johto',
     GYMS.Johto);
-  topGroup('Elite 4: Kanto', 'Vença Lorelei, Bruno, Agatha e Lance na maior dificuldade de cada um',
+  topGroup('Elite 4: Kanto', 'Lorelei, Bruno, Agatha e Lance',
     ['lorelei', 'bruno', 'agatha', 'lance']);
-  topGroup('Elite 4: Johto', 'Vença Will, Koga, Bruno e Karen na maior dificuldade de cada um',
+  topGroup('Elite 4: Johto', 'Will, Koga, Bruno e Karen',
     ['will', 'koga', 'bruno', 'karen']);
 
   // modo Líder de Ginásio: o jogador defende o próprio ginásio (gymWins); o shiny é o prêmio de 100 vitórias com um tipo
