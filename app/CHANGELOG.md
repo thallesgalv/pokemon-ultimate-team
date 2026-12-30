@@ -8,6 +8,11 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.12.0 — 2026-12-29
+
+- Na Copa Diamante e na defesa do título agora só aparecem treinadores com nome: Nadador, Montanhista, Recruta Rocket e outros ficam nas copas anteriores.
+- O resumo no fim do pacote aparece bem mais rápido, principalmente no Pacote duplo.
+
 ## v2.11.0 — 2026-12-29
 
 - Insígnias que passaram a pedir a Copa Diamante (Lt. Surge, Erika, Falkner, Bugsy, Whitney e Pryce) agora mostram o aviso e pagam a essência ao serem conquistadas de novo por quem já as tinha antes da mudança.

@@ -14,7 +14,7 @@ import { CardFx } from '../cardfx.jsx';
 import { PagedGrid } from '../PagedGrid.jsx';
 import { awake } from '../awake.js';
 import { Countdown } from '../Countdown.jsx';
-import { CUPS, PHASES, LAST, PHASE_OFFSET, TRAINER_CLASSES, LEADERS, classPool, classGap, spotlightFor } from '../league.js';
+import { CUPS, PHASES, LAST, PHASE_OFFSET, entrants, LEADERS, classPool, classGap, spotlightFor } from '../league.js';
 import { sharedTypes, gymRange, drawGymCap, buildChallenger, foeOvrFor, GYM_COUNTERS } from '../gym.js';
 import { STYLE_TEAMS, styleMinCup, MONO_MIN_CUP } from '../achievements.js';
 import { loadSave, savedCups, writeSave, energyNow, savedGold, onSaveChange, spendEnergy, savedStats, savedEssence, bumpStats, loadPickFilter, savePickFilter, ENERGY_MAX, ENERGY_MS, rarityOf } from '../save.js';
@@ -177,7 +177,7 @@ function buildCupTrainers(cup, ci, runSeed) {
     const target = cup.target + PHASE_OFFSET[phase];
     const rnd = seeded(rs + ci * 7919 + phase * 104729 + 17);
     const gap = (c) => classGap(c, cup.cap, target);
-    const ranked = TRAINER_CLASSES.slice().sort((x, y) => gap(x) - gap(y));
+    const ranked = entrants(cup).slice().sort((x, y) => gap(x) - gap(y));
     const unused = ranked.filter((c) => !used.includes(c.id));
     const exact = unused.filter((c) => gap(c) === 0);
     // nenhuma chega: sorteia entre as que ficam mais perto (até 2 pontos da melhor)

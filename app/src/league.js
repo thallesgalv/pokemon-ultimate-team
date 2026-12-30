@@ -14,6 +14,7 @@ export const CUPS = [
   // foeUp = pontos a mais no alvo só na montagem do time adversário (compensa não repetir Pokémon); não muda quem aparece na copa.
   // essence = essência por vitória (só nas duas copas do topo; o Campeão Mundial ganha mais na Diamante).
   // spotlight[fase] = chance de a vaga ir para um treinador com nome que não alcança as fases seguintes (spotlightFor).
+  // namedOnly = só treinadores com nome próprio (GENERIC fica de fora).
   { name: 'Copa Bronze', tier: 1, maxOvr: 28, cap: 2, target: 25, entry: 0, win: 1, title: 10 },
   { name: 'Copa Prata', tier: 2, maxOvr: 38, cap: 3, target: 35, entry: 10, win: 5, title: 50 },
   { name: 'Copa Ouro', tier: 3, maxOvr: 48, cap: 4, target: 45, entry: 100, win: 50, title: 500 },
@@ -21,7 +22,7 @@ export const CUPS = [
   { name: 'Copa Safira', tier: 5, maxOvr: 68, cap: 6, target: 63, entry: 10000, win: 5000, title: 50000 },
   { name: 'Copa Rubi', tier: 6, maxOvr: 78, cap: 7, target: 70, entry: 100000, win: 50000, title: 500000 },
   { name: 'Copa Ametista', tier: 7, maxOvr: 88, cap: 99, target: 83, foeUp: 1, entry: 1000000, win: 500000, title: 5000000, essence: 100 },
-  { name: 'Copa Diamante', tier: 8, maxOvr: 99, cap: 99, target: 93, foeUp: 2, entry: 10000000, win: 5000000, title: 50000000, essence: 150, spotlight: [0.8, 0.5, 0.12] }
+  { name: 'Copa Diamante', tier: 8, maxOvr: 99, cap: 99, target: 93, foeUp: 2, entry: 10000000, win: 5000000, title: 50000000, essence: 150, namedOnly: true, spotlight: [0.8, 0.5, 0.12] }
 ];
 
 export const PHASES = ['Rodada 1', 'Rodada 2', 'Rodada 3', '16 avos', 'Oitavas', 'Quartas', 'Semifinal', 'Final'];
@@ -127,6 +128,8 @@ export function classGap(cls, cap, target) {
 // Treinadores sem nome próprio (Pescador, Nadador…).
 export const GENERIC = ['fisherman', 'sailor', 'hiker', 'ruin_maniac', 'black_belt', 'swimmer', 'breeder', 'scientist', 'beauty', 'rocket',
   'youngster', 'guitarist', 'fire_breather', 'skier', 'channeler', 'gardener', 'beast_tamer', 'farmer'];
+// Treinadores que podem entrar numa copa.
+export const entrants = (cup) => (cup.namedOnly ? TRAINER_CLASSES.filter((c) => !GENERIC.includes(c.id)) : TRAINER_CLASSES);
 const SPOTLIGHT = {};
 /**
  * Treinadores com nome que têm nesta fase a última chance de aparecer na copa: o time deles não alcança o alvo das
@@ -142,7 +145,7 @@ export function spotlightFor(cup, phase) {
 // Líderes de Ginásio e as "dificuldades" de cada um: as copas (índices em CUPS) em que ele pode
 // aparecer, isto é, em que monta um time perto do alvo de pelo menos uma fase.
 export function cupsOf(c) {
-  return CUPS.map((cup, i) => i).filter((i) => PHASE_OFFSET.some((o) => classGap(c, CUPS[i].cap, CUPS[i].target + o) === 0));
+  return CUPS.map((cup, i) => i).filter((i) => entrants(CUPS[i]).includes(c) && PHASE_OFFSET.some((o) => classGap(c, CUPS[i].cap, CUPS[i].target + o) === 0));
 }
 export const LEADERS = TRAINER_CLASSES.filter((c) => c.title === 'Líder').map((c) => ({ id: c.id, name: c.name, cups: cupsOf(c) }));
 // Maior dificuldade de cada treinador: a copa mais alta em que ele aparece (índice em CUPS).

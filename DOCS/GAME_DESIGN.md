@@ -620,6 +620,8 @@ A tela **Perfil** (`screens/conquistas.jsx`, `#perfil`) tem 3 abas. **Perfil:** 
 
 A aba **Conquistas** lista objetivos calculados a partir do save (coleção, batalhas, torneios, loja). Um aviso desce do topo quando uma conquista fecha.
 
+**Só treinadores com nome na Copa Diamante** (`namedOnly` em `league.js`): os 18 genéricos (Nadador, Montanhista, Recruta Rocket…) ficam nas outras copas. Vale também para a defesa do título.
+
 **Treinadores raros na Copa Diamante** 🎚️: os treinadores com nome que só alcançam a Rodada 1, 2 ou 3 têm prioridade na última rodada em que cabem (80%, 50% e 12% dos sorteios, `spotlight` em `league.js`). Cada um aparece em cerca de 7% ou mais das campanhas, contra 2% sem isso (Lt. Surge, por exemplo).
 
 **Essência por vitória** 🎚️: Copa Ametista 100, Copa Diamante 150, Líder de Ginásio 200, Campeão Mundial 250 (na Copa Diamante e na defesa do título, no lugar dos 150). As outras copas não rendem essência.

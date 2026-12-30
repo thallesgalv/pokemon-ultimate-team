@@ -1,7 +1,7 @@
 // Copa Diamante: treinadores com nome que só cabem nas primeiras rodadas têm prioridade nelas.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CUPS, GENERIC, LEADERS, TRAINER_CLASSES, spotlightFor } from '../src/league.js';
+import { CUPS, GENERIC, LEADERS, TRAINER_CLASSES, cupsOf, entrants, spotlightFor } from '../src/league.js';
 
 const ids = (phase) => spotlightFor(CUPS[7], phase).map((c) => c.id);
 
@@ -19,4 +19,14 @@ test('prioridade: sem genéricos e ninguém em duas rodadas', () => {
 
 test('só a Copa Diamante usa a prioridade', () => {
   assert.deepEqual(CUPS.filter((c) => c.spotlight).map((c) => c.tier), [8]);
+});
+
+test('sem nome próprio não entra na Copa Diamante, mas segue nas outras', () => {
+  assert.ok(entrants(CUPS[7]).every((c) => !GENERIC.includes(c.id)));
+  assert.equal(entrants(CUPS[7]).length, TRAINER_CLASSES.length - GENERIC.length);
+  CUPS.slice(0, 7).forEach((cup) => assert.equal(entrants(cup).length, TRAINER_CLASSES.length));
+  TRAINER_CLASSES.filter((c) => GENERIC.includes(c.id)).forEach((c) => {
+    assert.ok(!cupsOf(c).includes(7), c.name);
+    assert.ok(cupsOf(c).length, c.name + ' ficou sem copa');
+  });
 });
