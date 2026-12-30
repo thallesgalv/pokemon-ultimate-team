@@ -119,6 +119,19 @@ export function achList(ctx) {
     ['Berçário', 'Tenha os 8 bebês: Pichu, Cleffa, Igglybuff, Togepi, Tyrogue, Smoochum, Elekid e Magby', [172, 173, 174, 175, 236, 238, 239, 240], M]
   ].forEach(([name, desc, ids, lvl]) => add('Coleção', name, desc, ids.filter(hasId).length, ids.length, null, lvl));
 
+  // todos os Pokémon de um nível (o da carta comum) ou de um tipo, em qualquer raridade: aprimorar uma carta não desfaz a conquista.
+  // Diamante fica de fora: são os mesmos 11 de "Lendas de Kanto e Johto".
+  const speciesGoal = (group, name, desc, match, icon, lvl) => {
+    const all = DATA.map((d, i) => [d, i]).filter(([d]) => match(d));
+    add(group, name, desc(all.length), all.filter(([d, i]) => d[4].some((c, r) => own(i, r))).length, all.length, icon, lvl(all.map(([d]) => d)));
+  };
+  TIER_NAMES.slice(0, 7).forEach((name, i) => speciesGoal('Coleção por nível', 'Coleção ' + name,
+    (n) => 'Tenha os ' + n + ' Pokémon que são ' + name + ' na carta comum, em qualquer raridade', (d) => d[4][0][5] === i + 1, null, () => [E, M, M, D, D, D, D][i]));
+  // mais difícil: tipo com 30 espécies ou mais, ou que inclui um lendário (carta comum Diamante)
+  Object.keys(typeNames).forEach((ty) => speciesGoal('Coleção por tipo', 'Mestre do tipo ' + typeNames[ty],
+    (n) => 'Tenha os ' + n + ' Pokémon do tipo ' + typeNames[ty] + ', em qualquer raridade', (d) => d[2].split('/').includes(ty), ty,
+    (ds) => (ds.length >= 30 || ds.some((d) => d[4][0][5] === 8) ? D : M)));
+
   // Pokédex regional: Kanto (nº 1–151) e Johto (nº 152–251), com a metade de cada uma
   add('Pokédex regional', 'Meia Pokédex de Kanto', 'Tenha ' + Math.ceil(KANTO / 2) + ' espécies de Kanto (nº 1–' + KANTO + ')', col.kanto, Math.ceil(KANTO / 2), null, M);
   add('Pokédex regional', 'Pokédex de Kanto', 'Tenha as ' + KANTO + ' espécies de Kanto (nº 1–' + KANTO + ')', col.kanto, KANTO, null, D);
@@ -136,6 +149,7 @@ export function achList(ctx) {
   add('Batalha', 'Batalha do século', 'Derrube um Metapod adversário com um Metapod seu', st.metapodDuels || 0, 1, null, D);
   add('Batalha', 'Dá um tempo, viciado!', 'Zere a energia uma vez', Math.min(1, st.energyZeroed || 0), 1, null, M);
   add('Batalha', 'Carecofobia', 'Vença o Careca 10 vezes, em qualquer copa', won1('careca'), 10, null, D);
+  add('Batalha', 'Verdadeiro protagonista', 'Vença Ash Ketchum 10 vezes, em qualquer copa', won1('ash'), 10, null, D);
 
   // só tipos com pelo menos 6 espécies (Fantasma e Dragão, com 4, não fecham um time)
   Object.keys(typeNames).filter((ty) => DATA.filter((d) => d[2].split('/').includes(ty)).length >= 6).forEach((ty) =>

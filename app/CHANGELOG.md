@@ -8,6 +8,15 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.13.0 — 2026-12-30
+
+- Rolar a lista de cartas ficou bem mais leve na Pokédex, em Meu Time e na troca de Antes da batalha, principalmente com muitas cartas raras e lendárias. Numa rolagem muito rápida, aparece a silhueta das cartas até elas carregarem.
+- Busca na Pokédex: digite o nome ou o número de um Pokémon para abrir a carta dele, ou um tipo (Inseto, Fogo…) para ver só os Pokémon desse tipo.
+- Nova conquista: Verdadeiro protagonista. Vença Ash Ketchum 10 vezes, em qualquer copa. As vitórias que você já tem contam.
+- 7 novas conquistas de coleção por nível: tenha todos os Pokémon que são Bronze na carta comum, e o mesmo para Prata, Ouro, Esmeralda, Safira, Rubi e Ametista. Cartas aprimoradas também contam.
+- 17 novas conquistas de coleção por tipo: tenha todos os Pokémon de Inseto, Normal, Fogo e de cada um dos outros tipos.
+- Com 25 conquistas a mais, cada nível de treinador pede mais conquistas: o seu pode descer até você fazer algumas das novas.
+
 ## v2.12.0 — 2026-12-29
 
 - Na Copa Diamante e na defesa do título agora só aparecem treinadores com nome: Nadador, Montanhista, Recruta Rocket e outros ficam nas copas anteriores.

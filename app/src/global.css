@@ -91,6 +91,10 @@ body { position: fixed; inset: 0; }
 .card-shine,.cardfx-aura,.cardfx-glow,.cardfx-foil,.cardfx-zap{transition:opacity .25s}
 .settling :is(.card-shine,.cardfx-aura,.cardfx-glow,.cardfx-foil,.cardfx-zap){opacity:0;animation:none!important}
 .settling .cardfx-zap path,.settling .frame-tier::before{animation:none!important}
+/* durante a rolagem da grade os efeitos ficam parados onde estão (PagedGrid.jsx) */
+[data-moving] :is(.card-shine,.cardfx-aura,.cardfx-glow,.cardfx-foil,.cardfx-zap path),[data-moving] .frame-tier::before{animation-play-state:paused!important}
+/* silhueta das cartas que ainda não estão montadas: um desenho só, repetido (122×208 = carta de 114×200 + espaço de 8) */
+.grid-skel{position:absolute;left:0;right:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 122 208' preserveAspectRatio='none'%3E%3Crect x='1' y='1' width='112' height='198' rx='6' fill='%231C1F27' stroke='%232E3340' stroke-width='2'/%3E%3Crect x='17' y='18' width='80' height='80' rx='6' fill='%23262A35'/%3E%3Crect x='27' y='108' width='60' height='8' rx='4' fill='%23262A35'/%3E%3Crect x='12' y='168' width='90' height='16' rx='4' fill='%23262A35'/%3E%3C/svg%3E") 0 0/calc((100% + 8px)/3) 208px}
 .sheet-bg:has(~.sheet-bg) :is(.card-shine,.cardfx-aura,.cardfx-glow,.cardfx-foil,.cardfx-zap path){animation-play-state:paused!important}
 .sheet-bg:has(~.sheet-bg) .frame-tier::before{animation-play-state:paused!important}
 @keyframes sheet-bg{from{background-color:transparent}}

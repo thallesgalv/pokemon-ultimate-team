@@ -23,8 +23,8 @@ test('defesa do título: 1, 3, 5 e 10 seguidas', () => {
 
 test('total de conquistas e de essência igual ao do GAME_DESIGN.md', () => {
   const l = list({});
-  assert.equal(l.length, 155);
-  assert.equal(l.reduce((n, a) => n + ACH_LEVELS[a[6] || 0].essence, 0), 30750);
+  assert.equal(l.length, 180);
+  assert.equal(l.reduce((n, a) => n + ACH_LEVELS[a[6] || 0].essence, 0), 36000);
 });
 
 test('ginásios, Elite 4, LHPC e CAP: a descrição diz a Copa Diamante', () => {
@@ -88,4 +88,18 @@ test('Seu ginásio: 1, 5, 50, 100 e 300 vitórias como Líder de Ginásio', () =
 test('Dá um tempo, viciado!: fecha ao zerar a energia uma vez e não passa de 1/1', () => {
   const at = (n) => list({ energyZeroed: n }).find((a) => a[1] === 'Dá um tempo, viciado!').slice(3, 5);
   assert.deepEqual([at(undefined), at(1), at(7)], [[0, 1], [1, 1], [1, 1]]);
+});
+
+test('Verdadeiro protagonista: 10 vitórias sobre o Ash', () => {
+  const at = (n) => list({ trainerWins: { ash: n } }).find((a) => a[1] === 'Verdadeiro protagonista').slice(3, 5);
+  assert.deepEqual([at(0), at(10)], [[0, 10], [10, 10]]);
+});
+
+test('coleção por nível e por tipo: todas as espécies, em qualquer raridade', () => {
+  const at = (own) => achList({ st: { packs: [0, 0, 0, 0] }, own, won: [], gold: 0, fmtGold: String, typeNames: TYPES })
+    .filter((a) => /^Coleção por/.test(a[0]));
+  assert.equal(at(() => 0).length, 7 + 17);
+  [0, 1, 2].forEach((r) => assert.ok(at((i, x) => x === r).every((a) => a[3] === a[4] && a[4] > 0)));
+  // sem o Caterpie (Bronze, Inseto), só essas duas ficam abertas
+  assert.deepEqual(at((i, r) => r === 0 && DATA[i][0] !== 10).filter((a) => a[3] < a[4]).map((a) => a[1]), ['Coleção Bronze', 'Mestre do tipo bug']);
 });
