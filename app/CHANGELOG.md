@@ -8,6 +8,17 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.15.0 — 2026-12-31
+
+- A energia agora volta em blocos: +180 às 7h e +180 às 19h, no horário do seu aparelho. Antes, voltava 1 ponto a cada 10 minutos.
+- A energia máxima subiu de 250 para 540, o suficiente para cerca de 3 horas de batalhas seguidas.
+- A tela Batalhar e o aviso de energia esgotada mostram o horário da próxima recarga e quanto falta para ela.
+- O topo da tela agora mostra a energia atual e o máximo. Toque nela para ver quando vem a próxima recarga, quando enche e como funciona.
+- Ao trocar uma carta antes da batalha, com Vantagem marcada, dá para escolher a ordem: maior vantagem ou maior OVR. O jogo lembra a última escolha.
+- O filtro Desvantagem saiu dessa janela. Em Todas, as cartas com muita desvantagem continuam com o carimbo.
+- Deslize para o lado para trocar de pacote na Loja e para passar entre Perfil, Conquistas e Estatísticas no Perfil.
+- A aba Conquistas abre bem mais rápido, sem travar, principalmente em celulares mais simples.
+
 ## v2.14.0 — 2026-12-30
 
 - O nível de treinador agora vem de pontos de conquista: Fácil vale 1, Médio 2, Difícil 3 e Expert 4. As metas são 15 pontos para Prata, 45 para Ouro, 90 para Esmeralda, 150 para Safira, 230 para Rubi, 330 para Ametista e 450 para Diamante.

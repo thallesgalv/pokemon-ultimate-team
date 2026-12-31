@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import changelogMd from '../CHANGELOG.md?raw';
 import { heldWallet } from './walletHold.js';
+import { energyAt } from './energy.js';
+import { EnergyChip } from './EnergyChip.jsx';
 
 // Cabeçalho fixo: moedas do jogador + versão atual. Tocar na versão abre o changelog.
 // Lê o mesmo save das telas (localStorage). As telas gravam sem avisar a mesma aba,
@@ -8,8 +10,6 @@ import { heldWallet } from './walletHold.js';
 
 const SAVE_KEY = 'put-prototipo-v1';
 const START_GOLD = 20;
-const ENERGY_MAX = 250;
-const ENERGY_MS = 10 * 60 * 1000; // 0 ao máximo em ~41h40
 
 function loadSave() {
   try { return JSON.parse(window.localStorage.getItem(SAVE_KEY) || '{}') || {}; } catch (e) { return {}; }
@@ -19,10 +19,7 @@ function readWallet() {
   const held = heldWallet() || {};
   const gold = typeof held.gold === 'number' ? held.gold : typeof s.gold === 'number' ? s.gold : START_GOLD;
   const essence = typeof held.essence === 'number' ? held.essence : s.essence || 0;
-  const e = s.energy;
-  let energy = ENERGY_MAX;
-  if (e) energy = e.v >= ENERGY_MAX ? e.v : Math.min(ENERGY_MAX, e.v + Math.floor((Date.now() - e.t) / ENERGY_MS));
-  return { gold, essence, energy };
+  return { gold, essence, energy: energyAt(s.energy, Date.now()) };
 }
 
 // "## v1.2.0 — 2026-12-17" + linhas "- ..." ; a seção "Não lançado" não aparece no jogo.
@@ -105,8 +102,8 @@ export default function TopBar() {
           <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 3, background: '#FACC15' }} />
           {'v' + VERSION}
         </button>
-        <div style={{ display: 'flex', gap: 6 }}>
-          <span style={chip} aria-label={`Energia: ${w.energy}`}><Energy />{w.energy}</span>
+        <div style={{ display: 'flex', gap: 6, position: 'relative' }}>
+          <EnergyChip energy={w.energy} style={chip} icon={<Energy />} />
           <span style={chip} aria-label={`Gold: ${w.gold}`}><Gold />{fmt(w.gold)}</span>
           <span style={{ ...chip, gap: 7, paddingLeft: 9 }} aria-label={`Essência: ${w.essence}`}><Essence />{fmt(w.essence)}</span>
         </div>

@@ -39,6 +39,7 @@ body { position: fixed; inset: 0; }
 /* a rolagem do miolo não passa para a página (sem arrastar as barras junto) */
 .screen .scroll, .screen main { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .topbar { touch-action: none; }
+@media (max-width: 345px) { .energy-max { display: none; } } /* tela muito estreita: o máximo fica só no balão */
 
 /* ===== Cartas: vidro, contorno e efeitos da lendária (src/cardfx.jsx) =====
    Paleta por nível: --fb = base (tom médio), --fh = realce (tom claro). */

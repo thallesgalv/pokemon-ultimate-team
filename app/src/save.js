@@ -1,4 +1,5 @@
 import { DATA } from './species-data.js';
+import { ENERGY_MAX, energyAt, nextDrop } from './energy.js';
 
 // Progresso salvo neste navegador (localStorage), o mesmo para todas as telas:
 // gold, time, cartas tiradas dos pacotes e torneios. Uma tela avisa as outras pelo evento 'storage'.
@@ -101,22 +102,16 @@ export function upgradeCard(d, r) {
   bumpStats((st) => { st.upgrades = (st.upgrades || 0) + 1; }); // conquistas de aprimorar
   return true;
 }
-// Energia: cada batalha gasta 1; volta 1 a cada 10 min de tempo real, até 250 (0 a 250 em ~41h40).
-export const ENERGY_MAX = 250;
-export const ENERGY_MS = 10 * 60 * 1000; // 0 ao máximo em ~41h40
+// Energia (regras em energy.js): o save guarda { v, t }, v pontos no instante t.
 export function energyNow() {
-  const e = loadSave().energy;
   const now = Date.now();
-  if (!e || e.v >= ENERGY_MAX) return { v: e ? e.v : ENERGY_MAX, t: now, next: 0 }; // acima do máximo só pelo botão de debug
-  const gained = Math.floor((now - e.t) / ENERGY_MS);
-  const v = Math.min(ENERGY_MAX, e.v + gained);
-  const t = e.t + gained * ENERGY_MS;
-  return { v, t, next: v >= ENERGY_MAX ? 0 : ENERGY_MS - (now - t) };
+  const v = energyAt(loadSave().energy, now);
+  return { v, t: now, next: v >= ENERGY_MAX ? 0 : nextDrop(now) - now };
 }
 export function spendEnergy() {
   const e = energyNow();
   if (e.v < 1) return false;
-  writeSave({ energy: { v: e.v - 1, t: e.v >= ENERGY_MAX ? Date.now() : e.t } });
+  writeSave({ energy: { v: e.v - 1, t: e.t } });
   return true;
 }
 export function onSaveChange(fn) {
