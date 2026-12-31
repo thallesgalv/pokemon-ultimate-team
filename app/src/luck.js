@@ -1,15 +1,21 @@
 // Nível de treinador e sorte nos pacotes (seção 9.4 do GAME_DESIGN.md).
-// Nível (1 bronze … 8 diamante) = % de conquistas feitas: diamante com 95%, os outros em 7 faixas iguais abaixo disso.
-export const DIAMOND_PCT = 95;
+// Nível (1 bronze … 8 diamante) pelos pontos de conquista (Fácil 1 … Expert 4, ACH_LEVELS). As metas são fixas, e não uma
+// porcentagem do total: conquista nova no jogo só ajuda a subir, nunca derruba o nível de quem já joga.
+export const LEVEL_POINTS = [null, 0, 15, 45, 90, 150, 230, 330, 450];
 // sorte por nível: multiplica a chance da melhor classe do pacote. Esmeralda (×1) = as chances de packs.js
 export const LUCK = [null, 0.7, 0.8, 0.9, 1, 1.25, 1.5, 2, 3];
 
-// conquistas necessárias para chegar num nível
-export const achievementsFor = (level, total) => Math.ceil(((level - 1) * DIAMOND_PCT * total) / 700);
-export function trainerLevel(done, total) {
+export function trainerLevel(points) {
   let level = 1;
-  while (level < 8 && done >= achievementsFor(level + 1, total)) level++;
+  while (level < 8 && points >= LEVEL_POINTS[level + 1]) level++;
   return level;
+}
+// Quanto da barra dos 8 níveis está cheio (0–100): ela chega no símbolo de um nível quando ele é alcançado.
+export function levelPct(points) {
+  const level = trainerLevel(points);
+  if (level === 8) return 100;
+  const from = LEVEL_POINTS[level];
+  return ((level - 0.5 + (points - from) / (LEVEL_POINTS[level + 1] - from)) / 8) * 100;
 }
 export const luckLabel = (level) => '×' + String(LUCK[level]).replace('.', ',');
 

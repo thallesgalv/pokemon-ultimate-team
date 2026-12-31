@@ -2,8 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
-import { achList, ACH_LEVELS, BADGES, GYMS } from '../src/achievements.js';
+import { achList, ACH_LEVELS, pointsOf, BADGES, GYMS } from '../src/achievements.js';
 import { LEADERS, TOP_CUP } from '../src/league.js';
+import { trainerLevel } from '../src/luck.js';
 import { migrateSave } from '../src/migrate.js';
 import { DATA } from '../src/species-data.js';
 
@@ -23,8 +24,8 @@ test('defesa do título: 1, 3, 5 e 10 seguidas', () => {
 
 test('total de conquistas e de essência igual ao do GAME_DESIGN.md', () => {
   const l = list({});
-  assert.equal(l.length, 180);
-  assert.equal(l.reduce((n, a) => n + ACH_LEVELS[a[6] || 0].essence, 0), 36000);
+  assert.equal(l.length, 210);
+  assert.equal(l.reduce((n, a) => n + ACH_LEVELS[a[6] || 0].essence, 0), 46550);
 });
 
 test('ginásios, Elite 4, LHPC e CAP: a descrição diz a Copa Diamante', () => {
@@ -98,8 +99,35 @@ test('Verdadeiro protagonista: 10 vitórias sobre o Ash', () => {
 test('coleção por nível e por tipo: todas as espécies, em qualquer raridade', () => {
   const at = (own) => achList({ st: { packs: [0, 0, 0, 0] }, own, won: [], gold: 0, fmtGold: String, typeNames: TYPES })
     .filter((a) => /^Coleção por/.test(a[0]));
-  assert.equal(at(() => 0).length, 7 + 17);
-  [0, 1, 2].forEach((r) => assert.ok(at((i, x) => x === r).every((a) => a[3] === a[4] && a[4] > 0)));
+  assert.equal(at(() => 0).length, 7 + 17 * 2);
+  [0, 1, 2].forEach((r) => assert.ok(at((i, x) => x === r).every((a) => a[3] >= a[4] && a[4] > 0)));
   // sem o Caterpie (Bronze, Inseto), só essas duas ficam abertas
   assert.deepEqual(at((i, r) => r === 0 && DATA[i][0] !== 10).filter((a) => a[3] < a[4]).map((a) => a[1]), ['Coleção Bronze', 'Mestre do tipo bug']);
+});
+
+test('metade de um tipo: arredonda para cima e fecha antes da conquista do tipo inteiro', () => {
+  const bugs = DATA.map((d, i) => i).filter((i) => DATA[i][2].split('/').includes('bug'));
+  const done = (n) => achList({ st: { packs: [0, 0, 0, 0] }, own: (i, r) => r === 0 && bugs.slice(0, n).includes(i), won: [], gold: 0, fmtGold: String, typeNames: TYPES })
+    .filter((a) => a[1].endsWith('do tipo bug') && a[3] >= a[4]).map((a) => a[1]);
+  assert.equal(bugs.length, 22);
+  assert.deepEqual([done(10), done(11), done(22)], [[], ['Aprendiz do tipo bug'], ['Aprendiz do tipo bug', 'Mestre do tipo bug']]);
+});
+
+test('conquistas de início de jogo e de uso: fecham com os contadores certos', () => {
+  const done = (st) => list(st).filter((a) => a[3] >= a[4]).map((a) => a[1]);
+  assert.deepEqual(done({}), []);
+  assert.deepEqual(done({ wins: 1 }), ['Primeira vitória']);
+  assert.deepEqual(done({ losses: 1 }), ['Acontece nas melhores famílias']);
+  assert.deepEqual(done({ used: { 129: 1, 25: 49 } }), ['Mas nada aconteceu…']);
+  assert.deepEqual(done({ used: { 25: 50 } }), ['Melhor amigo']);
+  assert.deepEqual(done({ trainerWins: { jessie_james: 5 } }), ['Decolando de novo!']);
+  assert.deepEqual(done({ trainerWins: Object.fromEntries(Array.from({ length: 20 }, (x, i) => ['t' + i, 1])) }), ['Rostos conhecidos']);
+});
+
+test('pontos: Fácil 1 … Expert 4; Diamante é alcançável, mas não sem nenhuma Expert', () => {
+  assert.deepEqual(ACH_LEVELS.map((l) => l.points), [1, 2, 3, 4]);
+  const levels = list({}).map((a) => a[6] || 0);
+  assert.equal(pointsOf(levels), 535);
+  assert.equal(trainerLevel(pointsOf(levels)), 8);
+  assert.equal(trainerLevel(pointsOf(levels.filter((l) => l < 3))), 7);
 });

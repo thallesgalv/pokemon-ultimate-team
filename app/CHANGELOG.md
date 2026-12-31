@@ -8,6 +8,23 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.14.0 — 2026-12-30
+
+- O nível de treinador agora vem de pontos de conquista: Fácil vale 1, Médio 2, Difícil 3 e Expert 4. As metas são 15 pontos para Prata, 45 para Ouro, 90 para Esmeralda, 150 para Safira, 230 para Rubi, 330 para Ametista e 450 para Diamante.
+- O Perfil mostra quantos pontos faltam para o próximo nível e a porcentagem de conquistas feitas, e cada conquista mostra quantos pontos vale.
+- Com essa troca, o seu nível e a sorte nos pacotes podem subir ou descer uma vez. Daqui para a frente, conquistas novas no jogo não baixam mais o nível de ninguém.
+- Nova conquista: Pseudolendários. Tenha Dragonite e Tyranitar, em qualquer raridade.
+- 17 novas conquistas de metade de um tipo: Aprendiz do tipo Inseto, Normal, Fogo e de cada um dos outros. Os Pokémon que você já tem contam.
+- 7 novas conquistas fáceis para o começo do jogo: Mochila nas costas, Primeira raridade, Rota 1, Caçador de insetos, Primeira vitória, Acontece nas melhores famílias e Mas nada aconteceu…
+- 5 novas conquistas médias: Choque do trovão, A revolta do Magikarp, Decolando de novo!, Rostos conhecidos e Melhor amigo. O que você já fez conta.
+- A dificuldade mais alta das conquistas agora se chama Expert (era Muito difícil). A essência não mudou.
+- Mais conquistas agora são Difíceis e pagam 300 de essência: Iniciais, Líder estreante, Ginásio respeitado, O cinturão fica e as 15 de vencer na Copa Diamante com o time de um treinador (À moda Careca, À moda Lance…). Vale para quem ainda não fez.
+- Torre Queimada, Colecionador, Mew e Mewtwo e Fortaleza agora são Expert e pagam 400 de essência. Verdadeiro protagonista e Cliente fiel passam a ser Médio e pagam 100. Vale para quem ainda não fez.
+- Também subiram para Expert (400 de essência): Pokédex de Kanto, Pokédex de Johto e as de tipo completo (Mestre do tipo) que incluem lendários (Fogo, Água, Grama, Elétrico, Gelo, Voador e Psíquico).
+- Subiram para Difícil (300): as 15 Especialistas de tipo, Equipe Rocket e as outras de tipo completo que eram Médio (Lutador, Terra, Inseto, Pedra, Fantasma, Dragão, Sombrio e Aço).
+- Passaram de Expert para Difícil (300): Campeão Diamante, Time Diamante, Brilho de diamante, Ginásios de Kanto, Ginásios de Johto, as duas Elite 4, Monte Prateado, Dono do trono e Acumule 100kk.
+- Jurassic Park, Família Nido, Verdadeiro Rocket, Pataquada, Faixa preta, Acumule 500k, Acumule 1kk e Acumule 10kk agora são Médio (100). Berçário e Imparável agora são Fácil (50).
+
 ## v2.13.0 — 2026-12-30
 
 - Rolar a lista de cartas ficou bem mais leve na Pokédex, em Meu Time e na troca de Antes da batalha, principalmente com muitas cartas raras e lendárias. Numa rolagem muito rápida, aparece a silhueta das cartas até elas carregarem.
