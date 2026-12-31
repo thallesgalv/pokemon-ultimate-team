@@ -617,7 +617,9 @@ Os prêmios seguem a mesma escala da batalha rápida: **2× a recompensa do tier
 
 ### 9.4 Conquistas e nível de treinador
 
-A tela **Perfil** (`screens/conquistas.jsx`, `#perfil`) tem 3 abas. **Perfil:** nível de treinador, sorte, insígnias, **Favoritos** (os 6 Pokémon com mais batalhas, contadas em `stats.used`), o **Rival** (o treinador com mais vitórias contra o jogador, em `stats.trainerLosses`; empate fica com o mais recente; os desafiantes do Líder de Ginásio não contam), o **modo leve** (`app/src/lite.js`, desliga os efeitos contínuos; é do aparelho, fora do save) e o botão de resetar. **Estatísticas:** winrate, torneios, pacotes, Pokédex, sequência de defesas como Campeão Mundial (atual e recorde) e shinies resgatados.
+A tela **Perfil** (`screens/conquistas.jsx`, `#perfil`) tem 3 abas. **Perfil:** nível de treinador, sorte, insígnias, **Favoritos** (os 6 Pokémon com mais batalhas, contadas em `stats.used`), o **Rival** (o treinador com mais vitórias contra o jogador, em `stats.trainerLosses`; empate fica com o mais recente; os desafiantes do Líder de Ginásio não contam). **Estatísticas:** winrate, torneios, pacotes, Pokédex, sequência de defesas como Campeão Mundial (atual e recorde) e shinies resgatados.
+
+**Configurações** (`app/src/Settings.jsx`): janela aberta pela engrenagem do cabeçalho, em qualquer tela. Tem os **efeitos visuais**, um a um ou todos de uma vez (`app/src/effects.js`; são do aparelho, fora do save), manter a tela ligada e resetar o progresso.
 
 A aba **Conquistas** lista objetivos calculados a partir do save (coleção, batalhas, torneios, loja). Um aviso desce do topo quando uma conquista fecha.
 

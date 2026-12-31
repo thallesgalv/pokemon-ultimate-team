@@ -2,7 +2,7 @@
 // - o navegador solta a trava ao sair do app: ao voltar, o jogo pede de novo;
 // - pedido recusado (ex.: economia de bateria) ou trava que caiu: tenta de novo no próximo toque;
 // - sem nenhum toque por IDLE_MS, solta, para não gastar bateria à toa. Durante a batalha não conta: ela anda sozinha.
-// É preferência do aparelho, fora do save (como o modo leve): resetar o progresso não muda.
+// É preferência do aparelho, fora do save (como os efeitos): resetar o progresso não muda.
 const KEY = 'put-tela-ligada';
 export const IDLE_MS = 5 * 60 * 1000;
 const RETRY_MS = 5000; // trava que caiu com o jogo aberto: espera isto antes de pedir de novo sem toque

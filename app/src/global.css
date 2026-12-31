@@ -124,7 +124,8 @@ body { position: fixed; inset: 0; }
 .sheet-swap,.sheet-swap>section{animation:none}
 @media (prefers-reduced-motion:reduce){.sheet-bg,.sheet-bg>section{animation:none}}
 
-/* Modo leve (src/lite.js): sem os efeitos que rodam o tempo todo. As animações curtas, que mostram o que aconteceu, ficam. */
-html.lite :is(.card-shine,.shine,.cardfx-aura,.cardfx-glow,.cardfx-foil,.cardfx-zap){display:none}
-html.lite :is(.frame-tier,.frame-rare,.frame-leg)::before,html.lite :is(.glow,.glow-leg,.tease,.aura-bad,.tier-text,.shiny-new,.bar-fill){animation:none!important}
-html.lite :is(.tier-text,.shiny-new){background-position:0 0;filter:none!important}
+/* Efeitos desligados em Configurações (src/effects.js). Os outros da lendária nem são montados (cardfx.jsx).
+   As animações curtas, que mostram o que aconteceu, ficam. */
+html.fxoff-shine .card-shine,html.fxoff-ui .shine{display:none}
+html.fxoff-frame .frame-tier::before,html.fxoff-ui :is(.glow,.tease,.aura-bad,.tier-text,.shiny-new,.bar-fill){animation:none!important}
+html.fxoff-ui :is(.tier-text,.shiny-new){background-position:0 0;filter:none!important}

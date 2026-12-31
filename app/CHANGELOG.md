@@ -8,6 +8,12 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.17.0 — 2026-12-31
+
+- As configurações saíram do Perfil: agora abrem na engrenagem, no topo de qualquer tela.
+- O Modo leve virou um controle por efeito: ligue e desligue reflexo, brilho, foil, aura, raios e contorno das cartas, e os brilhos fora delas. Uma carta de exemplo mostra a diferença na hora, e uma chave liga ou desliga tudo de uma vez.
+- Quem usava o Modo leve continua com todos os efeitos desligados.
+
 ## v2.16.0 — 2026-12-31
 
 - Os efeitos das cartas lendárias (reflexo, brilho e aura) ficaram bem mais leves para o aparelho, com praticamente o mesmo visual.

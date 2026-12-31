@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import changelogMd from '../CHANGELOG.md?raw';
 import { heldWallet } from './walletHold.js';
 import { energyAt } from './energy.js';
 import { EnergyChip } from './EnergyChip.jsx';
+import { Settings } from './Settings.jsx';
 
-// Cabeçalho fixo: moedas do jogador + versão atual. Tocar na versão abre o changelog.
+// Cabeçalho fixo: configurações, versão atual e moedas do jogador. Tocar na versão abre o changelog.
 // Lê o mesmo save das telas (localStorage). As telas gravam sem avisar a mesma aba,
 // então relê a cada meio segundo (e na hora, se outra aba mudar o save).
 
@@ -51,6 +52,9 @@ const fmtDate = (d) => { const m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/); return 
 
 const chip = { height: 30, padding: '0 10px 0 7px', borderRadius: 15, background: '#1C1F27', border: '1px solid #2E3340', display: 'flex', alignItems: 'center', gap: 5, fontFamily: "'Space Grotesk', sans-serif", fontSize: 13, fontWeight: 700, color: '#F2F3F5', boxSizing: 'border-box' };
 
+const plain = { height: 44, padding: 0, border: 0, background: 'transparent', display: 'flex', alignItems: 'center', color: '#C3C8D4', fontFamily: "'Space Grotesk', sans-serif", fontSize: 12, fontWeight: 700, cursor: 'pointer' };
+
+const Gear = () => (<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.09 14H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.17-2.8l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.18V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.91 10H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>);
 const Energy = () => (<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style={{ flexShrink: 0 }}><path d="M13.5 2L4.5 13.5h6.2L9.8 22l9.2-12h-6.3z" fill="#4ADE80" stroke="#1F7A44" strokeWidth="1.2" strokeLinejoin="round" /></svg>);
 const Gold = () => (<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="11" fill="#FFD700" stroke="#B8860B" strokeWidth="1.5" /><path d="M12 6.5v11M9.2 9.2h4.3a1.7 1.7 0 0 1 0 3.4h-3a1.7 1.7 0 0 0 0 3.4h4.3" fill="none" stroke="#5C4300" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>);
 const Essence = () => (<span aria-hidden="true" style={{ width: 12, height: 12, flexShrink: 0, background: '#B57EDC', clipPath: 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)' }} />);
@@ -65,6 +69,8 @@ export default function TopBar() {
       return !!seen && seen !== VERSION && RELEASES.some((r) => r.version === VERSION);
     } catch (e) { return false; }
   });
+  const [settings, setSettings] = useState(false);
+  const closeSettings = useCallback(() => setSettings(false), []);
   // Versão nova no ar enquanto o jogo está aberto (comum no app instalado, que fica em segundo plano).
   const [update, setUpdate] = useState(null);
   useEffect(() => {
@@ -97,11 +103,11 @@ export default function TopBar() {
   return (
     <>
       <header className="topbar">
-        <button type="button" onClick={() => setOpen(true)} aria-label={`Versão ${VERSION}: ver novidades`}
-          style={{ ...chip, padding: '0 10px', cursor: 'pointer', color: '#A4A9B6', fontSize: 12, gap: 6 }}>
-          <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 3, background: '#FACC15' }} />
-          {'v' + VERSION}
-        </button>
+        {/* sem moldura, para a engrenagem e a versão caberem no lugar que era só da versão */}
+        <div style={{ display: 'flex', alignItems: 'center', marginLeft: -10 }}>
+          <button type="button" onClick={() => setSettings(true)} aria-label="Configurações" aria-haspopup="dialog" style={{ ...plain, width: 40, justifyContent: 'center' }}><Gear /></button>
+          <button type="button" onClick={() => setOpen(true)} aria-label={`Versão ${VERSION}: ver novidades`} style={{ ...plain, padding: '0 6px 0 2px' }}>{'v' + VERSION}</button>
+        </div>
         <div style={{ display: 'flex', gap: 6, position: 'relative' }}>
           <EnergyChip energy={w.energy} style={chip} icon={<Energy />} />
           <span style={chip} aria-label={`Gold: ${w.gold}`}><Gold />{fmt(w.gold)}</span>
@@ -117,6 +123,7 @@ export default function TopBar() {
         </div>
       ) : null}
 
+      {settings ? <Settings onClose={closeSettings} /> : null}
       {open ? (
         <div className="sheet-bg" data-covers-toast="" onClick={() => setOpen(false)} style={{ position: 'absolute', zIndex: 300, inset: 0, background: 'rgba(5, 6, 9, 0.8)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
           <section role="dialog" aria-modal="true" aria-label="Novidades" onClick={(e) => e.stopPropagation()}

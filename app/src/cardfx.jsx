@@ -4,8 +4,8 @@
 // - Todas: fundo na cor do nível + lâmina de vidro (reflexo no topo, sombra interna embaixo).
 // - Rara: + contorno animado na paleta do nível (classe frame-tier no span de moldura).
 // - Lendária: + brilho passando, glow e foil no fundo, aura pulsando e raios na borda.
-import React, { useRef } from 'react';
-import { isLite } from './lite.js';
+import React, { useRef, useSyncExternalStore } from 'react';
+import { effectsOff, onEffects } from './effects.js';
 
 // Opacidade do fundo por raridade (comum, rara, lendária).
 const BASE_TINT = [0.2, 0.6, 1];
@@ -62,15 +62,16 @@ function Zap({ tier }) {
 
 // Camadas entre o fundo da carta e o conteúdo. r = raridade (0–2), tier = nível (1–8).
 export function CardFx({ r, tier, owned }) {
+  const off = useSyncExternalStore(onEffects, effectsOff, effectsOff);
   if (r == null) return null;
-  const leg = r === 2 && owned !== false && !isLite(); // no modo leve, só o vidro
+  const leg = (id) => r === 2 && owned !== false && !off.includes(id); // desligado em Configurações: nem monta
   return (
     <>
-      {leg ? <span className={'cardfx-aura ft' + tier} aria-hidden="true"></span> : null}
-      {leg ? <span className={'cardfx-glow ft' + tier} aria-hidden="true"></span> : null}
-      {leg ? <span className={'cardfx-foil ft' + tier} aria-hidden="true"></span> : null}
+      {leg('aura') ? <span className={'cardfx-aura ft' + tier} aria-hidden="true"></span> : null}
+      {leg('glow') ? <span className={'cardfx-glow ft' + tier} aria-hidden="true"></span> : null}
+      {leg('foil') ? <span className={'cardfx-foil ft' + tier} aria-hidden="true"></span> : null}
       <span className="cardfx-glass" aria-hidden="true"></span>
-      {leg ? <Zap tier={tier} /> : null}
+      {leg('zap') ? <Zap tier={tier} /> : null}
     </>
   );
 }
