@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Página interna: só existe no servidor local (npm run dev → /trainers). O build publica apenas o index.html. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treinadores e times (interno)</title>
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header><div class="w"><h1 id="title"></h1><p id="sub"></p><nav class="wall" id="wall" aria-label="Treinadores com foto"></nav></div></header>
+<div class="bar"><div class="w"><input id="q" type="search" placeholder="Treinador ou Pokémon" aria-label="Buscar treinador ou Pokémon"><select id="g" aria-label="Grupo"></select><select id="c" aria-label="Copa"></select></div></div>
+<main class="w"><p class="key">Os três números de cada Pokémon são o OVR como carta comum, rara e lendária, na cor do nível. A borda do retrato é o nível da comum. Toque num Pokémon para ver quem mais usa. Escolha uma copa para ver em que rodadas cada um aparece.</p><p id="n" role="status"></p><div id="list"></div><p id="none" hidden>Nenhum treinador com esses filtros.</p></main>
+<script type="module" src="/src/dev/trainers.js"></script>
+</body>
+</html>

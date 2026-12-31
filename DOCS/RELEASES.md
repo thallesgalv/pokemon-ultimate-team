@@ -45,6 +45,16 @@ A versão (`app/package.json`) aparece no cabeçalho fixo. Tocar nela abre o
 modal **Novidades**, que lê `app/CHANGELOG.md`. A seção **Não lançado** não
 aparece no jogo.
 
+## Mudanças internas
+
+O que o jogador não vê (ferramentas, páginas locais, processo) vai em
+`DOCS/CHANGELOG_INTERNO.md`, também em **Não lançado**. Não aparece no jogo nem
+nas notas da release; o `npm run release` só move os itens para a versão. A
+release continua precisando de pelo menos um item em `app/CHANGELOG.md`.
+
+**`/trainers`** (`app/trainers.html`): catálogo dos treinadores, só com
+`npm run dev`. Não entra no build publicado.
+
 ## Numeração
 
 A primeira versão foi a `v0.0.1`. Daí em diante cada release sobe a minor

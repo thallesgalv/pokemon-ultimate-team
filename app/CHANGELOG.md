@@ -8,6 +8,10 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.16.0 — 2026-12-31
+
+- Os efeitos das cartas lendárias (reflexo, brilho e aura) ficaram bem mais leves para o aparelho, com praticamente o mesmo visual.
+
 ## v2.15.0 — 2026-12-31
 
 - A energia agora volta em blocos: +180 às 7h e +180 às 19h, no horário do seu aparelho. Antes, voltava 1 ponto a cada 10 minutos.

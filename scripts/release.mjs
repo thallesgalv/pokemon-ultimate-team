@@ -11,17 +11,19 @@
 //  2. pega os itens de "## Não lançado" em app/CHANGELOG.md (precisa ter pelo menos um);
 //  3. sobe a versão em app/package.json (e no lock);
 //  4. move os itens para "## vX.Y.Z — AAAA-MM-DD" e deixa "Não lançado" vazio;
+//     (o mesmo em DOCS/CHANGELOG_INTERNO.md, se houver itens: eles não vão para o jogo nem para as notas);
 //  5. roda o build do jogo (se quebrar, nada é commitado);
 //  6. commita TUDO que está no working tree como "release: vX.Y.Z", cria a tag anotada vX.Y.Z;
 //  7. faz push da main e da tag juntos (--atomic). O push da tag dispara o deploy.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = path.join(ROOT, 'app');
 const CHANGELOG = path.join(APP, 'CHANGELOG.md');
+const INTERNAL = path.join(ROOT, 'DOCS', 'CHANGELOG_INTERNO.md');
 const PKG = path.join(APP, 'package.json');
 const UNRELEASED = '## Não lançado';
 
@@ -72,11 +74,21 @@ const date = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Pau
 
 console.log(`\nRelease ${tag} (${pkg.version} → ${version}), ${date}`);
 items.forEach((l) => console.log('  ' + l));
+// itens internos: só mudam de seção no arquivo deles
+const imd = existsSync(INTERNAL) ? readFileSync(INTERNAL, 'utf8') : '';
+const iStart = imd.indexOf('\n' + UNRELEASED + '\n');
+const iBody = iStart < 0 ? '' : imd.slice(iStart + UNRELEASED.length + 2).split('\n## ')[0];
+const hasInternal = /^\s*[-*] \S/m.test(iBody);
+if (hasInternal) console.log('\nInterno (não vai para o jogo nem para as notas):\n' + iBody.trim().replace(/^/gm, '  '));
 if (dry) { console.log('\n(dry-run: nada foi alterado)\n'); process.exit(0); }
 
 // 4. arquivos
 const newMd = md.slice(0, bodyStart) + '\n\n' + `## ${tag} — ${date}\n\n` + items.join('\n') + '\n' + (next < 0 ? '' : md.slice(next));
 writeFileSync(CHANGELOG, newMd);
+if (hasInternal) {
+  const at = iStart + UNRELEASED.length + 2;
+  writeFileSync(INTERNAL, imd.slice(0, at) + `\n## ${tag} — ${date}\n` + imd.slice(at));
+}
 run('npm', ['version', version, '--no-git-tag-version', '--allow-same-version'], { cwd: APP });
 
 // 5. build
