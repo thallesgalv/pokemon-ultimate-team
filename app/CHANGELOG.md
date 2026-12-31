@@ -8,6 +8,10 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.18.0 — 2026-12-31
+
+- O Reflexo e o Foil das cartas lendárias ficaram mais leves, para reduzir lentidão e falhas visuais em alguns celulares. O visual muda muito pouco.
+
 ## v2.17.0 — 2026-12-31
 
 - As configurações saíram do Perfil: agora abrem na engrenagem, no topo de qualquer tela.

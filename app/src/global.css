@@ -53,14 +53,15 @@ body { position: fixed; inset: 0; }
 .frame-tier::before{content:'';position:absolute;left:50%;top:50%;width:440px;height:440px;margin:-220px 0 0 -220px;animation:cardfx-spin 1.4s linear infinite;--ft:color-mix(in srgb,var(--fb) 45%,var(--fh));background:conic-gradient(var(--fb) 0deg,var(--fb) 95deg,var(--fh) 150deg,var(--ft) 175deg,var(--fb) 215deg,var(--fb) 275deg,var(--fh) 330deg,var(--ft) 355deg,var(--fb) 360deg)}
 @keyframes cardfx-spin{to{transform:rotate(360deg)}}
 /* Efeitos da lendária: o movimento é só transform e opacity, em camadas (::before/::after) pintadas uma vez. Animar
-   background-position, filter ou box-shadow aqui faz o aparelho repintar cada carta a cada quadro. */
+   background-position, filter ou box-shadow aqui faz o aparelho repintar cada carta a cada quadro. Sem mix-blend-mode:
+   ele obriga a placa de vídeo a reler o fundo a cada quadro. */
 .card-shine,.cardfx-glow,.cardfx-foil{position:absolute;inset:0;border-radius:4px;pointer-events:none;overflow:hidden}
 :is(.card-shine,.cardfx-glow,.cardfx-foil,.cardfx-aura)::before,:is(.cardfx-glow,.cardfx-aura)::after{content:'';position:absolute;top:0;left:0;pointer-events:none}
-/* reflexo passando por cima da carta */
-.card-shine{z-index:5;mix-blend-mode:screen}
-.card-shine::before{width:250%;height:100%;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.3) 47%,rgba(255,229,138,.25) 52%,transparent 64%);animation:card-shine 2.8s ease-in-out infinite}
-@keyframes card-shine{from{transform:translateX(-78%)}to{transform:translateX(78%)}}
-@media (prefers-reduced-motion:reduce){.card-shine{opacity:.5}.card-shine::before{animation:none;transform:translateX(-30%)}}
+/* reflexo passando por cima da carta: a camada é só a faixa de luz, inclinada */
+.card-shine{z-index:5}
+.card-shine::before{left:77.8%;width:91.3%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3) 41.4%,rgba(255,243,205,.25) 58.6%,transparent);animation:card-shine 2.8s ease-in-out infinite}
+@keyframes card-shine{from{transform:translateX(-213.6%) skewX(-20deg)}to{transform:translateX(213.6%) skewX(-20deg)}}
+@media (prefers-reduced-motion:reduce){.card-shine{opacity:.5}.card-shine::before{animation:none;transform:translateX(-82.2%) skewX(-20deg)}}
 /* glow respirando: duas luzes que passeiam pelo fundo */
 .cardfx-glow{opacity:.6;animation:cardfx-glow 6s ease-in-out infinite alternate}
 .cardfx-glow::before,.cardfx-glow::after{width:160%;height:160%}
@@ -70,8 +71,8 @@ body { position: fixed; inset: 0; }
 @keyframes cardfx-glow-a{to{transform:translate(-37.5%,-22.5%)}}
 @keyframes cardfx-glow-b{from{transform:translate(-37.5%,-37.5%)}to{transform:translate(0,-11.25%)}}
 /* foil suave no fundo */
-.cardfx-foil{opacity:.6;mix-blend-mode:screen}
-.cardfx-foil::before{left:-40%;width:140%;height:100%;background:linear-gradient(115deg,transparent 15%,color-mix(in srgb,var(--fb) 35%,transparent) 32%,color-mix(in srgb,var(--fh) 55%,transparent) 44%,rgba(255,255,255,.18) 50%,color-mix(in srgb,var(--fh) 45%,transparent) 56%,color-mix(in srgb,var(--fb) 30%,transparent) 68%,transparent 85%) 100% 0/214.286% 300%;animation:cardfx-foil 9s ease-in-out infinite alternate}
+.cardfx-foil{opacity:.6;--b:color-mix(in srgb,var(--fb),#fff 25%);--h:color-mix(in srgb,var(--fh),#fff 25%)}
+.cardfx-foil::before{left:-40%;width:140%;height:100%;background:linear-gradient(115deg,transparent 15%,color-mix(in srgb,var(--b) 35%,transparent) 32%,color-mix(in srgb,var(--h) 55%,transparent) 44%,rgba(255,255,255,.18) 50%,color-mix(in srgb,var(--h) 45%,transparent) 56%,color-mix(in srgb,var(--b) 30%,transparent) 68%,transparent 85%) 100% 0/214.286% 300%;animation:cardfx-foil 9s ease-in-out infinite alternate}
 @keyframes cardfx-foil{to{transform:translateX(24%)}}
 /* lendária: aura pulsando por fora (a sombra pequena some enquanto a grande aparece) e raios estalando na borda */
 .cardfx-aura{position:absolute;inset:-2px;border-radius:6px;pointer-events:none}
