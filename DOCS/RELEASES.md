@@ -24,7 +24,7 @@ jogo. O site só é publicado a partir dessas tags.
 
    Use `--dry-run` para só ver o que seria feito.
 
-O script sobe a versão em `app/package.json`, transforma **Não lançado** em
+O script roda os testes (se algum falhar, para sem alterar nada), sobe a versão em `app/package.json`, transforma **Não lançado** em
 `## vX.Y.Z — data`, roda o build, faz **um commit** `release: vX.Y.Z` com tudo o
 que mudou, cria a tag e envia a `main` e a tag juntas.
 
@@ -33,7 +33,7 @@ Não use `git commit` / `git push` direto na `main`: o commit ficaria sem tag.
 ## O que acontece depois do push
 
 - **Deploy GitHub Pages** (`.github/workflows/pages.yml`) roda com a tag:
-  confere que a tag bate com `app/package.json`, gera o build, publica em
+  confere que a tag bate com `app/package.json`, roda os testes, gera o build, publica em
   https://thallesgalv.github.io/pokemon-ultimate-team/ e cria a release no GitHub
   com as notas do changelog.
 - **Release check** (`.github/workflows/release-check.yml`) roda em todo push na

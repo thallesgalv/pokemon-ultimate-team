@@ -2,7 +2,7 @@
 const SAVE_KEY = 'put-prototipo-v1';
 
 // conquistas renomeadas: sem trocar o nome no save, quem já fez receberia o toast e a essência de novo
-const RENAMED = { 'Planalto Indigo': 'Elite 4: Kanto' };
+const RENAMED = { 'Planalto Indigo': 'Elite 4: Kanto', 'Pokédex lendária completa': 'Pokédex épica completa' };
 
 export function migrateSave(s) {
   const patch = {};

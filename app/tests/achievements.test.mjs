@@ -16,16 +16,16 @@ test('nomes de conquista não se repetem', () => {
   assert.equal(new Set(names).size, names.length);
 });
 
-test('defesa do título: 1, 3, 5 e 10 seguidas', () => {
-  const names = ['O cinturão fica', 'Aqui não, desafiante', 'Dono do trono', 'Lenda invicta'];
+test('defesa do título: 1, 3, 5, 10 e 50 seguidas', () => {
+  const names = ['O cinturão fica', 'Aqui não, desafiante', 'Dono do trono', 'Lenda invicta', 'Dinastia'];
   const done = (n) => list({ bestDefenseStreak: n }).filter((a) => names.includes(a[1]) && a[3] >= a[4]).length;
-  assert.deepEqual([0, 1, 2, 3, 5, 9, 10].map(done), [0, 1, 1, 2, 3, 3, 4]);
+  assert.deepEqual([0, 1, 2, 3, 5, 9, 10, 49, 50].map(done), [0, 1, 1, 2, 3, 3, 4, 4, 5]);
 });
 
 test('total de conquistas e de essência igual ao do GAME_DESIGN.md', () => {
   const l = list({});
-  assert.equal(l.length, 210);
-  assert.equal(l.reduce((n, a) => n + ACH_LEVELS[a[6] || 0].essence, 0), 46550);
+  assert.equal(l.length, 211);
+  assert.equal(l.reduce((n, a) => n + ACH_LEVELS[a[6] || 0].essence, 0), 46950);
 });
 
 test('ginásios, Elite 4, LHPC e CAP: a descrição diz a Copa Diamante', () => {
@@ -79,6 +79,7 @@ test('conquista renomeada continua feita no save antigo', () => {
   const s = migrateSave({ worldChampion: false, achSeen: ['Veterano', 'Planalto Indigo'] });
   assert.deepEqual(s.achSeen, ['Veterano', 'Elite 4: Kanto']);
   assert.equal(migrateSave(s), s);
+  assert.deepEqual(migrateSave({ worldChampion: false, achSeen: ['Pokédex lendária completa'] }).achSeen, ['Pokédex épica completa']);
 });
 
 test('Seu ginásio: 1, 5, 50, 100 e 300 vitórias como Líder de Ginásio', () => {
@@ -127,7 +128,7 @@ test('conquistas de início de jogo e de uso: fecham com os contadores certos', 
 test('pontos: Fácil 1 … Expert 4; Diamante é alcançável, mas não sem nenhuma Expert', () => {
   assert.deepEqual(ACH_LEVELS.map((l) => l.points), [1, 2, 3, 4]);
   const levels = list({}).map((a) => a[6] || 0);
-  assert.equal(pointsOf(levels), 535);
+  assert.equal(pointsOf(levels), 539);
   assert.equal(trainerLevel(pointsOf(levels)), 8);
   assert.equal(trainerLevel(pointsOf(levels.filter((l) => l < 3))), 7);
 });

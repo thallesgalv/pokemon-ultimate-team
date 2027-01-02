@@ -9,12 +9,13 @@
 // O que faz, nesta ordem:
 //  1. confere: branch main, em dia com o origin, tag ainda não existe;
 //  2. pega os itens de "## Não lançado" em app/CHANGELOG.md (precisa ter pelo menos um);
-//  3. sobe a versão em app/package.json (e no lock);
-//  4. move os itens para "## vX.Y.Z — AAAA-MM-DD" e deixa "Não lançado" vazio;
+//  3. roda os testes do jogo (se algum falhar, nada é alterado);
+//  4. sobe a versão em app/package.json (e no lock);
+//  5. move os itens para "## vX.Y.Z — AAAA-MM-DD" e deixa "Não lançado" vazio;
 //     (o mesmo em DOCS/CHANGELOG_INTERNO.md, se houver itens: eles não vão para o jogo nem para as notas);
-//  5. roda o build do jogo (se quebrar, nada é commitado);
-//  6. commita TUDO que está no working tree como "release: vX.Y.Z", cria a tag anotada vX.Y.Z;
-//  7. faz push da main e da tag juntos (--atomic). O push da tag dispara o deploy.
+//  6. roda o build do jogo (se quebrar, nada é commitado);
+//  7. commita TUDO que está no working tree como "release: vX.Y.Z", cria a tag anotada vX.Y.Z;
+//  8. faz push da main e da tag juntos (--atomic). O push da tag dispara o deploy.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -82,7 +83,11 @@ const hasInternal = /^\s*[-*] \S/m.test(iBody);
 if (hasInternal) console.log('\nInterno (não vai para o jogo nem para as notas):\n' + iBody.trim().replace(/^/gm, '  '));
 if (dry) { console.log('\n(dry-run: nada foi alterado)\n'); process.exit(0); }
 
-// 4. arquivos
+// 4. testes: antes de mexer em qualquer arquivo
+try { run('npm', ['test'], { cwd: APP, inherit: true }); }
+catch { die('os testes falharam. Nada foi alterado; arrume e rode de novo.'); }
+
+// 5. arquivos
 const newMd = md.slice(0, bodyStart) + '\n\n' + `## ${tag} — ${date}\n\n` + items.join('\n') + '\n' + (next < 0 ? '' : md.slice(next));
 writeFileSync(CHANGELOG, newMd);
 if (hasInternal) {
@@ -91,18 +96,18 @@ if (hasInternal) {
 }
 run('npm', ['version', version, '--no-git-tag-version', '--allow-same-version'], { cwd: APP });
 
-// 5. build
+// 6. build
 try { run('npm', ['run', 'build'], { cwd: APP, inherit: true }); }
 catch { die('o build falhou. Arrume e rode de novo (CHANGELOG e package.json já foram alterados; confira com git diff).'); }
 
-// 6. commit + tag
+// 7. commit + tag
 const msg = `release: ${tag}\n\n${items.join('\n')}\n`;
 git('add', '-A');
 run('git', ['commit', '-q', '-m', msg, ...trailers.flatMap((t) => ['--trailer', t])]);
 run('git', ['tag', '-a', tag, '-m', msg]);
 console.log(`\n✔ commit e tag ${tag} criados`);
 
-// 7. push
+// 8. push
 if (push) {
   run('git', ['push', '--atomic', 'origin', 'main', tag], { inherit: true });
   console.log(`✔ enviado. O deploy roda em https://github.com/thallesgalv/pokemon-ultimate-team/actions\n`);

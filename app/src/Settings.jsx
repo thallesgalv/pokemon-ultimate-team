@@ -11,7 +11,7 @@ const AWAKE_NOTE = {
   refused: 'Seu aparelho recusou o pedido. Veja se a economia de bateria está ligada.',
   unsupported: 'Este navegador não permite manter a tela ligada.'
 };
-const PREVIEW = 6; // Charizard, lendária
+const PREVIEW = 6; // Charizard, épica
 
 const col = { display: 'flex', flexDirection: 'column' };
 const sheet = { position: 'absolute', inset: 0, background: 'rgba(5, 6, 9, 0.8)', ...col, justifyContent: 'flex-end' };
@@ -101,7 +101,7 @@ export function Settings({ onClose }) {
                 note={(count === total ? 'Todos ligados.' : count ? `${count} de ${total} ligados.` : 'Todos desligados.') + ' Desligue se o jogo travar ou gastar muita bateria.'} />
               <div style={{ display: 'flex', alignItems: 'center', gap: 28, padding: '8px 14px 8px 20px', borderRadius: 12, background: '#262A35' }}>
                 <Preview />
-                <div role="group" aria-label="Efeitos das cartas lendárias" style={{ flex: 1, minWidth: 0 }}>
+                <div role="group" aria-label="Efeitos das cartas épicas" style={{ flex: 1, minWidth: 0 }}>
                   {CARD_EFFECTS.map((e) => <Toggle key={e.id} compact label={e.label} note={e.note} on={isOn(e.id)} onChange={(v) => setEffect(e.id, v)} />)}
                 </div>
               </div>

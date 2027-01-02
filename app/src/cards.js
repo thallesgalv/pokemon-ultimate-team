@@ -1,6 +1,7 @@
 // Dados comuns das cartas, usados por todas as telas: raridades, níveis, selos, ícones e os campos que a carta lê.
 import { DATA } from './species-data.js';
-import { FOE_ONLY, spriteCell } from './foe-only.js';
+import { spriteCell } from './foe-only.js';
+import { BY_ID } from './by-id.js';
 import { shinyName, shinyCls } from './shiny.js';
 import { tintFor } from './cardfx.jsx';
 import { loadSave, rarityOf } from './save.js';
@@ -8,7 +9,7 @@ import { loadSave, rarityOf } from './save.js';
 export const RARITIES = [
   { key: 'common', name: 'Comum', color: '#F2F3F5' },
   { key: 'rare', name: 'Rara', color: '#F2F3F5' },
-  { key: 'legendary', name: 'Lendária', color: '#F2F3F5' }
+  { key: 'legendary', name: 'Épica', color: '#F2F3F5' }
 ];
 export const TIERS = [null,
   { name: 'Bronze', color: '#C98A4B' }, { name: 'Prata', color: '#C0C0C0' }, { name: 'Ouro', color: '#FFD700' },
@@ -31,8 +32,7 @@ export const BALLS = [
   ballSvg('#7B3FA0', "<circle cx='5.4' cy='6.4' r='1.6' fill='#E86AA6'/><circle cx='14.6' cy='6.4' r='1.6' fill='#E86AA6'/><path d='M7.6 7.8V4.6l2.4 2 2.4-2v3.2' stroke='#fff' stroke-width='1.1' fill='none' stroke-linejoin='round'/>")
 ];
 export const COLS = 13;
-export const BY_ID = {};
-DATA.concat(FOE_ONLY).forEach((d) => { BY_ID[d[0]] = d; }); // com as cartas só de adversário
+export { BY_ID };
 // Coleção simulada: as cartas que o jogador tem (uma por espécie e raridade obtida).
 export const ovrOf = (k) => BY_ID[k.id][4][k.rarity][4];
 export function buildCollection() {
@@ -70,10 +70,10 @@ Object.keys(TYPE_DEFS).forEach((k) => {
   TYPE_COLORS[k] = color;
   TYPE_ICONS[k] = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='11.5' fill='" + color + "'/>" + glyph + "</svg>");
 });
-// Ícones de tipo: os enviados pelo usuário (src/type-icons/<tipo>.png). Vão embutidos no código (assetsInlineLimit, em vite.config.js): como arquivos à
+// Ícones de tipo: os enviados pelo usuário (src/type-icons/<tipo>.webp). Vão embutidos no código (assetsInlineLimit, em vite.config.js): como arquivos à
 // parte, o navegador os pedia de novo ao abrir uma janela, e eles piscavam vazios nos primeiros quadros.
-const ICON_FILES = import.meta.glob('./type-icons/*.png', { eager: true, query: '?url', import: 'default' });
-Object.keys(ICON_FILES).forEach((f) => { TYPE_ICONS[f.slice('./type-icons/'.length, -'.png'.length)] = ICON_FILES[f]; });
+const ICON_FILES = import.meta.glob('./type-icons/*.webp', { eager: true, query: '?url', import: 'default' });
+Object.keys(ICON_FILES).forEach((f) => { TYPE_ICONS[f.slice('./type-icons/'.length, -'.webp'.length)] = ICON_FILES[f]; });
 // Campos que a carta compartilhada lê. d = linha de DATA, r = raridade (0–2).
 // opts: label, owned (false = apagada) e plain (sem o shiny: cartas do adversário e da Loja).
 export function cardVals(d, r, opts) {
@@ -96,10 +96,10 @@ export function cardVals(d, r, opts) {
     bx: -(i % COLS) * 80, by: -Math.floor(i / COLS) * 80,
     filter: owned ? 'none' : 'grayscale(1) brightness(0.45)',
     label: o.label || '',
-    frame: r >= 1 && owned ? 'frame-tier ft' + c[5] : '', // rara e lendária: contorno animado na paleta do nível (global.css)
+    frame: r >= 1 && owned ? 'frame-tier ft' + c[5] : '', // rara e épica: contorno animado na paleta do nível (global.css)
     tintOpacity: tintFor(r, c[5]), // fundo na cor do nível, mais forte quanto maior a raridade (src/cardfx.jsx)
-    shineCls: r === 2 && owned ? 'card-shine' : '', // brilho passando, só na lendária
-    fxR: r, fxTier: c[5], fxOwned: owned, // vidro e efeitos da lendária (<CardFx>)
+    shineCls: r === 2 && owned ? 'card-shine' : '', // brilho passando, só na épica
+    fxR: r, fxTier: c[5], fxOwned: owned, // vidro e efeitos da épica (<CardFx>)
     glowCls: ''
   };
 }

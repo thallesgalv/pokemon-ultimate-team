@@ -24,8 +24,8 @@ test('quem usava o modo leve começa com tudo desligado, e a escolha nova vale m
 test('desligar um não mexe nos outros e avisa quem está ouvindo', async () => {
   const m = await load(); let told = 0;
   const stop = m.onEffects(() => told++);
-  m.setEffect('zap', false); m.setEffect('shine', false); m.setEffect('zap', false);
-  assert.deepEqual(m.effectsOff(), ['shine', 'zap']);
+  m.setEffect('foil', false); m.setEffect('shine', false); m.setEffect('foil', false);
+  assert.deepEqual(m.effectsOff(), ['shine', 'foil']);
   stop(); m.setAllEffects(false);
   assert.equal(told, 3);
   assert.equal(m.effectsOff().length, m.EFFECT_IDS.length);
@@ -33,4 +33,7 @@ test('desligar um não mexe nos outros e avisa quem está ouvindo', async () => 
 test('valor salvo estragado ou id desconhecido não quebra', async () => {
   assert.deepEqual((await load({ 'put-efeitos-desligados': '{x' })).effectsOff(), []);
   assert.deepEqual((await load({ 'put-efeitos-desligados': '["sumiu","foil"]' })).effectsOff(), ['foil']);
+});
+test('raios, que saíram do jogo: a preferência antiga é ignorada e as outras ficam', async () => {
+  assert.deepEqual((await load({ 'put-efeitos-desligados': '["zap","aura"]' })).effectsOff(), ['aura']);
 });

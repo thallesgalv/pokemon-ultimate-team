@@ -43,7 +43,7 @@ function applySavedCards() {
     d[4].forEach((c, r) => { c[6] = r === top ? 1 : 0; });
   });
 }
-// Raridade da sua carta dessa espécie (0 comum, 1 rara, 2 lendária), ou −1 se você não tem.
+// Raridade da sua carta dessa espécie (0 comum, 1 rara, 2 épica), ou −1 se você não tem.
 export function rarityOf(d) { return d ? [2, 1, 0].find((r) => d[4][r][6]) ?? -1 : -1; }
 function setOwned(changes) { // changes: [[id, r, 1|0], ...]
   const own = Object.assign({}, loadSave().own);
@@ -87,8 +87,8 @@ const ESSENCE_BASE = [5, 25, 120];
 export function essenceFor(d, r) { return ESSENCE_BASE[r] * d[4][r][5]; }
 export function savedEssence() { return loadSave().essence || 0; }
 // Aprimorar (4.3, só a parte de essência por enquanto): a carta sobe uma raridade (a anterior sai da coleção).
-// Custo por nível da carta comum (bronze 1 … diamante 8): [comum → rara, rara → lendária].
-// Bronze e prata baratos; do ouro para cima sobe rápido (o passo para lendária custa 6× o primeiro).
+// Custo por nível da carta comum (bronze 1 … diamante 8): [comum → rara, rara → épica].
+// Bronze e prata baratos; do ouro para cima sobe rápido (o passo para épica custa 6× o primeiro).
 const UPGRADE_COST = [null, [150, 900], [300, 1800], [800, 4800], [1500, 9000], [3000, 18000], [5000, 30000], [8000, 48000], [12000, 72000]];
 export function upgradeCost(d, r) { return r >= 2 ? 0 : UPGRADE_COST[d[4][0][5]][r]; }
 export function upgradeCard(d, r) {

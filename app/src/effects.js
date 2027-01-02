@@ -1,6 +1,6 @@
 // Efeitos que rodam o tempo todo, ligados e desligados um a um em Configurações (Settings.jsx), para aparelhos mais lentos.
 // É preferência do aparelho, fora do save: resetar o progresso não muda. Guarda só os desligados, então efeito novo nasce ligado.
-// Cada desligado vira uma classe fxoff-<id> no <html> (regras em global.css); as camadas da lendária nem são montadas (cardfx.jsx).
+// Cada desligado vira uma classe fxoff-<id> no <html> (regras em global.css); as camadas da épica nem são montadas (cardfx.jsx).
 const KEY = 'put-efeitos-desligados';
 const OLD_KEY = 'put-modo-leve'; // até a v2.16.0 era tudo ou nada: quem usava o modo leve começa com tudo desligado
 
@@ -9,7 +9,6 @@ export const CARD_EFFECTS = [
   { id: 'glow', label: 'Brilho' },
   { id: 'foil', label: 'Foil' },
   { id: 'aura', label: 'Aura' },
-  { id: 'zap', label: 'Raios' },
   { id: 'frame', label: 'Contorno', note: 'Também nas raras' }
 ];
 export const EFFECT_IDS = CARD_EFFECTS.map((e) => e.id).concat('ui'); // ui: brilhos fora das cartas

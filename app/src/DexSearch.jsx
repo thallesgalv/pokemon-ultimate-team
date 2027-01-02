@@ -39,10 +39,10 @@ export function DexSearch({ type, onType, onPick }) {
   };
 
   return (
-    <div style={S('position: relative; width: 210px')}>
+    <div style={S('position: relative; flex: 0 1 210px; min-width: 0')}>
       <input ref={input} type="text" role="combobox" aria-label="Buscar Pokémon ou tipo" aria-autocomplete="list" aria-expanded={open} aria-controls="dex-options"
         aria-activedescendant={open && options[active] ? 'dex-opt-' + active : undefined}
-        autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="search" placeholder="Buscar nome ou tipo" value={shown}
+        autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="search" placeholder="Nome ou tipo" value={shown}
         onChange={(e) => { setText(e.target.value); setActive(0); setOpen(true); if (type) onType(''); }}
         onFocus={(e) => { setOpen(true); setActive(0); e.target.select(); }} onClick={() => setOpen(true)} onBlur={() => setOpen(false)} onKeyDown={onKey}
         style={S('width: 100%; height: 40px; box-sizing: border-box; padding: 0 38px 0 12px; border-radius: 10px; border: 1px solid ' + (type ? '#FFD45C' : '#2E3340') + '; background: #1C1F27; color: #F2F3F5; font-family: inherit; font-size: 16px; text-overflow: ellipsis')} />

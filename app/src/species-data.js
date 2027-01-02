@@ -1,7 +1,7 @@
 // Gerado por packages/data/scripts/build-app-data.mjs. Não edite à mão: ajuste packages/data e rode
 // `npm run build:species --prefix packages/data`.
 //
-// Linha: [id, nome, "tipo1/tipo2", classe, [comum, rara, lendária], evolvesFrom (0 = nenhum)]
+// Linha: [id, nome, "tipo1/tipo2", classe, [comum, rara, épica], evolvesFrom (0 = nenhum)]
 // Carta: [hp, atk, def, vel, ovr, nível, tem (0/1, preenchido pelo save)]
 export const KANTO = 151; // 1–151: Kanto · 152–251: Johto
 export const DATA = [

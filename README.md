@@ -5,6 +5,7 @@ Projeto de fã, não comercial, de um jogo de cartas e montagem de time com bata
 **Jogar:** https://thallesgalv.github.io/pokemon-ultimate-team/
 
 - [Documento de Game Design](DOCS/GAME_DESIGN.md)
+- [Diretrizes de desenvolvimento](DOCS/DIRETRIZES.md)
 - [Relatório de espécies](packages/data/reports/species-report.md)
 - [Código do jogo](app/) (React + Vite)
 - [Créditos da arte](packages/data/CREDITS.md)

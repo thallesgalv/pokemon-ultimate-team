@@ -77,7 +77,7 @@ export function achList(ctx) {
       if (d[0] <= KANTO) col.kanto++; else col.johto++;
     }
     o.forEach((x, r) => { if (x) col.topTier = Math.max(col.topTier, d[4][r][5]); }); // nível (1 bronze … 8 diamante) da sua carta
-    if (o[1] || o[2]) col.rare++; // rara ou lendária (cada espécie tem uma carta só, na maior raridade)
+    if (o[1] || o[2]) col.rare++; // rara ou épica (cada espécie tem uma carta só, na maior raridade)
     if (o[2]) col.legend++;
   });
   const total = DATA.length;
@@ -92,11 +92,11 @@ export function achList(ctx) {
   add('Coleção', 'Primeiros passos', 'Tenha 25 espécies na coleção', col.species, 25, null, E);
   add('Coleção', 'Meio caminho', 'Tenha ' + Math.ceil(total / 2) + ' espécies na coleção', col.species, Math.ceil(total / 2), null, M);
   add('Coleção', 'Mestre Pokémon', 'Complete a Pokédex: ' + total + ' espécies', col.species, total, null, X);
-  add('Coleção', 'Primeira raridade', 'Tenha uma carta rara ou lendária', col.rare, 1, null, E);
+  add('Coleção', 'Primeira raridade', 'Tenha uma carta rara ou épica', col.rare, 1, null, E);
   [[10, 'Achado raro', E], [50, 'Olho clínico', M], [100, 'Caçador de raras', D], [total, 'Pokédex rara completa', X]].forEach(([n, name, lvl]) =>
-    add('Coleção', name, 'Tenha ' + n + ' cartas raras ou lendárias', col.rare, n, null, lvl));
-  [[1, 'Lenda viva', M], [10, 'Hall da fama', D], [50, 'Panteão', X], [100, 'Mito', X], [total, 'Pokédex lendária completa', X]].forEach(([n, name, lvl]) =>
-    add('Coleção', name, n === 1 ? 'Tenha uma carta lendária' : 'Tenha ' + n + ' cartas lendárias', col.legend, n, null, lvl));
+    add('Coleção', name, 'Tenha ' + n + ' cartas raras ou épicas', col.rare, n, null, lvl));
+  [[1, 'Lenda viva', M], [10, 'Hall da fama', D], [50, 'Panteão', X], [100, 'Mito', X], [total, 'Pokédex épica completa', X]].forEach(([n, name, lvl]) =>
+    add('Coleção', name, n === 1 ? 'Tenha uma carta épica' : 'Tenha ' + n + ' cartas épicas', col.legend, n, null, lvl));
 
   // aprimorar cartas com essência (cada subida de raridade conta 1)
   [[1, 'O quê? Está evoluindo!', E], [5, 'Lapidador', E], [10, 'Joalheiro', M], [50, 'Mestre da essência', D]].forEach(([n, name, lvl]) =>
@@ -234,7 +234,7 @@ export function achList(ctx) {
 
   CUPS.forEach((c, i) => add('Torneios', 'Campeão ' + shortCup(c), 'Vença a ' + c.name, won[i] ? 1 : 0, 1, null, [E, E, M, M, M, D, D, D][i]));
   // Defesa do título de Campeão Mundial: seguidas = sem perder o título (qualquer derrota zera, em qualquer copa)
-  [[1, 'O cinturão fica', D], [3, 'Aqui não, desafiante', D], [5, 'Dono do trono', D], [10, 'Lenda invicta', X]].forEach(([n, name, lvl]) =>
+  [[1, 'O cinturão fica', D], [3, 'Aqui não, desafiante', D], [5, 'Dono do trono', D], [10, 'Lenda invicta', X], [50, 'Dinastia', X]].forEach(([n, name, lvl]) =>
     add('Torneios', name, n === 1 ? 'Defenda o título de Campeão Mundial 1 vez' : 'Defenda o título de Campeão Mundial ' + n + ' vezes seguidas', st.bestDefenseStreak || 0, n, null, lvl));
 
   [[10, 'Abridor de pacotes', E], [50, 'Freguês', E], [100, 'Viciado em pacotes', M], [500, 'Cliente fiel', M], [1000, 'Mil pacotes', D], [5000, 'Fábrica de cartas', X], [10000, 'Magnata dos pacotes', X]].forEach(([n, name, lvl]) =>

@@ -13,6 +13,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DATA } from '../src/species-data.js';
+import { simulate } from '../src/battle.js';
 import { CHART, eff } from '../src/types.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -102,18 +103,11 @@ test('exemplos conhecidos de tipo duplo', () => {
   assert.equal(eff('fire', ['water', 'rock']), 0.25); // Omastar: ×0,5 × ×0,5 (a única forma de ×0,25)
 });
 
-function loadSimulate() {
-  const src = readFileSync(join(SCREENS_DIR, 'batalhar.jsx'), 'utf8');
-  const code = slice(src, 'function fighter(k) {', '\n}') + '\n' +
-    slice(src, 'function simulate(mine, theirs, rand) {', '\n}') + '\nreturn simulate;';
-  return new Function('BY_ID', 'eff', code)(BY_ID, eff);
-}
 // gerador aleatório com semente, para os testes serem repetíveis
 function rng(seed) { let x = seed >>> 0 || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
 
 // Motor da batalha: o atacante escolhe o tipo de maior multiplicador (empate: o 1º tipo).
 test('na batalha, o atacante usa o melhor dos seus tipos contra cada defensor (251 × 251)', () => {
-  const simulate = loadSimulate();
   const rand = () => 0.5; // nunca erra (erro < 0,05) e o mais rápido ataca primeiro
   const expected = (atkTypes, defTypes) => {
     let type = atkTypes[0], mult = refEff(type, defTypes);
@@ -141,7 +135,6 @@ test('na batalha, o atacante usa o melhor dos seus tipos contra cada defensor (2
 });
 
 test('golpe em Pokémon imune tira pouco HP (×0,15), mas pelo menos 1', () => {
-  const simulate = loadSimulate();
   let immune = 0;
   for (const [a, b] of [[25, 50], [25, 51], [19, 92], [56, 92]]) { // Pikachu→Diglett, Pikachu→Dugtrio, Rattata→Gastly, Mankey→Gastly
     const atk = BY_ID[a][4][0][1], def = BY_ID[b][4][0][2];
@@ -160,7 +153,6 @@ test('golpe em Pokémon imune tira pouco HP (×0,15), mas pelo menos 1', () => {
 });
 
 test('Normal puro contra Misdreavus (imunes um ao outro) termina em nocaute, sem travar', () => {
-  const simulate = loadSimulate();
   const normals = DATA.filter((d) => d[2] === 'normal').map((d) => d[0]);
   assert.ok(normals.length > 5);
   for (const id of normals) for (let seed = 1; seed <= 10; seed++) {

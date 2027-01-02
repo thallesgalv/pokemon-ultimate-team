@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import changelogMd from '../CHANGELOG.md?raw';
+import { lazyModule } from './lazy-module.js';
 import { heldWallet } from './walletHold.js';
 import { energyAt } from './energy.js';
 import { EnergyChip } from './EnergyChip.jsx';
@@ -23,17 +23,7 @@ function readWallet() {
   return { gold, essence, energy: energyAt(s.energy, Date.now()) };
 }
 
-// "## v1.2.0 — 2026-12-17" + linhas "- ..." ; a seção "Não lançado" não aparece no jogo.
-function parseChangelog(md) {
-  return md.split(/^## /m).slice(1).map((block) => {
-    const [head, ...rest] = block.split('\n');
-    const m = head.match(/^v?(\d+\.\d+\.\d+)\s*[—-]\s*(.+)$/);
-    if (!m) return null;
-    const items = rest.filter((l) => /^\s*[-*] /.test(l)).map((l) => l.replace(/^\s*[-*] /, '').trim());
-    return { version: m[1], date: m[2].trim(), items };
-  }).filter(Boolean);
-}
-const RELEASES = parseChangelog(changelogMd);
+export const News = lazyModule(() => import('./Novidades.jsx'));
 export const VERSION = __APP_VERSION__;
 const SEEN_KEY = 'put-versao-vista';
 
@@ -48,7 +38,6 @@ async function liveVersion() {
 // 1 casa decimal, arredondando para baixo (nunca mostra mais do que você tem): 10.5k, 1.2kk
 const short = (v) => String(Math.floor(v * 10) / 10);
 const fmt = (n) => (n >= 1e6 ? short(n / 1e6) + 'kk' : n >= 1e4 ? short(n / 1e3) + 'k' : String(n));
-const fmtDate = (d) => { const m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${m[3]}/${m[2]}/${m[1]}` : d; };
 
 const chip = { height: 30, padding: '0 10px 0 7px', borderRadius: 15, background: '#1C1F27', border: '1px solid #2E3340', display: 'flex', alignItems: 'center', gap: 5, fontFamily: "'Space Grotesk', sans-serif", fontSize: 13, fontWeight: 700, color: '#F2F3F5', boxSizing: 'border-box' };
 
@@ -66,9 +55,10 @@ export default function TopBar() {
     try {
       const seen = localStorage.getItem(SEEN_KEY);
       localStorage.setItem(SEEN_KEY, VERSION);
-      return !!seen && seen !== VERSION && RELEASES.some((r) => r.version === VERSION);
+      return !!seen && seen !== VERSION;
     } catch (e) { return false; }
   });
+  const [, setNewsReady] = useState(false);
   const [settings, setSettings] = useState(false);
   const closeSettings = useCallback(() => setSettings(false), []);
   // Versão nova no ar enquanto o jogo está aberto (comum no app instalado, que fica em segundo plano).
@@ -93,11 +83,12 @@ export default function TopBar() {
     window.addEventListener('hashchange', tick);
     return () => { clearInterval(id); window.removeEventListener('storage', tick); window.removeEventListener('hashchange', tick); };
   }, []);
+  // as Novidades só são baixadas quando abrem; sem internet, o toque não faz nada e o próximo tenta de novo
+  const NewsModal = News.get();
+  const closeNews = useCallback(() => setOpen(false), []);
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    if (!open || News.get()) return;
+    News.load().then(() => setNewsReady(true), () => setOpen(false));
   }, [open]);
 
   return (
@@ -124,40 +115,7 @@ export default function TopBar() {
       ) : null}
 
       {settings ? <Settings onClose={closeSettings} /> : null}
-      {open ? (
-        <div className="sheet-bg" data-covers-toast="" onClick={() => setOpen(false)} style={{ position: 'absolute', zIndex: 300, inset: 0, background: 'rgba(5, 6, 9, 0.8)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
-          <section role="dialog" aria-modal="true" aria-label="Novidades" onClick={(e) => e.stopPropagation()}
-            style={{ maxHeight: '80%', background: '#1C1F27', borderRadius: '20px 20px 0 0', padding: '20px 16px 16px', paddingBottom: 'calc(16px + env(safe-area-inset-bottom))', display: 'flex', flexDirection: 'column', gap: 14, boxSizing: 'border-box' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 22, fontWeight: 700 }}>Novidades</span>
-                <span style={{ fontSize: 12, color: '#A4A9B6' }}>{'Você está na versão ' + VERSION}</span>
-              </div>
-              <button type="button" onClick={() => setOpen(false)} aria-label="Fechar"
-                style={{ width: 40, height: 40, borderRadius: 20, border: '1px solid #2E3340', background: 'transparent', color: '#A4A9B6', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
-              </button>
-            </div>
-            <div className="scroll" style={{ overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 10, minHeight: 0 }}>
-              {RELEASES.map((r) => {
-                const current = r.version === VERSION;
-                return (
-                  <article key={r.version} style={{ borderRadius: 12, background: '#262A35', border: current ? '1px solid #FACC15' : '1px solid transparent', padding: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 16, fontWeight: 700 }}>{'v' + r.version}</span>
-                      {current ? <span style={{ height: 20, padding: '0 8px', borderRadius: 10, background: 'rgba(250, 204, 21, 0.16)', color: '#FACC15', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center' }}>ATUAL</span> : null}
-                      <span style={{ marginLeft: 'auto', fontSize: 12, color: '#A4A9B6' }}>{fmtDate(r.date)}</span>
-                    </div>
-                    <ul style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13, lineHeight: '18px', color: '#C3C8D4' }}>
-                      {r.items.map((it, i) => <li key={i}>{it}</li>)}
-                    </ul>
-                  </article>
-                );
-              })}
-            </div>
-          </section>
-        </div>
-      ) : null}
+      {open && NewsModal ? <NewsModal version={VERSION} onClose={closeNews} /> : null}
     </>
   );
 }

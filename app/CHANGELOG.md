@@ -8,6 +8,18 @@ transforma essa seção na próxima versão. Veja `DOCS/RELEASES.md`.
 
 ## Não lançado
 
+## v2.19.0 — 2027-01-02
+
+- O jogo abre mais leve: o código baixado na abertura caiu quase pela metade, e as outras telas chegam em segundo plano.
+- O nome do nível tem mais espaço nas cartas e fica mais fácil de ler.
+- Em telas estreitas, a busca da Pokédex não encosta mais no título.
+- A raridade Lendária agora se chama Épica, para não confundir com os Pokémon lendários. Suas cartas e conquistas continuam as mesmas.
+- As cartas épicas não têm mais o efeito de raios.
+- A energia máxima agora é 400, e voltam 100 às 7h e 100 às 19h. Quem tinha mais de 400 guardada fica com 400.
+- As chances dos pacotes aparecem arredondadas na Loja. As chances de verdade não mudaram.
+- Nova conquista: Dinastia. Defenda o título de Campeão Mundial 50 vezes seguidas.
+- O ícone de Batalhar, no menu, agora é um VS.
+
 ## v2.18.0 — 2026-12-31
 
 - O Reflexo e o Foil das cartas lendárias ficaram mais leves, para reduzir lentidão e falhas visuais em alguns celulares. O visual muda muito pouco.

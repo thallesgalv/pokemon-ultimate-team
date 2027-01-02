@@ -2,8 +2,8 @@
 // (as pontas, Novato e Campeão, 5) e usa a cor dela. Da Copa Esmeralda para cima, a melhor classe do pacote é a da copa.
 // id = posição em stats.packs no save; não mude os ids (a ordem da lista pode mudar).
 // odds = chance de cada classe por carta (1 bronze … 8 diamante), em %. Sem garantia de classe mínima.
-// rarity = cartas 1–3, choice = opções da carta de escolha: [comum, rara, lendária], em % por carta.
-// Por pacote (pelo menos 1 em 3) = 1 − (1 − p)³. As raras começam no Aspirante e as lendárias no Líder.
+// rarity = cartas 1–3, choice = opções da carta de escolha: [comum, rara, épica], em % por carta.
+// Por pacote (pelo menos 1 em 3) = 1 − (1 − p)³. As raras começam no Aspirante e as épicas no Líder.
 // Raridade em pares: Desafiante = Veterano, Líder = Elite, Mestre = Campeão.
 export const PACKS = [
   { id: 0, name: 'Novato', cup: 1, price: 5, odds: { 1: 88, 2: 10, 3: 2 }, rarity: [100, 0, 0], choice: [100, 0, 0] },
@@ -22,3 +22,13 @@ export const packOfCup = (tier) => PACKS.find((p) => p.cup === tier);
 export const bestTier = (pack) => Math.max(...Object.keys(pack.odds).map(Number));
 // Deslizar revela de uma vez as cartas ainda viradas, menos as da melhor classe do pacote: essas só com toque.
 export const swipeReveals = (pack, tiers, revealed) => tiers.map((t, k) => k).filter((k) => !revealed[k] && tiers[k] < bestTier(pack));
+
+// Percentuais para mostrar na Loja: inteiros que somam 100 (as maiores sobras arredondam para cima). O sorteio usa o valor exato.
+// Chance abaixo de 1 aparece com uma casa (0,1%), para não parecer impossível; quase certeza fica em 99%; zero, um traço.
+export function pctLabels(values) {
+  const shown = values.map(Math.floor);
+  let rest = 100 - shown.reduce((a, b) => a + b, 0);
+  values.map((v, i) => [v - shown[i], i]).filter(([, i]) => values[i] >= 1).sort((a, b) => b[0] - a[0])
+    .forEach(([, i]) => { if (rest > 0) { shown[i]++; rest--; } });
+  return values.map((v, i) => (v === 0 ? '—' : v < 1 ? String(Math.max(0.1, Math.round(v * 10) / 10)).replace('.', ',') + '%' : (v < 100 ? Math.min(99, shown[i]) : 100) + '%'));
+}

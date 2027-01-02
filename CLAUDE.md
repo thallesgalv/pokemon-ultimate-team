@@ -11,3 +11,8 @@
 - **Depois de cada mudança pedida, pergunte se deve soltar uma release**
   (versão + changelog + commit + publish). Não lance nada sem o "sim" do Thalles.
   Enquanto isso, deixe o item do changelog pronto em `## Não lançado`.
+- **Antes de criar, mudar ou corrigir algo no jogo, use a skill `feature`.** Os critérios
+  (pilares, metas de performance, lista "Pronto quando") estão em `DOCS/DIRETRIZES.md`.
+- O jogo é **só mobile**: confira em 390×844 e 360×640 e mostre os prints da UI no final.
+- Dúvida que muda o resultado: pergunte antes de programar.
+- Biblioteca nova no jogo só com o "sim" do Thalles, com o peso em KB gzip.
